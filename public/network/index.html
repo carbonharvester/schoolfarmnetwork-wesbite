@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SFN Partner Graph</title>
+<style>
+/* Obsidian-style workspace: ribbon, file-explorer sidebar (searchable list), graph view tab with graph controls, note pane that opens on click */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --bg2:#f6f6f6; --bg3:#ebebeb; --border:#e0e0e0; --border2:#cfcfcf;
+  --text:#222222; --muted:#5c5c5c; --faint:#9a9a9a;
+  --accent:#7c5ce6; --accent-t:#7c5ce6; --accent-bg:rgba(124,92,230,.1);
+  --line:#3d3d3d; --intro:#E0A458; --assoc:#5E9E92;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input{font:inherit;color:inherit}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:5px;border:0;background:none;color:var(--muted);cursor:pointer;padding:0}
+.ib:hover{background:var(--bg3);color:var(--text)}
+.ib[aria-pressed="true"]{color:var(--accent-t)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+.app{display:flex;height:100%;height:100dvh}
+.ribbon{width:44px;flex:none;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0}
+.ribbon .ib{width:30px;height:30px}
+.ribbon .sp{flex:1}
+.side{width:272px;flex:none;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;min-height:0}
+.side[hidden]{display:none}
+.sideTop{display:flex;align-items:center;gap:2px;padding:8px 8px 4px;color:var(--muted)}
+.sideTop .t{flex:1;font-size:12px;font-weight:600;letter-spacing:.02em;padding-left:6px;color:var(--muted)}
+.sideSearch{padding:4px 10px 8px}
+.inp{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:5px 9px;font-size:13px;outline:none}
+.inp:focus{border-color:var(--accent)}
+.inp::placeholder{color:var(--faint)}
+.tree{flex:1;overflow:auto;padding:2px 6px 16px;font-size:13px}
+.folder>button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:4px;width:100%;padding:3px 6px;border-radius:4px;cursor:pointer;color:var(--text);font-weight:500}
+.folder>button:hover{background:var(--bg3)}
+.folder>button .chev{transition:transform .12s;color:var(--faint);width:14px;height:14px}
+.folder.closed>button .chev{transform:rotate(-90deg)}
+.folder>button .dot{width:7px;height:7px;border-radius:50%;margin:0 4px 0 2px}
+.folder>button .n{margin-left:auto;color:var(--faint);font-weight:400;font-size:12px}
+.files{margin-left:13px;border-left:1px solid var(--border);padding-left:4px}
+.folder.closed .files{display:none}
+.file{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:8px;width:100%;padding:3px 8px;border-radius:4px;cursor:pointer;color:var(--muted)}
+.file:hover{background:var(--bg3);color:var(--text)}
+.file.active{background:var(--border);color:var(--text)}
+.file .s{margin-left:auto;font-size:11px;color:var(--faint);white-space:nowrap}
+.empty{color:var(--faint);padding:12px 10px;font-size:13px}
+.work{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg)}
+.tabs{height:40px;flex:none;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:flex-end;padding:0 8px;gap:2px}
+.tab{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:7px 7px 0 0;font-size:13px;color:var(--muted);max-width:240px;white-space:nowrap}
+.tab.on{background:var(--bg);color:var(--text);border:1px solid var(--border);border-bottom-color:var(--bg);margin-bottom:-1px}
+.tab svg.i{width:15px;height:15px}
+.panes{flex:1;display:flex;min-height:0}
+.view{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.vh{height:38px;flex:none;display:flex;align-items:center;gap:2px;padding:0 8px;color:var(--muted)}
+.vh .title{flex:1;text-align:center;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vh .ib.dis{opacity:.35;pointer-events:none}
+.mob{display:none}
+.canvas{position:relative;flex:1;min-height:0;overflow:hidden}
+#graph{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:default}
+#graph.panning{cursor:grabbing}
+.edge{fill:none;transition:opacity .15s,stroke .15s}
+.edge{stroke:#cdcdcd}
+.node{cursor:pointer;outline:none;transition:opacity .15s}
+.node text{fill:var(--text);pointer-events:none;transition:opacity .15s}
+.node .ring{fill:none;stroke:var(--accent-t);stroke-width:1.5;opacity:0}
+.node.hov circle.c,.node.sel circle.c{fill:var(--accent-t);fill-opacity:1}
+.node circle.c{transition:fill .12s}
+.node.sel .ring,.node:focus-visible .ring{opacity:1}
+.node.hit .ring{opacity:.85;stroke:#444;stroke-dasharray:2 3}
+.focus .node:not(.nb){opacity:.18}
+.focus .edge:not(.nb){opacity:.06}
+.focus .edge.nb{stroke:var(--accent-t)}
+.focus .node.nb text{opacity:1!important}
+.fade .node.minor:not(.nb):not(.hit) text{opacity:0}
+.noarrows .edge.intro{marker-end:none}
+.gc{position:absolute;top:10px;right:10px;width:262px;max-height:calc(100% - 20px);overflow:auto;background:var(--bg2);border:1px solid var(--border);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);font-size:13px;z-index:5}
+.gc[hidden]{display:none}
+.gcTop{display:flex;justify-content:flex-end;gap:2px;padding:4px 4px 0}
+.sec{border-bottom:1px solid var(--border)}
+.sec:last-child{border-bottom:0}
+.sec>button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;padding:7px 12px;cursor:pointer;font-weight:600;color:var(--text)}
+.sec>button .chev{width:14px;height:14px;color:var(--faint);transition:transform .12s}
+.sec.closed>button .chev{transform:rotate(-90deg)}
+.sec .body{padding:2px 12px 12px;display:flex;flex-direction:column;gap:9px}
+.sec.closed .body{display:none}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between;color:var(--muted)}
+.tog{position:relative;width:36px;height:20px;border-radius:999px;background:var(--border2);border:0;cursor:pointer;flex:none;transition:background .15s;padding:0}
+.tog::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+.tog[aria-checked="true"]{background:var(--accent)}
+.tog[aria-checked="true"]::after{transform:translateX(16px)}
+.sl{display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;background:var(--border2);outline:none;margin:6px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;cursor:pointer;border:1px solid #bbb}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;cursor:pointer;border:1px solid #bbb}
+.grp{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid var(--border);border-radius:5px;background:var(--bg);cursor:pointer;color:var(--text);font-size:12.5px}
+.grp code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--muted);margin-left:auto}
+.grp .sw{width:12px;height:12px;border-radius:50%;flex:none}
+.grp.off{opacity:.4}
+.grp.off .sw{background:transparent!important;border:1px solid var(--faint)}
+.lk{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px}
+.anim{background:var(--accent);color:#fff;border:0;border-radius:5px;padding:6px 10px;cursor:pointer;font-size:13px;font-weight:500}
+.anim:hover{filter:brightness(1.1)}
+.note-s{color:var(--faint);font-size:12px;line-height:1.4}
+.gcBtn{position:absolute;top:10px;right:10px;z-index:5;background:var(--bg2);border:1px solid var(--border);width:32px;height:32px}
+.gcBtn[hidden]{display:none}
+.legend{position:absolute;left:12px;bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:3;font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;gap:3px;pointer-events:none;max-width:calc(100% - 70px)}
+.legend .lr{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.legend .dots{gap:4px 10px;margin-top:3px}
+.legend .dots span{display:inline-flex;align-items:center;gap:5px}
+.legend .dots i{width:7px;height:7px;border-radius:50%}
+@media (max-width:760px){.legend .dots{display:none}}
+.zoom{position:absolute;right:10px;bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:4px;z-index:4}
+.zoom .ib{background:var(--bg2);border:1px solid var(--border);width:32px;height:32px}
+.note{width:420px;flex:none;border-left:1px solid var(--border);display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+.note[hidden]{display:none}
+.nh{height:38px;flex:none;display:flex;align-items:center;gap:6px;padding:0 6px 0 14px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--border)}
+.nh .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb-body{flex:1;overflow:auto;padding:22px 28px 40px}
+.nb-body h1{font-size:26px;line-height:1.2;font-weight:700;margin:0 0 16px;letter-spacing:-.01em;text-wrap:balance}
+.props{border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:16px}
+.props .ph{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.prop{display:grid;grid-template-columns:118px 1fr;gap:8px;padding:4px 0;font-size:13.5px;align-items:start}
+.prop .k{display:flex;align-items:center;gap:7px;color:var(--muted)}
+.prop .k svg.i{width:15px;height:15px;color:var(--faint)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:1px 9px;border-radius:999px;font-size:12.5px;background:var(--accent-bg);color:var(--accent-t);margin:0 4px 4px 0}
+.pill i{width:7px;height:7px;border-radius:50%}
+.stp{background:var(--bg3);color:var(--text)}
+.vals{display:flex;flex-direction:column;align-items:flex-start}
+.nb-body p{margin:0 0 14px}
+.nb-body h2{font-size:15px;font-weight:650;margin:20px 0 8px}
+.also{border-left:3px solid var(--accent);background:var(--bg2);padding:8px 12px;border-radius:0 5px 5px 0;margin:0 0 14px;font-size:13.5px}
+.also .h{font-weight:600;margin-bottom:2px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.links li{font-size:13.5px;color:var(--muted)}
+.ilink{all:unset;cursor:pointer;color:var(--accent-t)}
+.ilink:hover{text-decoration:underline}
+.bl{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color:var(--muted);font-size:13px}
+.full .ribbon,.full .side,.full .tabs{display:none!important}
+.scrim[hidden]{display:none}
+@media (max-width:760px){
+  .ribbon,.tabs{display:none}
+  .mob{display:inline-flex}
+  .side{position:fixed;left:0;top:0;bottom:0;width:min(86vw,320px);z-index:20;box-shadow:8px 0 30px rgba(0,0,0,.18)}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:19}
+  .note{position:fixed;left:0;right:0;bottom:0;width:auto;height:62%;z-index:15;border-left:0;border-top:1px solid var(--border);border-radius:12px 12px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+  .nb-body{padding:16px 18px 32px}
+  .nb-body h1{font-size:22px}
+  .gc{width:auto;left:10px;max-height:60%}
+  .listBtn{width:auto;padding:0 8px;gap:6px;font-size:13px}
+}
+@media (min-width:761px){.scrim{display:none}.listBtn span{display:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <nav class="ribbon" aria-label="Ribbon">
+    <button class="ib" id="rFiles" aria-pressed="true" title="Toggle partner list"><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+    <button class="ib" id="rSearch" title="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="ib" aria-pressed="true" title="Graph view"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="9" cy="18" r="2.2"/><path d="m8 7 8 1M7 8l1.6 8M16.6 9.6l-6 6.8"/></svg></button>
+    <div class="sp"></div>
+    <button class="ib" id="rReset" title="Reset graph"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+  </nav>
+
+  <aside class="side" id="side" aria-label="Partner list">
+    <div class="sideTop"><span class="t">SFN PARTNERS</span>
+      <button class="ib" id="expandAll" title="Expand or collapse all"><svg class="i" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg></button>
+      <button class="ib mob" id="sideClose" aria-label="Close list"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="sideSearch"><input class="inp" id="q" type="search" placeholder="Search people, organisations, notes…" autocomplete="off" aria-label="Search partners"></div>
+    <div class="tree" id="tree"></div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <section class="work">
+    <div class="tabs"><div class="tab on"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="9" cy="18" r="2.2"/><path d="m8 7 8 1M7 8l1.6 8M16.6 9.6l-6 6.8"/></svg>Graph view</div></div>
+    <div class="panes">
+      <div class="view">
+        <div class="vh">
+          <button class="ib mob listBtn" id="listBtn" aria-label="Open partner list"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>List</span></button>
+          <button class="ib dis" aria-hidden="true" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="ib dis" aria-hidden="true" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+          <div class="title">SFN partner network</div>
+          <button class="ib" id="fs" aria-pressed="false" title="Full screen"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          <button class="ib" id="vReset" title="Reset"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+        </div>
+        <div class="canvas" id="canvas">
+          <svg id="graph" class="noarrows" aria-label="Graph of SFN partners">
+            <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b0b0b0"/></marker></defs>
+            <g id="vp"><g id="edges"></g><g id="nodes"></g></g>
+          </svg>
+          <button class="ib gcBtn" id="gcOpen" hidden aria-label="Open graph settings" title="Graph settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+          <div class="gc" id="gc" aria-label="Graph settings">
+            <div class="gcTop">
+              <button class="ib" id="gcReset" title="Restore default settings"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+              <button class="ib" id="gcClose" aria-label="Close graph settings"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            </div>
+            <div class="sec"><button><svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Filters</button>
+              <div class="body">
+                <input class="inp" id="q2" type="search" placeholder="Search files…" autocomplete="off" aria-label="Search graph">
+                <div class="row"><span>Direct links to SFN</span><button class="tog" role="switch" aria-checked="true" data-edge="direct" aria-label="Show direct links"></button></div>
+                <div class="row"><span>Introductions</span><button class="tog" role="switch" aria-checked="true" data-edge="intro" aria-label="Show introductions"></button></div>
+                <div class="row"><span>County and school links</span><button class="tog" role="switch" aria-checked="true" data-edge="assoc" aria-label="Show county and school links"></button></div>
+                <div class="row"><span>Dead ends</span><button class="tog" role="switch" aria-checked="true" data-node="dead" aria-label="Show dead ends"></button></div>
+                <div class="row"><span>Not yet spoken to</span><button class="tog" role="switch" aria-checked="true" data-node="ghost" aria-label="Show contacts not yet spoken to"></button></div>
+              </div></div>
+            <div class="sec"><button><svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Groups</button>
+              <div class="body" id="groups"></div></div>
+            <div class="sec"><button><svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Display</button>
+              <div class="body">
+                <div class="note-s">Node size shows importance to the pilot, not funding or a signed agreement. Faded dots are dead ends or contacts not yet spoken to.</div>
+                <div class="row"><span>Arrows</span><button class="tog" role="switch" aria-checked="false" id="tArrows" aria-label="Show arrows"></button></div>
+                <label class="sl">Text fade threshold<input type="range" id="sFade" min="0.1" max="1.6" step="0.05" value="0.2"></label>
+                <label class="sl">Node size<input type="range" id="sNode" min="0.6" max="1.6" step="0.05" value="1"></label>
+                <label class="sl">Link thickness<input type="range" id="sLink" min="0.4" max="2.5" step="0.05" value="1"></label>
+                <button class="anim" id="animate">Animate</button>
+              </div></div>
+            <div class="sec closed"><button><svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Forces</button>
+              <div class="body">
+                <label class="sl">Center force<input type="range" id="fCenter" min="0" max="0.08" step="0.002" value="0.03"></label>
+                <label class="sl">Repel force<input type="range" id="fRepel" min="1000" max="15000" step="250" value="5200"></label>
+                <label class="sl">Link distance<input type="range" id="fLink" min="0.5" max="2" step="0.05" value="1"></label>
+              </div></div>
+          </div>
+                    <div class="zoom"><button class="ib" id="zin" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="ib" id="zout" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="ib" id="zfit" aria-label="Fit to screen"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2"/></svg></button></div>
+        </div>
+      </div>
+      <aside class="note" id="note" hidden aria-live="polite">
+        <div class="nh"><svg class="i" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span class="t" id="nTab"></span><button class="ib" id="nClose" aria-label="Close note"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+        <div class="nb-body" id="nBody"></div>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ===================== EDITABLE DATA =====================
+   ROLES: group colour, label and tag for each role.
+   NODES: id, label, role, status (relationship stage), importance (1-6; node size and label weight only),
+          contacts, notes, optional also: [{role, status, note}] for a second role on the same node.
+   LINKS: "direct" = direct relationship with SFN; "intro" = introduction (source introduced target);
+          "assoc" = geographic or organisational association (not an introduction).
+   Status words: met, agreed, co-designing, engaged, selected, verbal commitment, discussed, proposed,
+          quote received, call booked, call planned, upcoming, introduced, contacted, on hold, planned, to be confirmed.
+=========================================================== */
+const ROLES = {
+  sfn:       {label:"School Farm Network", tag:"sfn", color:"#B9A3FF"},
+  gov:       {label:"Counties and government", tag:"government", color:"#E3B95C"},
+  school:    {label:"Pilot schools", tag:"schools", color:"#B8946A"},
+  community: {label:"Community and school partners", tag:"community", color:"#C7A2A0"},
+  funder:    {label:"Funders", tag:"funders", color:"#73B97A"},
+  meals:     {label:"School meals", tag:"school-meals", color:"#E57F94"},
+  buyer:     {label:"Buyers", tag:"buyers", color:"#5AA9E6"},
+  water:     {label:"Water", tag:"water", color:"#4CBFB2"},
+  inputs:    {label:"Inputs, irrigation and credit", tag:"inputs", color:"#9F86E8"},
+  training:  {label:"Training and farm records", tag:"training", color:"#E08E5A"},
+  advice:    {label:"Advice and research", tag:"advice", color:"#D684CF"},
+  logistics: {label:"Logistics and supply chain", tag:"logistics", color:"#9AA5AE"},
+  insurance: {label:"Insurance", tag:"insurance", color:"#A9C25E"}
+};
+
+const NODES = [
+  {id:"sfn", label:"School Farm Network", role:"sfn", status:"", importance:6, contacts:["Matthew Benjamin, Founder and Managing Director"],
+   notes:"Farms on school land: hub farms, parents’ farms and young people’s plots, in Murang’a and Kajiado. The pilot is planned to start in early 2027, subject to funding."},
+
+  {id:"muranga", label:"Murang’a County", role:"gov", status:"engaged", importance:5,
+   contacts:["Prof Kiringai Kamau, County Executive Committee Member","Paul Nyamwamu","County Director of Education"],
+   notes:"The most engaged county. SFN visited schools with the county in October, and the county is finding more schools with enough land. It runs a county school meals programme from January 2027 (KES 200 million a year), with parents paying KES 15 a meal."},
+  {id:"kajiado", label:"Kajiado County", role:"gov", status:"engaged", importance:5,
+   contacts:["County Director of Education","Geoffrey, Sub-County Director of Education, Kajiado West"],
+   notes:"No county-wide school meals programme. The County Director of Education and the Kajiado West sub-county office are helping shortlist schools. SFN’s first school farm, at Oloosirkon, was in Kajiado."},
+  {id:"kuria", label:"Peter Kuria", role:"gov", status:"contacted", importance:2.5,
+   contacts:["Peter Kuria, Chair of the Murang’a multi-stakeholder platform (ACT Africa)"],
+   notes:"Heads Murang’a County’s multi-stakeholder platform, which has invited SFN to join. Emails since 9 November to arrange a call about community outreach for the pilot; a call was set for 23 November. He says the platform’s members mainly do capacity building and advocacy, not infrastructure."},
+
+  {id:"munyutha", label:"Munyutha", role:"school", status:"selected", importance:3, contacts:["Manyeki, head teacher"],
+   notes:"Parents’ farm school in Murang’a, on piped water, 343 pupils. About 70 parents already rent 1/8-acre plots from the school for KES 500 a season and grow maize and beans."},
+  {id:"ndutumi", label:"Ndutumi", role:"school", status:"selected", importance:2.5, contacts:[],
+   notes:"Parents’ farm school in Murang’a, 350 pupils, on piped water. Two parents rent plots today. Needs a pipe repair."},
+  {id:"olepolos", label:"Olepolos Primary", role:"school", status:"selected", importance:3, contacts:[],
+   notes:"Kajiado West, 400 pupils. Over 4 ha of flat, fenced land inside the school gate, on a tarmac road, with piped water from a community borehole. Planned as the herb farm and training hub."},
+  {id:"highschool", label:"Kajiado high school", role:"school", status:"to be confirmed", importance:2, contacts:[],
+   notes:"A high school in Kajiado West, on its own borehole, where students on the agriculture pathway will train. School still being confirmed."},
+  {id:"olooseos", label:"Olooseos", role:"school", status:"planned", importance:2, contacts:[],
+   notes:"Kajiado, 300 pupils and 1.6 ha. From 2028, young people trained on SFN’s farms in 2027 will run capsicum greenhouses and passion fruit here."},
+
+  {id:"rockefeller", label:"Rockefeller Foundation", short:"Rockefeller", role:"funder", status:"co-designing", importance:5,
+   contacts:["Peiman Milani","Maria Torrent","Ongaki","Mehrdad Ehsani (holds the Africa budget)"],
+   notes:"Co-designing the pilot since meeting at the Africa Food Systems Forum in Kigali in September. On 26 November: anchor the pilot on parents and young people, pool lunch payments so every pupil eats, and explore companies that already buy from outgrowers. Peiman has arranged a call with ETG’s chairman on 8 December."},
+  {id:"agakhan", label:"Aga Khan Foundation", short:"Aga Khan", role:"funder", status:"discussed", importance:3,
+   contacts:["Susan Otieno, Kenya CEO","Daniel, Programme Director"],
+   notes:"Met Susan Otieno at Bellagio; she is keen to co-design something with SFN. Met her Programme Director in October; follow-up sent in November."},
+  {id:"agra", label:"AGRA", role:"funder", status:"dead end", importance:2, contacts:["Nana","Bertha Mkandawire"],
+   notes:"AGRA first reached out after seeing a video of the first school farm, which led to the Africa Food Systems Forum. Call with Nana in November: AGRA is restructuring and funds no new projects until its current cycle ends in 2028. Its next strategy focuses on nutrition-sensitive agriculture."},
+
+  {id:"idp", label:"IDP Foundation", role:"funder", status:"dead end", importance:2, contacts:["Corina, CEO"],
+   notes:"Spent a week together at Bellagio. IDP works only with low-fee private schools, so it isn’t the right fit as an SFN funder."},
+  {id:"aecf", label:"AECF", role:"funder", status:"dead end", importance:1.5, contacts:["Fredrick Kiio, Associate Director Agribusiness"],
+   notes:"Funds only growth-stage businesses with three or more years of proven sales, and has no open Kenya funding. Fredrick offered to read the concept note in a personal capacity."},
+
+  {id:"scope", label:"SCOPE Kenya", role:"community", status:"dead end", importance:2, contacts:[],
+   notes:"Worked with SFN on community sensitisation and was planned to run outreach at the pilot schools. Removed as an SFN partner for now."},
+  {id:"villageimpact", label:"Village Impact", role:"community", status:"dead end", importance:1.5, contacts:[],
+   notes:"Canadian charity working with schools in Nakuru. Approached SFN to put farms at its schools but would not co-fund. Nakuru is no longer a pilot county option."},
+
+  {id:"f4e", label:"Food4Education", role:"meals", status:"proposed", importance:4.5,
+   contacts:["Rita Ruigi, Corporate & Individual Giving Manager","Brenda Kiptoo","Nixon"],
+   notes:"School meals, ingredient aggregation and impact data. Runs the school meals programme in Murang’a County from January 2027. Met Rita at Food4Education’s offices on 9 November. Rita then introduced Brenda and Nixon about joining F4E’s aggregator network; Brenda asked for a proposal, and SFN sent a three-part proposal on 11 November. No terms agreed."},
+
+  {id:"margaret", label:"Margaret Komen · Mace Foods", short:"Margaret Komen", role:"advice", status:"agreed", importance:4.5, contacts:["Margaret Komen, founder of Mace Foods"],
+   notes:"Joined SFN’s advisory board. Mace Foods has moved over 1,000 smallholders onto chillies and African leafy vegetables. First advisory call, 26 November: pay the person who farms, work through registered self-help groups, pay each farmer by M-Pesa from weighed records, fix weekly collection days. Introduced Spowdi and recommended KickStart.",
+   also:[{role:"buyer", status:"discussed", note:"Mace Foods is a potential buyer of dried crops and leafy vegetables. No buying commitment."}]},
+  {id:"agricorps", label:"AgriCorps", role:"advice", status:"met", importance:2, contacts:["Madeleen Husselman"],
+   notes:"Met Madeleen at Bellagio. In October she introduced SFN to Jide and Zipporah at One Acre Fund · Tupande, whom she knew through 4-K work. No discussion about working with AgriCorps itself."},
+  {id:"ciat", label:"Alliance of Bioversity International and CIAT", short:"Bioversity & CIAT", role:"advice", status:"contacted", importance:2, contacts:["Lisa Fuchs"],
+   notes:"Intended research partner: an independent check of the pilot’s results, and lunches designed to the lowest-cost nutritious menu from its Kenyan school meals study."},
+
+  {id:"herrmann", label:"Herrmann Kräuter", role:"buyer", status:"discussed", importance:4.5, contacts:["Philipp Siepe","Ina Jansen","Thomas Herrmann"],
+   notes:"German herb importer (Neuss) bringing in 300 to 400 tonnes of herbs a week. Has priced basil and chives delivered to Amsterdam. SFN has asked it to take about 29 t of basil and 20 t of chives a year; letter of intent pending."},
+  {id:"vanvugt", label:"Van Vugt Kruiden", role:"buyer", status:"discussed", importance:3.5, contacts:["Arjan, purchasing"],
+   notes:"Dutch herb importer. Met in October. Wants SFN’s farms set up export-ready to its standards, with a letter of intent subject to its audit. Asked for SFN’s product list."},
+  {id:"aromatic", label:"Aromatic Fresh", role:"buyer", status:"verbal commitment", importance:4.5, contacts:["Brian Selelo","Cherotich Nzau"],
+   notes:"Kenyan herb exporter. Has agreed verbally to take all of SFN’s herbs, and to partner with SFN on outdoor herbs grown by parents. Has provided its procedure manuals (production, irrigation and fertigation, processing, chemical handling), which are the basis for SFN’s training modules. Nothing signed yet; the letter of intent is pending."},
+  {id:"eag", label:"East African Growers", short:"E. African Growers", role:"buyer", status:"verbal commitment", importance:3, contacts:["Barbara Muthuki, Marketing"],
+   notes:"Kenyan exporter supplying Dubai. Has committed verbally to buy herbs from SFN from 2027; nothing signed yet, and the letter of intent is pending."},
+  {id:"freshhandling", label:"Fresh Handling · Greenfresh", short:"Fresh Handling", role:"buyer", status:"discussed", importance:2.5, contacts:["Twan Noteboom, purchasing and logistics","Roy Vijverberg","Willem Kea, Greenfresh"],
+   notes:"Dutch herb importer in Aalsmeer. Interested. GLOBALG.A.P. certification is required before any shipment. Video call being arranged."},
+  {id:"ekfc", label:"Emirates Flight Catering", short:"Emirates Catering", role:"buyer", status:"discussed", importance:4, contacts:["Mamta"],
+   notes:"Caters for about 109 airlines at Dubai airport. Call on 23 November: needs about 450 kg of parsley a day and about 150 kg each of mint and coriander, plus chives, spring onions and berries. Buys from the farm and arranges transport. Zero E. coli: its own lab tests, then an NSF audit. A meeting in Dubai is planned for January."},
+  {id:"elite", label:"Elite Agro", role:"buyer", status:"discussed", importance:3, contacts:["Fatima","Marvan Massoud"],
+   notes:"Large UAE distributor supplying almost every retailer and e-commerce platform there. Call on 26 November: distribution on commission, a trial first, then a decision meeting once it has SFN’s 2027 volumes. Advised against capsicum for the UAE."},
+  {id:"suma", label:"Suma Fruits", role:"buyer", status:"discussed", importance:1.5, contacts:["Bassam"],
+   notes:"Kuwaiti importer that already sells Kenyan basil. By email: interested in avocados and all kinds of berries rather than herbs. SFN has asked about varieties, volumes and packing, and whether Suma could take 11 t of strawberries a year. No commitment."},
+  {id:"zucchini", label:"Zucchini", role:"buyer", status:"verbal commitment", importance:4, contacts:[],
+   notes:"Nairobi greengrocer chain. Committed by phone to weekly volumes: about 1.2 t of coloured capsicum, 1 t of passion fruit, 5 t of red onions and 2,000 bunches of kale and spinach, plus small herb volumes. Pays market rate. Nothing signed yet."},
+  {id:"kenyafresh", label:"Kenya Fresh", role:"buyer", status:"discussed", importance:2, contacts:["Rachael","Priscilla"],
+   notes:"Kenyan exporter. Not taking outsourced herbs for export at the moment because of strict residue and pest rules, but interested in SFN’s farms. SFN suggested parents could grow French beans and baby corn for them. A call is still being arranged. No commitment."},
+  {id:"milly", label:"Milly Fruits", role:"buyer", status:"dead end", importance:1.5, contacts:[],
+   notes:"Offered to collect about 1 t a week of second-grade passion fruit at KES 18–24. SFN won’t sell to Milly Fruits: the price is too low."},
+  {id:"zawiri", label:"Zawiri Foods", role:"buyer", status:"discussed", importance:2.5, contacts:["Kevin Thiong’o (Enviu)"],
+   notes:"Dried-crop markets, aggregation and drying, and smallholder supply chains. Call on 11 November. No buying commitment."},
+
+  {id:"dns", label:"Davis & Shirtliff", role:"water", status:"discussed", importance:3.5, contacts:["Brian Nyagol, Paygo","Lydia Onditi, Sustainability","Henry Davis","Hassan (site survey)"],
+   notes:"Call on 20 November. SFN has applied to its sponsorship programme for boreholes, solar pumping, water treatment and a pipe repair at all four pilot sites; Lydia confirmed receipt on 23 November. Hassan is arranging a site survey to see which projects it can support. No support approved yet."},
+  {id:"worldserve", label:"WorldServe International", short:"WorldServe", role:"water", status:"on hold", importance:2, contacts:["David Kangethe"],
+   notes:"Drills boreholes, fits drinking water units at schools, supplies irrigation kits repaid from crop sales and runs a training farm in Kajiado. Its four Kajiado boreholes are mostly at churches and none serves a Kajiado West school. On hold: possibly working together on drilling as SFN expands."},
+  {id:"wellaware", label:"Well Aware", role:"water", status:"contacted", importance:2, contacts:["Mike"],
+   notes:"Builds solar boreholes for schools and communities, such as Loormeuti Primary in Kajiado. Replied positively by email on 17 November: open to a short call and sending a project request form. SFN shared school details and has proposed call times; no call held yet."},
+  {id:"givepower", label:"GivePower", role:"water", status:"discussed", importance:2.5, contacts:["Barrett Raftery, VP Strategic Partnerships"],
+   notes:"Call on 24 November. Treating salty water costs too much for farming, so its role is drinking water. Advice: start where water is fresh and farming is familiar, and own the supply chain."},
+  {id:"nia", label:"NIA Kenya", role:"water", status:"discussed", importance:2.5, contacts:["Programme Director (name not recorded)"],
+   notes:"Neighbors Initiative Alliance, Kajiado Central. Works in Kajiado and Makueni on clean water, solarised community water systems, sanitation, school rainwater storage, menstrual hygiene and child nutrition. Offered to take SFN to the schools it supports. Advice: get written agreements and a meter for community borehole water."},
+
+  {id:"oaf", label:"One Acre Fund · Tupande", short:"One Acre Fund", role:"inputs", status:"proposed", importance:3,
+   contacts:["Jide (Babajide Fateru)","Zipporah Wanjira","Claire Brosnihan, Global Partnerships"],
+   notes:"Input credit, field support and farmer and youth training. Madeleen Husselman (AgriCorps) introduced Jide and Zipporah in October; call on 21 October. On 30 October Tupande declined the original collaboration because its plans and budgets for the coming year are set. Separately, Maria Torrent at Rockefeller introduced John Mundy; Claire, covering for him, pointed back to the Kenya team. On 15 November SFN sent a revised proposal for parents and young people to use Tupande’s inputs directly; awaiting a reply."},
+  {id:"hgt", label:"Holland Greentech", role:"inputs", status:"discussed", importance:3, contacts:["Jan"],
+   notes:"Supplies seed, nursery inputs, crop protection and greenhouses, with field agronomists who visit customers. Would fund inputs and know-how at one Kajiado site from its own budget; does not sell on credit. Suggested cabbage and tomato for schools."},
+  {id:"spowdi", label:"Spowdi", role:"inputs", status:"introduced", importance:1.5, contacts:["Kingsley"],
+   notes:"Swedish solar irrigation that farmers rent and pay for as they use it. Margaret Komen introduced Kingsley by email on 26 November; SFN has asked for a call. No discussion held yet. No financing agreed."},
+  {id:"kickstart", label:"KickStart International", short:"KickStart", role:"inputs", status:"call booked", importance:2, contacts:["Pascal Maitha","Bethwel Amuhonda"],
+   notes:"Irrigation for smallholder farmers. Budgets a year at a time. Margaret Komen introduced Pascal by email on 26 November. Call booked for Tuesday 1 December, 11:00–11:30 Kenya time, with Pascal and Bethwel. No financing agreed."},
+
+  {id:"farmbetter", label:"Farmbetter", role:"training", status:"discussed", importance:2.5, contacts:["Alexander Valeton, partnerships lead"],
+   notes:"A farmer chatbot on WhatsApp, an app for field officers and a dashboard for SFN. Can build herb modules. Jan at Holland Greentech introduced Alexander on 25 November; call on 26 November. A free three-month trial with 10 farmers was discussed, and Alexander suggested talking again in 2–3 weeks. Nothing agreed."},
+  {id:"kuza", label:"Kuza", role:"training", status:"quote received", importance:2.5, contacts:["Sri"],
+   notes:"Training and young farmer enterprise platform. Proposal received for SFN’s training modules."},
+
+  {id:"geminia", label:"Geminia", role:"insurance", status:"quote received", importance:2, contacts:["Francis Ngari","Fredrick Nango"],
+   notes:"Crop and greenhouse insurance. Revised quotes on 12 November for basil and capsicum greenhouses, seedlings and establishment, and chives, mint, passion fruit and red onions. Theft is already covered for greenhouse crops and can be added for open-field crops. No cover purchased."},
+
+  {id:"etg", label:"ETG", role:"logistics", status:"upcoming", importance:3, contacts:["Mahesh Patel, Chairman and Founder"],
+   notes:"Pan-African agricultural group: farm inputs, pulses, commodities and logistics. Peiman has set up a call on Tuesday 8 December, 11:30–12:00 Kenya time, on ETG’s Kapunga model and possible partnership. No discussion held yet."},
+  {id:"simba", label:"Simba Colt", role:"logistics", status:"quote received", importance:1.5, contacts:["Peter"],
+   notes:"Lease quote for a refrigerated truck on 23 November. SFN has asked for more term and mileage options and what the price includes."},
+  {id:"bamm", label:"Bamm Tours", role:"logistics", status:"quote received", importance:1.5, contacts:["Charles"],
+   notes:"No refrigerated van available. Offered a 5-tonne refrigerated truck at KES 12,000 a day or KES 240,000 a month, including the driver, excluding fuel."},
+  {id:"sokofresh", label:"SokoFresh", role:"logistics", status:"introduced", importance:1.5, contacts:["Evans Komen"],
+   notes:"Solar cold rooms. Introduced on 14 November by Shubham Soni at Ecozen. SFN wrote to Evans and followed up on 25 November; no discussion held yet."},
+];
+
+const LINKS = [
+  // Direct relationships with SFN
+  ...["muranga","kajiado","kuria","munyutha","ndutumi","olepolos","highschool","olooseos","rockefeller","agakhan","agra","idp","aecf","scope","villageimpact","f4e","margaret","agricorps","ciat",
+      "herrmann","vanvugt","aromatic","eag","freshhandling","ekfc","elite","suma","zucchini","kenyafresh","milly","zawiri",
+      "dns","worldserve","wellaware","givepower","nia","oaf","hgt","kickstart","farmbetter","kuza","geminia","simba","bamm"]
+    .map(id=>({source:"sfn", target:id, type:"direct"})),
+  // Introductions: source introduced target
+  {source:"margaret", target:"spowdi", type:"intro", note:"Margaret introduced Spowdi"},
+  {source:"margaret", target:"kickstart", type:"intro", note:"Margaret recommended and connected KickStart"},
+  {source:"hgt", target:"farmbetter", type:"intro", note:"Jan at Holland Greentech introduced Alexander at Farmbetter"},
+  {source:"agricorps", target:"oaf", type:"intro", note:"Madeleen Husselman introduced Jide and Zipporah"},
+  {source:"rockefeller", target:"oaf", type:"intro", note:"Maria Torrent introduced John Mundy at One Acre Fund"},
+  {source:"rockefeller", target:"etg", type:"intro", note:"Peiman introduced Mahesh Patel at ETG"},
+  // Geographic or organisational associations (not introductions)
+  {source:"kuria", target:"muranga", type:"assoc", note:"Heads the county’s multi-stakeholder platform"},
+  {source:"f4e", target:"muranga", type:"assoc", note:"Runs the county school meals programme"},
+  {source:"munyutha", target:"muranga", type:"assoc", note:"School in Murang’a"},
+  {source:"ndutumi", target:"muranga", type:"assoc", note:"School in Murang’a"},
+  {source:"olepolos", target:"kajiado", type:"assoc", note:"School in Kajiado West"},
+  {source:"highschool", target:"kajiado", type:"assoc", note:"School in Kajiado West"},
+  {source:"olooseos", target:"kajiado", type:"assoc", note:"School in Kajiado"},
+  {source:"worldserve", target:"kajiado", type:"assoc", note:"Based and working in Kajiado"},
+  {source:"nia", target:"kajiado", type:"assoc", note:"Works in Kajiado Central and East"}
+];
+/* =================== END EDITABLE DATA =================== */
+
+const STATUS_COLOR = {"agreed":"#7BD88F","co-designing":"#7BD88F","engaged":"#7BD88F","selected":"#7BD88F","verbal commitment":"#B6E07A",
+  "discussed":"#7FB8F0","proposed":"#C4A3FF","quote received":"#F0C36B","call booked":"#6FD6E0","call planned":"#6FD6E0","upcoming":"#6FD6E0",
+  "introduced":"#9AA3AA","met":"#9AA3AA","dead end":"#7a7a7a","contacted":"#9AA3AA","on hold":"#F59A6B","planned":"#9AA3AA","to be confirmed":"#9AA3AA"};
+const DEFAULTS={fade:.2,node:1,link:1,center:.03,repel:5200,dist:1,arrows:false,edges:{direct:true,intro:true,assoc:true},nodes:{dead:true,ghost:true}};
+const S=JSON.parse(JSON.stringify(DEFAULTS));
+
+const NS="http://www.w3.org/2000/svg", $=s=>document.querySelector(s);
+const svg=$("#graph"), vp=$("#vp"), gE=$("#edges"), gN=$("#nodes");
+const byId={}; NODES.forEach(n=>byId[n.id]=n);
+const links=LINKS.filter(l=>byId[l.source]&&byId[l.target]).map(l=>({...l,s:byId[l.source],t:byId[l.target]}));
+const nbr={}; NODES.forEach(n=>nbr[n.id]=new Set([n.id]));
+links.forEach(l=>{nbr[l.s.id].add(l.t.id);nbr[l.t.id].add(l.s.id);});
+const ghost=n=>n.status==="introduced"||n.status==="upcoming";
+
+/* ---------- layout ---------- */
+const PORTRAIT=(window.innerWidth||1200)<(window.innerHeight||800)*0.9;
+const RX=PORTRAIT?230:420, RY=PORTRAIT?470:290; const LS=PORTRAIT?1.45:1;
+const ROLE_ORDER=["gov","school","community","meals","funder","advice","inputs","training","insurance","logistics","buyer","water"];
+const roleCount={}; NODES.forEach(n=>roleCount[n.role]=(roleCount[n.role]||0)+1);
+const roleKeys=ROLE_ORDER.filter(k=>ROLES[k]).concat(Object.keys(ROLES).filter(k=>k!=="sfn"&&!ROLE_ORDER.includes(k)));
+const totW=roleKeys.reduce((a,k)=>a+Math.sqrt(roleCount[k]||1),0);
+const roleAngle={}; let acc=-Math.PI/2; roleKeys.forEach(k=>{const w=Math.sqrt(roleCount[k]||1)/totW*Math.PI*2; roleAngle[k]=acc+w/2; acc+=w;});
+function sizes(){NODES.forEach(n=>{
+  n.r=(n.role==="sfn"?11:2.5+n.importance*1.35)*S.node;
+  n.fs=(n.role==="sfn"?12.5:(n.importance>=4?11.5:n.importance>=3?10.5:10))*LS;
+  n.fw=n.role==="sfn"?600:n.importance>=4?600:400;
+  n.minor=n.importance<3; n.gl=n.short||n.label; n.lw=n.gl.length*n.fs*0.55;});}
+sizes();
+let seed=7; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+function initPos(){seed=7; NODES.forEach(n=>{ n.vx=0;n.vy=0;
+  if(n.role==="sfn"){n.x=0;n.y=0;n.fx=0;n.fy=0;return;} n.fx=null;n.fy=null;
+  const a=roleAngle[n.role]+(rnd()-.5)*.5, d=(330+rnd()*120-n.importance*20)*.75; n.x=Math.cos(a)*d*RX/380; n.y=Math.sin(a)*d*RY/380;});}
+initPos();
+function tick(alpha){
+  const N=NODES.length;
+  for(let i=0;i<N;i++){const a=NODES[i]; for(let j=i+1;j<N;j++){const b=NODES[j];
+    let dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy||1,d=Math.sqrt(d2); const f=-S.repel*alpha/d2, fx=dx/d*f, fy=dy/d*f;
+    a.vx-=fx;a.vy-=fy;b.vx+=fx;b.vy+=fy;}}
+  links.forEach(l=>{const a=l.s,b=l.t; let dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)||1;
+    const len=(l.type==="direct"?150+(6-b.importance)*26:l.type==="assoc"?80:100)*S.dist, k=l.type==="direct"?.005:.05;
+    const f=(d-len)*k*alpha, fx=dx/d*f, fy=dy/d*f; if(a.fx==null){a.vx+=fx;a.vy+=fy;} if(b.fx==null){b.vx-=fx;b.vy-=fy;}});
+  NODES.forEach(n=>{if(n.fx!=null)return; const a=roleAngle[n.role]; if(a==null)return;
+    n.vx+=(Math.cos(a)*RX*S.dist-n.x)*S.center*alpha; n.vy+=(Math.sin(a)*RY*S.dist-n.y)*S.center*alpha;});
+  NODES.forEach(n=>{if(n.fx!=null){n.x=n.fx;n.y=n.fy;n.vx=n.vy=0;return;} n.vx*=.6;n.vy*=.6;n.x+=n.vx;n.y+=n.vy;});
+  collide();
+}
+const SAME=[];NODES.forEach((a,i)=>NODES.forEach((b,j)=>{if(j>i&&a.role===b.role&&a.role!=="sfn")SAME.push([a,b]);}));
+function box(n){const w=Math.max(n.r*2,n.lw*1.08)+8,h=n.r*2+n.fs+8;return{x:n.x-w/2,y:n.y-n.r-4,w,h};}
+function collide(){for(let p=0;p<2;p++)for(let i=0;i<NODES.length;i++){const a=NODES[i],A=box(a);
+  for(let j=i+1;j<NODES.length;j++){const b=NODES[j],B=box(b);
+    const ox=Math.min(A.x+A.w,B.x+B.w)-Math.max(A.x,B.x), oy=Math.min(A.y+A.h,B.y+B.h)-Math.max(A.y,B.y);
+    if(ox>0&&oy>0){const af=a.fx!=null,bf=b.fx!=null,wa=af?0:(bf?1:.5),wb=bf?0:(af?1:.5);
+      if(ox<oy){const s=(a.x<b.x?-1:1)*ox;a.x+=s*wa;b.x-=s*wb;}else{const s=(a.y<b.y?-1:1)*oy;a.y+=s*wa;b.y-=s*wb;}}}}}
+function settle(){let a=1;for(let i=0;i<500;i++){tick(a);a*=.992;}}
+settle();
+const FINAL=NODES.map(n=>({x:n.x,y:n.y}));
+
+/* ---------- draw ---------- */
+links.forEach(l=>{const p=document.createElementNS(NS,"path");p.setAttribute("class","edge "+l.type+(l.t.status==="dead end"?" dead":""));if(l.type==="intro")p.setAttribute("marker-end","url(#arrow)");gE.appendChild(p);l.el=p;});
+NODES.forEach(n=>{
+  const g=document.createElementNS(NS,"g");g.setAttribute("class","node"+(n.minor?" minor":""));g.setAttribute("tabindex","0");g.setAttribute("role","button");
+  g.setAttribute("aria-label",n.label+(n.status?", "+n.status:""));g.dataset.id=n.id;
+  const ring=document.createElementNS(NS,"circle");ring.setAttribute("class","ring");
+  const c=document.createElementNS(NS,"circle");c.setAttribute("class","c");c.setAttribute("fill",ROLES[n.role].color);if(ghost(n))c.setAttribute("fill-opacity",".45");
+  if(n.status==="dead end"){c.setAttribute("fill-opacity",".45");g.classList.add("dead");}
+  const t=document.createElementNS(NS,"text");t.setAttribute("text-anchor","middle");t.setAttribute("font-size",n.fs);t.setAttribute("font-weight",n.fw);t.textContent=n.short||n.label;
+  t.setAttribute("fill",n.status==="dead end"?"#a3a3a3":n.importance>=4||n.role==="sfn"?"#222":"#5c5c5c");
+  g.append(ring,c,t);gN.appendChild(g);n.el=g;n.c=c;n.ring=ring;n.t=t;});
+/* pick the node under the pointer: on the dot, on its label, or the nearest dot within a finger's reach */
+function pick(cx,cy,touch){const w=toWorld(cx,cy),k=view.k,reach=(touch?26:16)/k;let best=null,bd=1e9;
+  for(const n of NODES){if(!vis(n))continue;const dx=w.x-n.x,dy=w.y-n.y,d=Math.hypot(dx,dy);
+    if(d<=n.r+2/k)return n;
+    const lbl=Math.abs(dx)<=n.lw/2+3/k&&dy>=n.r&&dy<=n.r+n.fs+5/k&&!(svg.classList.contains("fade")&&n.minor);
+    const score=lbl?d*0.5:d; if((lbl||d<=n.r+reach)&&score<bd){bd=score;best=n;}}
+  return best;}
+function styleNodes(){NODES.forEach(n=>{n.c.setAttribute("r",n.r);n.ring.setAttribute("r",n.r+4);n.t.setAttribute("y",n.r+n.fs);});
+  links.forEach(l=>l.el.setAttribute("stroke-width",.8*S.link));}
+styleNodes();
+function draw(){
+  NODES.forEach(n=>n.el.setAttribute("transform",`translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`));
+  links.forEach(l=>{const a=l.s,b=l.t;let dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)||1;const pad=l.type==="intro"?3:0;
+    const x1=a.x+dx/d*a.r,y1=a.y+dy/d*a.r,x2=b.x-dx/d*(b.r+pad),y2=b.y-dy/d*(b.r+pad);
+    l.el.setAttribute("d",`M${x1},${y1} L${x2},${y2}`);});}
+draw();
+
+/* ---------- view ---------- */
+const gc=$("#gc");
+let view={x:0,y:0,k:1};
+function apply(){vp.setAttribute("transform",`translate(${view.x},${view.y}) scale(${view.k})`);svg.classList.toggle("fade",view.k<S.fade);}
+function vis(n){return n.el.style.display!=="none";}
+function fit(pad=36){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;NODES.forEach(n=>{if(!vis(n))return;const B=box(n);x0=Math.min(x0,B.x);y0=Math.min(y0,B.y);x1=Math.max(x1,B.x+B.w);y1=Math.max(y1,B.y+B.h);});
+  const gcW=!gc.hidden&&W>900?272:0; pad=Math.max(pad,W<=760?24:60);
+  const k=Math.min((W-gcW-pad*2)/(x1-x0),(H-pad*2)/(y1-y0),1.05);
+  view.k=k;view.x=(W-gcW)/2-(x0+x1)/2*k;view.y=H/2-(y0+y1)/2*k;apply();}
+function zoomAt(f,cx,cy){const k=Math.max(.2,Math.min(4,view.k*f)),r=k/view.k;view.x=cx-(cx-view.x)*r;view.y=cy-(cy-view.y)*r;view.k=k;apply();}
+function centre(n){requestAnimationFrame(()=>{const W=svg.clientWidth,H=svg.clientHeight,mob=window.innerWidth<=760;view.x=W/2-n.x*view.k;view.y=(mob?H*.3:H/2)-n.y*view.k;apply();});}
+
+/* ---------- interaction ---------- */
+const pts=new Map();let drag=null,pan=null,pinch=null,moved=false;
+function toWorld(cx,cy){const r=svg.getBoundingClientRect();return{x:(cx-r.left-view.x)/view.k,y:(cy-r.top-view.y)/view.k};}
+function nodeFrom(el){while(el&&el!==svg){if(el.classList&&el.classList.contains("node"))return byId[el.dataset.id];el=el.parentNode;}return null;}
+svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;
+  if(pts.size===2){drag=null;pan=null;const[a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)};return;}
+  const n=pick(e.clientX,e.clientY,e.pointerType!=="mouse");if(n)drag={n,sx:e.clientX,sy:e.clientY};else{pan={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};svg.classList.add("panning");}});
+svg.addEventListener("pointermove",e=>{
+  if(!pts.has(e.pointerId)){if(e.pointerType==="mouse"){const n=pick(e.clientX,e.clientY,false);hover(n?n.id:null);svg.style.cursor=n?"pointer":"";}return;}
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y),r=svg.getBoundingClientRect();zoomAt(d/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch.d=d;moved=true;return;}
+  if(drag){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>(e.pointerType==="mouse"?5:10))moved=true;if(!moved)return;const w=toWorld(e.clientX,e.clientY);drag.n.fx=w.x;drag.n.fy=w.y;hover(drag.n.id);reheat(.25);}
+  else if(pan){const dx=e.clientX-pan.x,dy=e.clientY-pan.y;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;view.x=pan.vx+dx;view.y=pan.vy+dy;apply();}});
+function up(e){pts.delete(e.pointerId);svg.classList.remove("panning");
+  if(pinch){if(pts.size<2)pinch=null;return;}
+  if(drag){const n=drag.n;if(!moved){select(n.id);}else if(n.role!=="sfn"){n.fx=null;n.fy=null;}else{n.fx=n.x;n.fy=n.y;}drag=null;if(e.pointerType!=="mouse")hover(null);return;}
+  if(pan){if(!moved)select(null);pan=null;}}
+svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
+svg.addEventListener("pointerleave",()=>{if(!drag)hover(null);});
+svg.addEventListener("wheel",e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top);},{passive:false});
+gN.addEventListener("keydown",e=>{const n=nodeFrom(e.target);if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();select(n.id);}});
+let raf=null,alpha=0;
+function reheat(a){alpha=Math.max(alpha,a);if(!raf)raf=requestAnimationFrame(loop);}
+function loop(){tick(alpha);draw();alpha*=.94;if(alpha>.005||drag)raf=requestAnimationFrame(loop);else{raf=null;alpha=0;}}
+
+/* ---------- highlight: hover previews, click keeps ---------- */
+let selected=null,hovered=null;
+function highlight(){const id=hovered||selected;svg.classList.toggle("focus",!!id);
+  NODES.forEach(n=>{n.el.classList.toggle("nb",!!id&&nbr[id].has(n.id));n.el.classList.toggle("sel",n.id===selected);n.el.classList.toggle("hov",n.id===hovered);});
+  links.forEach(l=>l.el.classList.toggle("nb",!!id&&(l.s.id===id||l.t.id===id)));}
+function hover(id){if(id===hovered)return;hovered=id;highlight();}
+
+/* ---------- note pane ---------- */
+const note=$("#note"),nBody=$("#nBody");
+const ICON={role:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  status:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',contacts:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>'};
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
+function prop(key,icon,content){const r=el("div","prop");const k=el("div","k");k.innerHTML=`<svg class="i" viewBox="0 0 24 24">${ICON[icon]}</svg>`;k.append(key);const v=el("div","vals");[].concat(content).forEach(x=>v.append(x));r.append(k,v);return r;}
+function pill(txt,color,st){const p=el("span","pill"+(st?" stp":""));if(color){const i=el("i");i.style.background=color;p.append(i);}p.append(txt);return p;}
+function ilink(n){const b=el("button","ilink",n.label);b.addEventListener("click",()=>{select(n.id);centre(n);});return b;}
+function select(id){
+  selected=id;highlight();document.querySelectorAll(".file").forEach(f=>f.classList.toggle("active",f.dataset.id===id));
+  if(!id){note.hidden=true;return;}
+  const n=byId[id];$("#nTab").textContent=n.label;nBody.innerHTML="";nBody.scrollTop=0;
+  nBody.append(el("h1",null,n.label));
+  const pr=el("div","props");pr.append(el("div","ph","Properties"));
+  pr.append(prop("role","role",pill("#"+ROLES[n.role].tag,ROLES[n.role].color)));
+  if(n.status)pr.append(prop("status","status",pill(n.status,STATUS_COLOR[n.status]||"#9AA3AA",true)));
+  if(n.contacts&&n.contacts.length)pr.append(prop("contacts","contacts",n.contacts.map(c=>el("span",null,c))));
+  nBody.append(pr);
+  if(n.notes)nBody.append(el("p",null,n.notes));
+  (n.also||[]).forEach(a=>{const d=el("div","also");const h=el("div","h");h.append("Also: ",pill("#"+ROLES[a.role].tag,ROLES[a.role].color),pill(a.status,STATUS_COLOR[a.status],true));d.append(h,el("div",null,a.note));nBody.append(d);});
+  const ls=links.filter(l=>(l.s.id===id||l.t.id===id)&&l.type!=="direct");
+  if(id!=="sfn"){
+    const direct=links.some(l=>l.type==="direct"&&l.t.id===id);
+    nBody.append(el("h2",null,"Links"));const ul=el("ul","links");
+    if(direct){const li=el("li");li.append("Direct relationship with ",ilink(byId.sfn));ul.append(li);}
+    else ul.append(el("li",null,"No direct discussion with SFN yet."));
+    ls.forEach(l=>{const o=l.s.id===id?l.t:l.s;const li=el("li");
+      if(l.type==="intro")li.append(l.s.id===id?"Introduced ":"Introduced by ",ilink(o));else li.append("Associated with ",ilink(o));
+      if(l.note)li.append(" — "+l.note);ul.append(li);});
+    nBody.append(ul);
+    nBody.append(el("div","bl",`Linked mentions: ${nbr[id].size-1}`));
+  } else {
+    nBody.append(el("h2",null,"Network"));
+    nBody.append(el("p",null,`${links.filter(l=>l.type==="direct").length} direct relationships, ${links.filter(l=>l.type==="intro").length} introductions and ${links.filter(l=>l.type==="assoc").length} geographic or organisational links.`));
+  }
+  note.hidden=false;closeSide();
+  if(!gc.hidden&&svg.clientWidth<1000){gc.hidden=true;$("#gcOpen").hidden=false;}
+}
+$("#nClose").addEventListener("click",()=>select(null));
+
+/* ---------- sidebar list (searchable alternative to the graph) ---------- */
+const tree=$("#tree"),q=$("#q"),q2=$("#q2");const hiddenRoles=new Set();const closedFolders=new Set();
+function matches(n,s){if(!s)return true;s=s.toLowerCase();return[n.label,n.notes,(n.contacts||[]).join(" "),n.status,ROLES[n.role].label,ROLES[n.role].tag,(n.also||[]).map(a=>a.note).join(" ")].join(" ").toLowerCase().includes(s);}
+function renderTree(){const s=q.value.trim();tree.innerHTML="";let count=0;
+  ["sfn",...roleKeys].forEach(k=>{const items=NODES.filter(n=>n.role===k&&matches(n,s)).sort((a,b)=>b.importance-a.importance||a.label.localeCompare(b.label));if(!items.length)return;
+    if(k==="sfn"){items.forEach(n=>{tree.append(file(n));count++;});return;}
+    const f=el("div","folder"+(closedFolders.has(k)&&!s?" closed":""));const b=el("button");b.setAttribute("aria-expanded",String(!f.classList.contains("closed")));
+    b.innerHTML='<svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><i class="dot"></i>';b.querySelector(".dot").style.background=ROLES[k].color;
+    b.append(ROLES[k].label);b.append(el("span","n",String(items.length)));
+    b.addEventListener("click",()=>{if(f.classList.toggle("closed"))closedFolders.add(k);else closedFolders.delete(k);b.setAttribute("aria-expanded",String(!f.classList.contains("closed")));});
+    const fs=el("div","files");items.forEach(n=>{fs.append(file(n));count++;});f.append(b,fs);tree.append(f);});
+  if(!count)tree.append(el("div","empty","No matches."));}
+function file(n){const b=el("button","file"+(n.id===selected?" active":""));b.dataset.id=n.id;b.append(el("span",null,n.label));if(n.status)b.append(el("span","s",n.status));
+  b.addEventListener("click",()=>{select(n.id);centre(n);});return b;}
+function search(v,src){if(src!==q)q.value=v;if(src!==q2)q2.value=v;const s=v.trim();
+  NODES.forEach(n=>n.el.classList.toggle("hit",!!s&&n.role!=="sfn"&&vis(n)&&matches(n,s)));renderTree();}
+q.addEventListener("input",()=>search(q.value,q));q2.addEventListener("input",()=>search(q2.value,q2));
+[q,q2].forEach(inp=>inp.addEventListener("keydown",e=>{if(e.key==="Enter"){const n=NODES.find(n=>n.role!=="sfn"&&vis(n)&&matches(n,inp.value.trim()));if(n){select(n.id);centre(n);}}}));
+$("#expandAll").addEventListener("click",()=>{if(closedFolders.size)closedFolders.clear();else roleKeys.forEach(k=>closedFolders.add(k));renderTree();});
+
+/* ---------- graph controls ---------- */
+document.querySelectorAll(".sec>button").forEach(b=>b.addEventListener("click",()=>b.parentNode.classList.toggle("closed")));
+function setTog(t,on){t.setAttribute("aria-checked",String(on));}
+function applyVisibility(){
+  NODES.forEach(n=>{const hide=n.role!=="sfn"&&(hiddenRoles.has(n.role)||(!S.nodes.dead&&n.status==="dead end")||(!S.nodes.ghost&&ghost(n)));n.el.style.display=hide?"none":"";});
+  links.forEach(l=>{l.el.style.display=(S.edges[l.type]&&vis(l.s)&&vis(l.t))?"":"none";});
+  svg.classList.toggle("noarrows",!S.arrows);search(q.value);}
+document.querySelectorAll(".tog[data-edge]").forEach(t=>t.addEventListener("click",()=>{const k=t.dataset.edge;S.edges[k]=!S.edges[k];setTog(t,S.edges[k]);applyVisibility();}));
+document.querySelectorAll(".tog[data-node]").forEach(t=>t.addEventListener("click",()=>{const k=t.dataset.node;S.nodes[k]=!S.nodes[k];setTog(t,S.nodes[k]);applyVisibility();}));
+$("#tArrows").addEventListener("click",e=>{S.arrows=!S.arrows;setTog(e.currentTarget,S.arrows);applyVisibility();});
+const groups=$("#groups");
+roleKeys.forEach(k=>{const b=el("button","grp");b.setAttribute("aria-pressed","true");const sw=el("span","sw");sw.style.background=ROLES[k].color;
+  b.append(sw,ROLES[k].label);b.append(el("code",null,"#"+ROLES[k].tag));b.title="Show or hide "+ROLES[k].label;
+  b.addEventListener("click",()=>{if(hiddenRoles.has(k))hiddenRoles.delete(k);else hiddenRoles.add(k);b.classList.toggle("off",hiddenRoles.has(k));b.setAttribute("aria-pressed",String(!hiddenRoles.has(k)));applyVisibility();});
+  groups.append(b);});
+const sl=(id,key,fn)=>$(id).addEventListener("input",e=>{S[key]=+e.target.value;fn();});
+sl("#sFade","fade",apply);
+sl("#sNode","node",()=>{sizes();styleNodes();reheat(.3);});
+sl("#sLink","link",styleNodes);
+sl("#fCenter","center",()=>reheat(.6));sl("#fRepel","repel",()=>reheat(.6));sl("#fLink","dist",()=>reheat(.6));
+function restoreSettings(){Object.assign(S,JSON.parse(JSON.stringify(DEFAULTS)));
+  $("#sFade").value=S.fade;$("#sNode").value=S.node;$("#sLink").value=S.link;$("#fCenter").value=S.center;$("#fRepel").value=S.repel;$("#fLink").value=S.dist;
+  document.querySelectorAll(".tog[data-edge],.tog[data-node]").forEach(t=>setTog(t,true));setTog($("#tArrows"),S.arrows);hiddenRoles.clear();groups.querySelectorAll(".grp").forEach(g=>{g.classList.remove("off");g.setAttribute("aria-pressed","true");});
+  sizes();styleNodes();applyVisibility();}
+$("#gcReset").addEventListener("click",()=>{restoreSettings();initPos();settle();draw();fit();});
+$("#gcClose").addEventListener("click",()=>{gc.hidden=true;$("#gcOpen").hidden=false;});
+$("#gcOpen").addEventListener("click",()=>{gc.hidden=false;$("#gcOpen").hidden=true;});
+
+/* ---------- chrome ---------- */
+const side=$("#side"),scrim=$("#scrim");const mobile=()=>window.innerWidth<=760;
+function openSide(){side.hidden=false;if(mobile())scrim.hidden=false;$("#rFiles").setAttribute("aria-pressed","true");}
+function closeSide(){if(mobile()){side.hidden=true;scrim.hidden=true;}}
+$("#listBtn").addEventListener("click",openSide);$("#sideClose").addEventListener("click",closeSide);scrim.addEventListener("click",closeSide);
+$("#rFiles").addEventListener("click",()=>{side.hidden=!side.hidden;$("#rFiles").setAttribute("aria-pressed",String(!side.hidden));requestAnimationFrame(()=>fit());});
+$("#rSearch").addEventListener("click",()=>{openSide();q.focus();});
+function resetAll(){search("",null);restoreSettings();select(null);hover(null);initPos();settle();draw();requestAnimationFrame(()=>fit());}
+$("#rReset").addEventListener("click",resetAll);$("#vReset").addEventListener("click",resetAll);
+$("#zin").addEventListener("click",()=>zoomAt(1.25,svg.clientWidth/2,svg.clientHeight/2));
+$("#zout").addEventListener("click",()=>zoomAt(.8,svg.clientWidth/2,svg.clientHeight/2));
+$("#zfit").addEventListener("click",()=>fit());
+$("#fs").addEventListener("click",()=>{const on=!document.body.classList.contains("full");document.body.classList.toggle("full",on);$("#fs").setAttribute("aria-pressed",String(on));
+  try{if(on&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(e){}
+  requestAnimationFrame(()=>fit());});
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("full")){document.body.classList.remove("full");$("#fs").setAttribute("aria-pressed","false");requestAnimationFrame(()=>fit());}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!note.hidden)select(null);else if(!side.hidden&&mobile())closeSide();}});
+let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>fit(),80);});
+
+if(mobile()){side.hidden=true;gc.hidden=true;$("#gcOpen").hidden=false;}
+renderTree();
+function animateIn(){initPos();draw();let a=1,i=0;(function intro(){for(let s=0;s<5&&i<500;s++,i++){tick(a);a*=.992;}draw();if(i<500)requestAnimationFrame(intro);else fit();})();}
+$("#animate").addEventListener("click",animateIn);
+requestAnimationFrame(()=>{fit();animateIn();});
+</script>
+</body>
+</html>
