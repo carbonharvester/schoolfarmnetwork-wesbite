@@ -213,7 +213,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
               <div class="body" id="groups"></div></div>
             <div class="sec"><button><svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Display</button>
               <div class="body">
-                <div class="note-s">Node size shows importance to the pilot, not funding or a signed agreement. Faded dots are dead ends or contacts not yet spoken to.</div>
+                <div class="note-s">Updated 27 November 2026. Node size shows importance to the pilot, not funding or a signed agreement. Faded dots are dead ends or contacts not yet spoken to.</div>
                 <div class="row"><span>Arrows</span><button class="tog" role="switch" aria-checked="false" id="tArrows" aria-label="Show arrows"></button></div>
                 <label class="sl">Text fade threshold<input type="range" id="sFade" min="0.1" max="1.6" step="0.05" value="0.2"></label>
                 <label class="sl">Node size<input type="range" id="sNode" min="0.6" max="1.6" step="0.05" value="1"></label>
@@ -269,24 +269,29 @@ const NODES = [
    notes:"Farms on school land: hub farms, parents’ farms and young people’s plots, in Murang’a and Kajiado. The pilot is planned to start in early 2027, subject to funding."},
 
   {id:"muranga", label:"Murang’a County", role:"gov", status:"engaged", importance:5,
-   contacts:["Prof Kiringai Kamau, County Executive Committee Member","Paul Nyamwamu","County Director of Education"],
+   contacts:["Prof Kiringai Kamau, County Executive Committee Member","Paul Nyamwamu","Paul Atenga, school visits","Catherine Wambui, County Director of Education"],
    notes:"The most engaged county. SFN visited schools with the county in October, and the county is finding more schools with enough land. It runs a county school meals programme from January 2027 (KES 200 million a year), with parents paying KES 15 a meal."},
   {id:"kajiado", label:"Kajiado County", role:"gov", status:"engaged", importance:5,
-   contacts:["County Director of Education","Geoffrey, Sub-County Director of Education, Kajiado West"],
+   contacts:["Geoffrey, Sub-County Director of Education, Kajiado West","Dr Martin Cheruiyot, County Director of Education"],
    notes:"No county-wide school meals programme. The County Director of Education and the Kajiado West sub-county office are helping shortlist schools. SFN’s first school farm, at Oloosirkon, was in Kajiado."},
   {id:"kuria", label:"Peter Kuria", role:"gov", status:"contacted", importance:2.5,
    contacts:["Peter Kuria, Chair of the Murang’a multi-stakeholder platform (ACT Africa)"],
    notes:"Heads Murang’a County’s multi-stakeholder platform, which has invited SFN to join. Emails since 9 November to arrange a call about community outreach for the pilot; a call was set for 23 November. He says the platform’s members mainly do capacity building and advocacy, not infrastructure."},
 
   {id:"munyutha", label:"Munyutha", role:"school", status:"selected", importance:3, contacts:["Manyeki, head teacher"],
+   decisions:[["Existing","About 70 parent plot tenants. Confirm a grower representative and board lead with head teacher Manyeki."],["Proposed","Parents grow crops with training and inputs. SFN buys graded produce and sells to buyers."],["Open","Choose the first crop and buyer. Agree input credit, deductions and farmer payment date."],["Meals proposed","SFN proposes covering KES 15 per meal for 343 pupils through Food4Education. Confirm settlement and reporting."]],
    notes:"Parents’ farm school in Murang’a, on piped water, 343 pupils. About 70 parents already rent 1/8-acre plots from the school for KES 500 a season and grow maize and beans."},
   {id:"ndutumi", label:"Ndutumi", role:"school", status:"selected", importance:2.5, contacts:[],
+   decisions:[["Existing","Two parent tenants and 350 pupils. Confirm the board contact and parent representative."],["Open","Repair the pipe, recruit interested growers and agree the first crop, buyer and payment terms."],["Meals proposed","Agree settlement with Food4Education for the KES 15 share per pupil."]],
    notes:"Parents’ farm school in Murang’a, 350 pupils, on piped water. Two parents rent plots today. Needs a pipe repair."},
   {id:"olepolos", label:"Olepolos Primary", role:"school", status:"selected", importance:3, contacts:[],
+   decisions:[["Proposed","SFN operates the hub and trains parents and young people. Holland Greentech is considering support."],["Open","Confirm the school lead, water capacity, crop allocation, buyer terms and how sales will fund lunches."]],
    notes:"Kajiado West, 400 pupils. Over 4 ha of flat, fenced land inside the school gate, on a tarmac road, with piped water from a community borehole. Planned as the herb farm and training hub."},
   {id:"highschool", label:"Kajiado high school", role:"school", status:"to be confirmed", importance:2, contacts:[],
+   decisions:[["Open","Confirm the school, board lead, student placements and responsibilities with Kajiado education officials."]],
    notes:"A high school in Kajiado West, on its own borehole, where students on the agriculture pathway will train. School still being confirmed."},
   {id:"olooseos", label:"Olooseos", role:"school", status:"planned", importance:2, contacts:[],
+   decisions:[["Planned for 2028","Confirm trained growers, local school lead, irrigation, buyer and lunch-payment arrangement."]],
    notes:"Kajiado, 300 pupils and 1.6 ha. From 2028, young people trained on SFN’s farms in 2027 will run capsicum greenhouses and passion fruit here."},
 
   {id:"rockefeller", label:"Rockefeller Foundation", short:"Rockefeller", role:"funder", status:"co-designing", importance:5,
@@ -310,6 +315,7 @@ const NODES = [
 
   {id:"f4e", label:"Food4Education", role:"meals", status:"proposed", importance:4.5,
    contacts:["Rita Ruigi, Corporate & Individual Giving Manager","Brenda Kiptoo","Nixon"],
+   decisions:[["Meal payments · proposed","Brenda to confirm how SFN would fund and reconcile the parent share for 693 pupils."],["Procurement · proposed","Request aggregator approval steps, eligible crops, specifications and ordering cycle."],["Impact data · discussed","Reconnect with Nixon Ouku on attendance, enrolment, meals and grower incomes. Agree measures and data sharing."]],
    notes:"School meals, ingredient aggregation and impact data. Runs the school meals programme in Murang’a County from January 2027. Met Rita at Food4Education’s offices on 9 November. Rita then introduced Brenda and Nixon about joining F4E’s aggregator network; Brenda asked for a proposal, and SFN sent a three-part proposal on 11 November. No terms agreed."},
 
   {id:"margaret", label:"Margaret Komen · Mace Foods", short:"Margaret Komen", role:"advice", status:"agreed", importance:4.5, contacts:["Margaret Komen, founder of Mace Foods"],
@@ -317,26 +323,26 @@ const NODES = [
    also:[{role:"buyer", status:"discussed", note:"Mace Foods is a potential buyer of dried crops and leafy vegetables. No buying commitment."}]},
   {id:"agricorps", label:"AgriCorps", role:"advice", status:"met", importance:2, contacts:["Madeleen Husselman"],
    notes:"Met Madeleen at Bellagio. In October she introduced SFN to Jide and Zipporah at One Acre Fund · Tupande, whom she knew through 4-K work. No discussion about working with AgriCorps itself."},
-  {id:"ciat", label:"Alliance of Bioversity International and CIAT", short:"Bioversity & CIAT", role:"advice", status:"contacted", importance:2, contacts:["Lisa Fuchs"],
-   notes:"Intended research partner: an independent check of the pilot’s results, and lunches designed to the lowest-cost nutritious menu from its Kenyan school meals study."},
+  {id:"ciat", label:"Alliance of Bioversity International and CIAT", short:"Bioversity & CIAT", role:"advice", status:"proposal under review", importance:2, contacts:["Lisa Fuchs"],
+   notes:"Intended research partner: an independent check of the pilot’s results, and lunches designed to the lowest-cost nutritious menu from its Kenyan school meals study. Lisa expects to respond to the revised proposal by Tuesday 1 December."},
 
   {id:"herrmann", label:"Herrmann Kräuter", role:"buyer", status:"discussed", importance:4.5, contacts:["Philipp Siepe","Ina Jansen","Thomas Herrmann"],
    notes:"German herb importer (Neuss) bringing in 300 to 400 tonnes of herbs a week. Has priced basil and chives delivered to Amsterdam. SFN has asked it to take about 29 t of basil and 20 t of chives a year; letter of intent pending."},
   {id:"vanvugt", label:"Van Vugt Kruiden", role:"buyer", status:"discussed", importance:3.5, contacts:["Arjan, purchasing"],
    notes:"Dutch herb importer. Met in October. Wants SFN’s farms set up export-ready to its standards, with a letter of intent subject to its audit. Asked for SFN’s product list."},
   {id:"aromatic", label:"Aromatic Fresh", role:"buyer", status:"verbal commitment", importance:4.5, contacts:["Brian Selelo","Cherotich Nzau"],
-   notes:"Kenyan herb exporter. Has agreed verbally to take all of SFN’s herbs, and to partner with SFN on outdoor herbs grown by parents. Has provided its procedure manuals (production, irrigation and fertigation, processing, chemical handling), which are the basis for SFN’s training modules. Nothing signed yet; the letter of intent is pending."},
+   notes:"Kenyan herb exporter. Has agreed verbally to take all of SFN’s herbs, and to partner with SFN on outdoor herbs grown by parents. Has provided its procedure manuals (production, irrigation and fertigation, processing, chemical handling), which are the basis for SFN’s training modules. Nothing signed yet; the letter of intent is pending. Written indicative terms from Brian: basil KES 370/kg, mint KES 350/kg, initially 100–150 kg of mint weekly. Deliver to Kitengela, usually paid in 30 days. Review 2028 chive volumes nearer production. Final volumes and terms remain open."},
   {id:"eag", label:"East African Growers", short:"E. African Growers", role:"buyer", status:"verbal commitment", importance:3, contacts:["Barbara Muthuki, Marketing"],
    notes:"Kenyan exporter supplying Dubai. Has committed verbally to buy herbs from SFN from 2027; nothing signed yet, and the letter of intent is pending."},
-  {id:"freshhandling", label:"Fresh Handling · Greenfresh", short:"Fresh Handling", role:"buyer", status:"discussed", importance:2.5, contacts:["Twan Noteboom, purchasing and logistics","Roy Vijverberg","Willem Kea, Greenfresh"],
-   notes:"Dutch herb importer in Aalsmeer. Interested. GLOBALG.A.P. certification is required before any shipment. Video call being arranged."},
-  {id:"ekfc", label:"Emirates Flight Catering", short:"Emirates Catering", role:"buyer", status:"discussed", importance:4, contacts:["Mamta"],
-   notes:"Caters for about 109 airlines at Dubai airport. Call on 23 November: needs about 450 kg of parsley a day and about 150 kg each of mint and coriander, plus chives, spring onions and berries. Buys from the farm and arranges transport. Zero E. coli: its own lab tests, then an NSF audit. A meeting in Dubai is planned for January."},
+  {id:"freshhandling", label:"Fresh Handling · Greenfresh", short:"Fresh Handling", role:"buyer", status:"call booked", importance:2.5, contacts:["Twan Noteboom, purchasing and logistics","Roy Vijverberg","Willem Kea, Greenfresh"],
+   notes:"Dutch herb importer in Aalsmeer. Interested. GLOBALG.A.P. certification is required before any shipment. Twan confirmed the call with Roy for 1 December at noon Kenya time."},
+  {id:"ekfc", label:"Emirates Flight Catering", short:"Emirates Catering", role:"buyer", status:"discussed", importance:4, contacts:["Mamta","Chandan Padmaraj, Sourcing Solutions"],
+   notes:"Caters for about 109 airlines at Dubai airport. Call on 23 November: needs about 450 kg of parsley a day and about 150 kg each of mint and coriander, plus chives, spring onions and berries. Buys from the farm and arranges transport. Zero E. coli: its own lab tests, then an NSF audit. A meeting in Dubai is planned for January. Chandan is to share volumes. Mamta requested farm certificates, growing methods, product test results, seasonality and ex-works prices."},
   {id:"elite", label:"Elite Agro", role:"buyer", status:"discussed", importance:3, contacts:["Fatima","Marvan Massoud"],
    notes:"Large UAE distributor supplying almost every retailer and e-commerce platform there. Call on 26 November: distribution on commission, a trial first, then a decision meeting once it has SFN’s 2027 volumes. Advised against capsicum for the UAE."},
   {id:"suma", label:"Suma Fruits", role:"buyer", status:"discussed", importance:1.5, contacts:["Bassam"],
    notes:"Kuwaiti importer that already sells Kenyan basil. By email: interested in avocados and all kinds of berries rather than herbs. SFN has asked about varieties, volumes and packing, and whether Suma could take 11 t of strawberries a year. No commitment."},
-  {id:"zucchini", label:"Zucchini", role:"buyer", status:"verbal commitment", importance:4, contacts:[],
+  {id:"zucchini", label:"Zucchini", role:"buyer", status:"verbal commitment", importance:4, contacts:["Rajiv"],
    notes:"Nairobi greengrocer chain. Committed by phone to weekly volumes: about 1.2 t of coloured capsicum, 1 t of passion fruit, 5 t of red onions and 2,000 bunches of kale and spinach, plus small herb volumes. Pays market rate. Nothing signed yet."},
   {id:"kenyafresh", label:"Kenya Fresh", role:"buyer", status:"discussed", importance:2, contacts:["Rachael","Priscilla"],
    notes:"Kenyan exporter. Not taking outsourced herbs for export at the moment because of strict residue and pest rules, but interested in SFN’s farms. SFN suggested parents could grow French beans and baby corn for them. A call is still being arranged. No commitment."},
@@ -375,16 +381,54 @@ const NODES = [
    notes:"Crop and greenhouse insurance. Revised quotes on 12 November for basil and capsicum greenhouses, seedlings and establishment, and chives, mint, passion fruit and red onions. Theft is already covered for greenhouse crops and can be added for open-field crops. No cover purchased."},
 
   {id:"etg", label:"ETG", role:"logistics", status:"upcoming", importance:3, contacts:["Mahesh Patel, Chairman and Founder"],
-   notes:"Pan-African agricultural group: farm inputs, pulses, commodities and logistics. Peiman has set up a call on Tuesday 8 December, 11:30–12:00 Kenya time, on ETG’s Kapunga model and possible partnership. No discussion held yet."},
+   notes:"Pan-African agricultural group: farm inputs, pulses, commodities and logistics. Peiman has set up a call on Tuesday 8 December, 11:30–12:00 Kenya time, on ETG’s Kapunga model and possible partnership. No discussion held yet. Main question for Mahesh: which lender backed Kapunga growers, who bore production and rejection losses, and can he introduce the person who structured the facility?"},
   {id:"simba", label:"Simba Colt", role:"logistics", status:"quote received", importance:1.5, contacts:["Peter"],
    notes:"Lease quote for a refrigerated truck on 23 November. SFN has asked for more term and mileage options and what the price includes."},
   {id:"bamm", label:"Bamm Tours", role:"logistics", status:"quote received", importance:1.5, contacts:["Charles"],
    notes:"No refrigerated van available. Offered a 5-tonne refrigerated truck at KES 12,000 a day or KES 240,000 a month, including the driver, excluding fuel."},
   {id:"sokofresh", label:"SokoFresh", role:"logistics", status:"introduced", importance:1.5, contacts:["Evans Komen"],
    notes:"Solar cold rooms. Introduced on 14 November by Shubham Soni at Ecozen. SFN wrote to Evans and followed up on 25 November; no discussion held yet."},
+  {"id":"parentsm","label":"Munyutha parent growers","role":"community","status":"engaged","importance":2,"notes":"About 70 parents rent plots. Confirm participating growers, crops and terms with their representatives."},
+  {"id":"parentsn","label":"Ndutumi parent growers","role":"community","status":"engaged","importance":2,"notes":"Two parents currently rent plots. Confirm demand for additional plots and participation terms."},
+  {"id":"boards","label":"School boards of management","role":"community","status":"to be confirmed","importance":2,"notes":"Confirm a board contact, land arrangements and school-level approval at each site."},
+  {"id":"youth","label":"Murang’a Youth Services","role":"training","status":"met","importance":2,"notes":"SFN met the county programme. Explore recruiting graduates as apprentices and agree selection with the county."},
+  {"id":"apprentices","label":"Young growers and apprentices","role":"community","status":"planned","importance":2,"notes":"Proposed pathway from practical training at the Kajiado hub to running a plot. Selection, stipends, land and buyer terms remain open."},
+  {"id":"ecobank","label":"Ecobank Ellevate","role":"funder","status":"contacted","importance":2,"notes":"Bertha Mkandawire at AGRA shared Vera-Marie Ayitey-Smith’s details. SFN asked about finance for young women growers. Awaiting terms."},
+  {"id":"sunculture","label":"SunCulture","role":"water","status":"discussed","importance":2,"notes":"Joseph Muttundu requested the drip irrigation scope and borehole pump-test report before estimating project value. Confirm which sites the reports cover."},
+  {"id":"sakata","label":"Sakata","role":"inputs","status":"discussed","importance":2,"notes":"Angus Douglas-Hamilton agreed to a Tuesday call about onion seed and starter packs. SFN proposed 2 pm Kenya time on 1 December. Time awaiting confirmation."},
+  {"id":"kalro","label":"KALRO Horticulture Research Institute","role":"inputs","status":"contacted","importance":2,"notes":"SFN wrote to Dr Joseph Njuguna about grafted passion fruit seedlings, grower training, seed, site tests and field trials. Awaiting reply."},
+  {"id":"keitt","label":"Keitt","role":"buyer","status":"discussed","importance":2,"notes":"Dipesh Devraj welcomed a visit once SFN has samples. Reconnect at first sample harvest."},
+  {"id":"xfresh","label":"Xfresh","role":"buyer","status":"discussed","importance":2,"notes":"Anne-Laure Gond and Dana discussed potential supply. Reconnect with certification and product analyses. Ginger and dried herb volumes remain open."},
+  {"id":"safaricom","label":"Safaricom Foundation","role":"funder","status":"on hold","importance":2,"notes":"Henry Kilonzo invited SFN to reconnect after the pilot with evidence of what worked. Share youth employment results."},
+  {"id":"quickmart","label":"Quickmart","role":"buyer","status":"introduction requested","importance":2,"notes":"Margaret asked Tedyline to arrange a retail introduction. Awaiting the connection."},
+  {"id":"carrefour","label":"Carrefour","role":"buyer","status":"introduction requested","importance":2,"notes":"Margaret asked Tedyline to arrange a retail introduction. Awaiting the connection."},
+  {"id":"naivas","label":"Naivas","role":"buyer","status":"introduction requested","importance":2,"notes":"Margaret asked Tedyline to arrange a retail introduction. Awaiting the connection."},
 ];
 
 const LINKS = [
+  {"source":"parentsm","target":"munyutha","type":"assoc","note":"Existing plot tenants"},
+  {"source":"parentsn","target":"ndutumi","type":"assoc","note":"Existing plot tenants"},
+  {"source":"youth","target":"muranga","type":"assoc","note":"County youth programme"},
+  {"source":"apprentices","target":"olepolos","type":"assoc","note":"Proposed training hub"},
+  {"source":"apprentices","target":"olooseos","type":"assoc","note":"Planned graduate plots"},
+  {"source":"margaret","target":"zucchini","type":"assoc","note":"SFN introduced Margaret and Rajiv"},
+  {"source":"agra","target":"ecobank","type":"assoc","note":"Bertha shared the Ellevate contact"},
+  {"source":"hgt","target":"olepolos","type":"assoc","note":"Site proposed to Holland Greentech"},
+  {"source":"f4e","target":"munyutha","type":"assoc","note":"Lunch payment proposed"},
+  {"source":"boards","target":"munyutha","type":"assoc","note":"School governance and local contact to confirm"},
+  {"source":"f4e","target":"ndutumi","type":"assoc","note":"Lunch payment proposed"},
+  {"source":"boards","target":"ndutumi","type":"assoc","note":"School governance and local contact to confirm"},
+  {"source":"margaret","target":"quickmart","type":"assoc","note":"Introduction requested via Tedyline"},
+  {"source":"margaret","target":"naivas","type":"assoc","note":"Introduction requested via Tedyline"},
+  {"source":"margaret","target":"carrefour","type":"assoc","note":"Introduction requested via Tedyline"},
+  {"source":"sfn","target":"sunculture","type":"direct","note":""},
+  {"source":"sfn","target":"sakata","type":"direct","note":""},
+  {"source":"sfn","target":"kalro","type":"direct","note":""},
+  {"source":"sfn","target":"ecobank","type":"direct","note":""},
+  {"source":"sfn","target":"keitt","type":"direct","note":""},
+  {"source":"sfn","target":"xfresh","type":"direct","note":""},
+  {"source":"sfn","target":"safaricom","type":"direct","note":""},
+  {"source":"sfn","target":"youth","type":"direct","note":""},
   // Direct relationships with SFN
   ...["muranga","kajiado","kuria","munyutha","ndutumi","olepolos","highschool","olooseos","rockefeller","agakhan","agra","idp","aecf","scope","villageimpact","f4e","margaret","agricorps","ciat",
       "herrmann","vanvugt","aromatic","eag","freshhandling","ekfc","elite","suma","zucchini","kenyafresh","milly","zawiri",
@@ -558,6 +602,7 @@ function select(id){
   if(n.status)pr.append(prop("status","status",pill(n.status,STATUS_COLOR[n.status]||"#9AA3AA",true)));
   if(n.contacts&&n.contacts.length)pr.append(prop("contacts","contacts",n.contacts.map(c=>el("span",null,c))));
   nBody.append(pr);
+  if(n.decisions){nBody.append(el("h2",null,"Pilot decisions"));for(const [stage,detail] of n.decisions){const item=el("p");item.append(el("strong",null,stage+" · "),detail);nBody.append(item);}}
   if(n.notes)nBody.append(el("p",null,n.notes));
   (n.also||[]).forEach(a=>{const d=el("div","also");const h=el("div","h");h.append("Also: ",pill("#"+ROLES[a.role].tag,ROLES[a.role].color),pill(a.status,STATUS_COLOR[a.status],true));d.append(h,el("div",null,a.note));nBody.append(d);});
   const ls=links.filter(l=>(l.s.id===id||l.t.id===id)&&l.type!=="direct");
@@ -565,7 +610,7 @@ function select(id){
     const direct=links.some(l=>l.type==="direct"&&l.t.id===id);
     nBody.append(el("h2",null,"Links"));const ul=el("ul","links");
     if(direct){const li=el("li");li.append("Direct relationship with ",ilink(byId.sfn));ul.append(li);}
-    else ul.append(el("li",null,"No direct discussion with SFN yet."));
+    else ul.append(el("li",null,"No separate direct link recorded."));
     ls.forEach(l=>{const o=l.s.id===id?l.t:l.s;const li=el("li");
       if(l.type==="intro")li.append(l.s.id===id?"Introduced ":"Introduced by ",ilink(o));else li.append("Associated with ",ilink(o));
       if(l.note)li.append(" — "+l.note);ul.append(li);});
