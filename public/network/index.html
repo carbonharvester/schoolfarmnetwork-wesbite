@@ -155,6 +155,24 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .listBtn{width:auto;padding:0 8px;gap:6px;font-size:13px}
 }
 @media (min-width:761px){.scrim{display:none}.listBtn span{display:none}}
+#layoutChoice{font:inherit;font-size:13px;border:1px solid var(--border);border-radius:5px;background:var(--bg);color:var(--text);padding:3px 5px}
+#categoryMap{display:none}
+.grouped #categoryMap{display:block;position:absolute;inset:0;overflow:auto;padding:clamp(12px,3vw,32px);background:var(--bg2);overscroll-behavior:contain}
+.grouped>#graph,.grouped>.gc,.grouped>.gcBtn,.grouped>.zoom,.grouped>.legend{display:none}
+.category-root,.category-member{display:flex;align-items:center;gap:9px;text-align:left;border:0;cursor:pointer;color:var(--text);background:transparent}
+.category-root{margin:0 auto 22px;position:relative;padding:7px 15px;border:1px solid var(--border2);border-radius:18px;background:var(--bg);font-weight:600}
+.category-root::after{content:"";position:absolute;top:100%;height:22px;left:50%;border-left:1px solid var(--border2)}
+.category-grid{columns:245px;column-gap:14px;border-top:1px solid var(--border2);padding-top:15px}
+.category-group{display:inline-block;vertical-align:top;width:100%;margin:0 0 14px;border:1px solid var(--border);border-top:3px solid var(--group-color);border-radius:8px;background:var(--bg);break-inside:avoid}
+.category-group summary{padding:10px 12px;cursor:pointer;font-weight:650;font-size:14px;overflow-wrap:anywhere}
+.category-group summary small{float:right;font-size:12px;font-weight:500;color:var(--muted)}
+.category-members{margin:0 12px 12px 20px;border-left:1px solid var(--border2);padding-left:10px}
+.category-member{position:relative;width:100%;min-height:31px;padding:4px 6px;border-radius:4px;font-size:13px;line-height:1.35}
+.category-member::before{content:"";position:absolute;left:-11px;width:13px;border-top:1px solid var(--border2)}
+.category-member i,.category-root i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--group-color)}
+.category-member:hover,.category-root:hover,.category-member.active,.category-root.active{background:var(--accent-bg)}
+@media(max-width:760px){.category-member{min-height:40px}.category-group summary{padding:12px}.vh>.dis{display:none}.category-grid{columns:1}}
+.edge{opacity:.15}.focus .edge.nb{opacity:1;stroke-width:2px}.node text{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -178,21 +196,22 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   <div class="scrim" id="scrim" hidden></div>
 
   <section class="work">
-    <div class="tabs"><div class="tab on"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="9" cy="18" r="2.2"/><path d="m8 7 8 1M7 8l1.6 8M16.6 9.6l-6 6.8"/></svg>Graph view</div></div>
+    <div class="tabs"><div class="tab on"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="9" cy="18" r="2.2"/><path d="m8 7 8 1M7 8l1.6 8M16.6 9.6l-6 6.8"/></svg>Partner network</div></div>
     <div class="panes">
       <div class="view">
         <div class="vh">
           <button class="ib mob listBtn" id="listBtn" aria-label="Open partner list"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>List</span></button>
           <button class="ib dis" aria-hidden="true" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
           <button class="ib dis" aria-hidden="true" tabindex="-1"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
-          <div class="title">SFN partner network</div>
+          <div class="title">SFN partner network</div><select id="layoutChoice" aria-label="Network layout"><option value="groups">Category list</option><option value="graph">Grouped map</option></select>
           <button class="ib" id="fs" aria-pressed="false" title="Full screen"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
           <button class="ib" id="vReset" title="Reset"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
         </div>
-        <div class="canvas" id="canvas">
+        <div class="canvas grouped" id="canvas">
+          <div id="categoryMap" aria-label="Partner network by category"></div>
           <svg id="graph" class="noarrows" aria-label="Graph of SFN partners">
             <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b0b0b0"/></marker></defs>
-            <g id="vp"><g id="edges"></g><g id="nodes"></g></g>
+            <g id="vp"><g id="categoryFrames"></g><g id="edges"></g><g id="nodes"></g></g>
           </svg>
           <button class="ib gcBtn" id="gcOpen" hidden aria-label="Open graph settings" title="Graph settings"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
           <div class="gc" id="gc" aria-label="Graph settings">
@@ -218,14 +237,9 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
                 <label class="sl">Text fade threshold<input type="range" id="sFade" min="0.1" max="1.6" step="0.05" value="0.2"></label>
                 <label class="sl">Node size<input type="range" id="sNode" min="0.6" max="1.6" step="0.05" value="1"></label>
                 <label class="sl">Link thickness<input type="range" id="sLink" min="0.4" max="2.5" step="0.05" value="1"></label>
-                <button class="anim" id="animate">Animate</button>
+                
               </div></div>
-            <div class="sec closed"><button><svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Forces</button>
-              <div class="body">
-                <label class="sl">Center force<input type="range" id="fCenter" min="0" max="0.08" step="0.002" value="0.03"></label>
-                <label class="sl">Repel force<input type="range" id="fRepel" min="1000" max="15000" step="250" value="5200"></label>
-                <label class="sl">Link distance<input type="range" id="fLink" min="0.5" max="2" step="0.05" value="1"></label>
-              </div></div>
+            
           </div>
                     <div class="zoom"><button class="ib" id="zin" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="ib" id="zout" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="ib" id="zfit" aria-label="Fit to screen"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2"/></svg></button></div>
         </div>
@@ -469,48 +483,42 @@ links.forEach(l=>{nbr[l.s.id].add(l.t.id);nbr[l.t.id].add(l.s.id);});
 const ghost=n=>n.status==="introduced"||n.status==="upcoming";
 
 /* ---------- layout ---------- */
-const PORTRAIT=(window.innerWidth||1200)<(window.innerHeight||800)*0.9;
-const RX=PORTRAIT?230:420, RY=PORTRAIT?470:290; const LS=PORTRAIT?1.45:1;
-const ROLE_ORDER=["gov","school","community","meals","funder","advice","inputs","training","insurance","logistics","buyer","water"];
-const roleCount={}; NODES.forEach(n=>roleCount[n.role]=(roleCount[n.role]||0)+1);
-const roleKeys=ROLE_ORDER.filter(k=>ROLES[k]).concat(Object.keys(ROLES).filter(k=>k!=="sfn"&&!ROLE_ORDER.includes(k)));
-const totW=roleKeys.reduce((a,k)=>a+Math.sqrt(roleCount[k]||1),0);
-const roleAngle={}; let acc=-Math.PI/2; roleKeys.forEach(k=>{const w=Math.sqrt(roleCount[k]||1)/totW*Math.PI*2; roleAngle[k]=acc+w/2; acc+=w;});
-function sizes(){NODES.forEach(n=>{
-  n.r=(n.role==="sfn"?11:2.5+n.importance*1.35)*S.node;
-  n.fs=(n.role==="sfn"?12.5:(n.importance>=4?11.5:n.importance>=3?10.5:10))*LS;
-  n.fw=n.role==="sfn"?600:n.importance>=4?600:400;
-  n.minor=n.importance<3; n.gl=n.short||n.label; n.lw=n.gl.length*n.fs*0.55;});}
+const roleKeys=Object.keys(ROLES).filter(role=>role!=="sfn");
+const frames=$("#categoryFrames");
+const cardWidth=245, rowHeight=27, gutter=20;
+let layoutBounds={x:0,y:-45,w:1,h:1};
+function sizes(){for(const n of NODES){
+  n.r=(n.role==="sfn"?9:3+n.importance*.65)*S.node;
+  n.fs=n.role==="sfn"?17:14;n.fw=n.role==="sfn"?650:450;
+  n.minor=n.importance<3;n.gl=n.short||n.label;
+}}
 sizes();
-let seed=7; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
-function initPos(){seed=7; NODES.forEach(n=>{ n.vx=0;n.vy=0;
-  if(n.role==="sfn"){n.x=0;n.y=0;n.fx=0;n.fy=0;return;} n.fx=null;n.fy=null;
-  const a=roleAngle[n.role]+(rnd()-.5)*.5, d=(330+rnd()*120-n.importance*20)*.75; n.x=Math.cos(a)*d*RX/380; n.y=Math.sin(a)*d*RY/380;});}
-initPos();
-function tick(alpha){
-  const N=NODES.length;
-  for(let i=0;i<N;i++){const a=NODES[i]; for(let j=i+1;j<N;j++){const b=NODES[j];
-    let dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy||1,d=Math.sqrt(d2); const f=-S.repel*alpha/d2, fx=dx/d*f, fy=dy/d*f;
-    a.vx-=fx;a.vy-=fy;b.vx+=fx;b.vy+=fy;}}
-  links.forEach(l=>{const a=l.s,b=l.t; let dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)||1;
-    const len=(l.type==="direct"?150+(6-b.importance)*26:l.type==="assoc"?80:100)*S.dist, k=l.type==="direct"?.005:.05;
-    const f=(d-len)*k*alpha, fx=dx/d*f, fy=dy/d*f; if(a.fx==null){a.vx+=fx;a.vy+=fy;} if(b.fx==null){b.vx-=fx;b.vy-=fy;}});
-  NODES.forEach(n=>{if(n.fx!=null)return; const a=roleAngle[n.role]; if(a==null)return;
-    n.vx+=(Math.cos(a)*RX*S.dist-n.x)*S.center*alpha; n.vy+=(Math.sin(a)*RY*S.dist-n.y)*S.center*alpha;});
-  NODES.forEach(n=>{if(n.fx!=null){n.x=n.fx;n.y=n.fy;n.vx=n.vy=0;return;} n.vx*=.6;n.vy*=.6;n.x+=n.vx;n.y+=n.vy;});
-  collide();
+function svgElement(tag,attrs){
+  const e=document.createElementNS(NS,tag);
+  for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
+  return e;
 }
-const SAME=[];NODES.forEach((a,i)=>NODES.forEach((b,j)=>{if(j>i&&a.role===b.role&&a.role!=="sfn")SAME.push([a,b]);}));
-function box(n){const w=Math.max(n.r*2,n.lw*1.08)+8,h=n.r*2+n.fs+8;return{x:n.x-w/2,y:n.y-n.r-4,w,h};}
-function collide(){for(let p=0;p<2;p++)for(let i=0;i<NODES.length;i++){const a=NODES[i],A=box(a);
-  for(let j=i+1;j<NODES.length;j++){const b=NODES[j],B=box(b);
-    const ox=Math.min(A.x+A.w,B.x+B.w)-Math.max(A.x,B.x), oy=Math.min(A.y+A.h,B.y+B.h)-Math.max(A.y,B.y);
-    if(ox>0&&oy>0){const af=a.fx!=null,bf=b.fx!=null,wa=af?0:(bf?1:.5),wb=bf?0:(af?1:.5);
-      if(ox<oy){const s=(a.x<b.x?-1:1)*ox;a.x+=s*wa;b.x-=s*wb;}else{const s=(a.y<b.y?-1:1)*oy;a.y+=s*wa;b.y-=s*wb;}}}}}
-function settle(){let a=1;for(let i=0;i<500;i++){tick(a);a*=.992;}}
-settle();
-const FINAL=NODES.map(n=>({x:n.x,y:n.y}));
-
+function arrangeCategories(){
+  const columns=window.innerWidth<=760?2:3;
+  const heights=Array(columns).fill(18);
+  const width=columns*(cardWidth+gutter)-gutter;
+  const hub=byId.sfn;hub.x=width/2-80;hub.y=-18;
+  frames.replaceChildren();
+  for(const role of roleKeys){
+    const members=NODES.filter(n=>n.role===role&&(!n.el||vis(n))).sort((a,b)=>a.label.localeCompare(b.label));
+    if(!members.length)continue;
+    const col=heights.indexOf(Math.min(...heights));
+    const x=col*(cardWidth+gutter),y=heights[col],height=48+members.length*rowHeight;
+    const rect=svgElement("rect",{x,y,width:cardWidth,height,rx:10,fill:ROLES[role].color,"fill-opacity":.09,stroke:ROLES[role].color});
+    const title=svgElement("text",{x:x+14,y:y+23,"font-size":15,"font-weight":650,fill:"#262626"});
+    title.textContent=ROLES[role].label;
+    frames.append(rect,title);
+    members.forEach((n,i)=>{n.x=x+18;n.y=y+47+i*rowHeight;});
+    heights[col]+=height+gutter;
+  }
+  layoutBounds={x:-6,y:-42,w:width+12,h:Math.max(...heights)+28};
+}
+arrangeCategories();
 /* ---------- draw ---------- */
 links.forEach(l=>{const p=document.createElementNS(NS,"path");p.setAttribute("class","edge "+l.type+(l.t.status==="dead end"?" dead":""));if(l.type==="intro")p.setAttribute("marker-end","url(#arrow)");gE.appendChild(p);l.el=p;});
 NODES.forEach(n=>{
@@ -519,17 +527,14 @@ NODES.forEach(n=>{
   const ring=document.createElementNS(NS,"circle");ring.setAttribute("class","ring");
   const c=document.createElementNS(NS,"circle");c.setAttribute("class","c");c.setAttribute("fill",ROLES[n.role].color);if(ghost(n))c.setAttribute("fill-opacity",".45");
   if(n.status==="dead end"){c.setAttribute("fill-opacity",".45");g.classList.add("dead");}
-  const t=document.createElementNS(NS,"text");t.setAttribute("text-anchor","middle");t.setAttribute("font-size",n.fs);t.setAttribute("font-weight",n.fw);t.textContent=n.short||n.label;
+  const t=document.createElementNS(NS,"text");t.setAttribute("text-anchor","start");t.setAttribute("font-size",n.fs);t.setAttribute("font-weight",n.fw);t.textContent=n.short||n.label;
   t.setAttribute("fill",n.status==="dead end"?"#a3a3a3":n.importance>=4||n.role==="sfn"?"#222":"#5c5c5c");
   g.append(ring,c,t);gN.appendChild(g);n.el=g;n.c=c;n.ring=ring;n.t=t;});
 /* pick the node under the pointer: on the dot, on its label, or the nearest dot within a finger's reach */
-function pick(cx,cy,touch){const w=toWorld(cx,cy),k=view.k,reach=(touch?26:16)/k;let best=null,bd=1e9;
-  for(const n of NODES){if(!vis(n))continue;const dx=w.x-n.x,dy=w.y-n.y,d=Math.hypot(dx,dy);
-    if(d<=n.r+2/k)return n;
-    const lbl=Math.abs(dx)<=n.lw/2+3/k&&dy>=n.r&&dy<=n.r+n.fs+5/k&&!(svg.classList.contains("fade")&&n.minor);
-    const score=lbl?d*0.5:d; if((lbl||d<=n.r+reach)&&score<bd){bd=score;best=n;}}
-  return best;}
-function styleNodes(){NODES.forEach(n=>{n.c.setAttribute("r",n.r);n.ring.setAttribute("r",n.r+4);n.t.setAttribute("y",n.r+n.fs);});
+function pick(cx,cy,touch){const w=toWorld(cx,cy);
+  return NODES.find(n=>vis(n)&&Math.abs(w.y-n.y)<rowHeight/2&&w.x>=n.x-n.r-4&&w.x<=n.x+n.r+7+(n.t.getComputedTextLength()||n.gl.length*7))||null;
+}
+function styleNodes(){NODES.forEach(n=>{n.c.setAttribute("r",n.r);n.ring.setAttribute("r",n.r+4);n.t.setAttribute("x",n.r+6);n.t.setAttribute("y",5);if(n.t.getComputedTextLength()>cardWidth-42){n.t.setAttribute("textLength",cardWidth-42);n.t.setAttribute("lengthAdjust","spacingAndGlyphs");}});
   links.forEach(l=>l.el.setAttribute("stroke-width",.8*S.link));}
 styleNodes();
 function draw(){
@@ -545,12 +550,12 @@ let view={x:0,y:0,k:1};
 function apply(){vp.setAttribute("transform",`translate(${view.x},${view.y}) scale(${view.k})`);svg.classList.toggle("fade",view.k<S.fade);}
 function vis(n){return n.el.style.display!=="none";}
 function fit(pad=36){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
-  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;NODES.forEach(n=>{if(!vis(n))return;const B=box(n);x0=Math.min(x0,B.x);y0=Math.min(y0,B.y);x1=Math.max(x1,B.x+B.w);y1=Math.max(y1,B.y+B.h);});
-  const gcW=!gc.hidden&&W>900?272:0; pad=Math.max(pad,W<=760?24:60);
-  const k=Math.min((W-gcW-pad*2)/(x1-x0),(H-pad*2)/(y1-y0),1.05);
+  const {x:x0,y:y0,w,h}=layoutBounds,x1=x0+w,y1=y0+h;
+  const gcW=0;pad=16;
+  const k=Math.min((W-pad*2)/w,(H-pad*2)/h,1.4);
   view.k=k;view.x=(W-gcW)/2-(x0+x1)/2*k;view.y=H/2-(y0+y1)/2*k;apply();}
 function zoomAt(f,cx,cy){const k=Math.max(.2,Math.min(4,view.k*f)),r=k/view.k;view.x=cx-(cx-view.x)*r;view.y=cy-(cy-view.y)*r;view.k=k;apply();}
-function centre(n){requestAnimationFrame(()=>{const W=svg.clientWidth,H=svg.clientHeight,mob=window.innerWidth<=760;view.x=W/2-n.x*view.k;view.y=(mob?H*.3:H/2)-n.y*view.k;apply();});}
+function centre(n){if(layoutChoice.value==="groups"){revealCategory(n);return;}requestAnimationFrame(()=>{const W=svg.clientWidth,H=svg.clientHeight,mob=window.innerWidth<=760;view.x=W/2-n.x*view.k;view.y=(mob?H*.3:H/2)-n.y*view.k;apply();});}
 
 /* ---------- interaction ---------- */
 const pts=new Map();let drag=null,pan=null,pinch=null,moved=false;
@@ -558,25 +563,21 @@ function toWorld(cx,cy){const r=svg.getBoundingClientRect();return{x:(cx-r.left-
 function nodeFrom(el){while(el&&el!==svg){if(el.classList&&el.classList.contains("node"))return byId[el.dataset.id];el=el.parentNode;}return null;}
 svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;
   if(pts.size===2){drag=null;pan=null;const[a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)};return;}
-  const n=pick(e.clientX,e.clientY,e.pointerType!=="mouse");if(n)drag={n,sx:e.clientX,sy:e.clientY};else{pan={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};svg.classList.add("panning");}});
+  const n=pick(e.clientX,e.clientY,e.pointerType!=="mouse");if(n)drag={n,sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y};else{pan={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};svg.classList.add("panning");}});
 svg.addEventListener("pointermove",e=>{
   if(!pts.has(e.pointerId)){if(e.pointerType==="mouse"){const n=pick(e.clientX,e.clientY,false);hover(n?n.id:null);svg.style.cursor=n?"pointer":"";}return;}
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pinch&&pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y),r=svg.getBoundingClientRect();zoomAt(d/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch.d=d;moved=true;return;}
-  if(drag){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>(e.pointerType==="mouse"?5:10))moved=true;if(!moved)return;const w=toWorld(e.clientX,e.clientY);drag.n.fx=w.x;drag.n.fy=w.y;hover(drag.n.id);reheat(.25);}
+  if(drag){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>(e.pointerType==="mouse"?5:10))moved=true;if(!moved)return;view.x=drag.vx+e.clientX-drag.sx;view.y=drag.vy+e.clientY-drag.sy;apply();}
   else if(pan){const dx=e.clientX-pan.x,dy=e.clientY-pan.y;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;view.x=pan.vx+dx;view.y=pan.vy+dy;apply();}});
 function up(e){pts.delete(e.pointerId);svg.classList.remove("panning");
   if(pinch){if(pts.size<2)pinch=null;return;}
-  if(drag){const n=drag.n;if(!moved){select(n.id);}else if(n.role!=="sfn"){n.fx=null;n.fy=null;}else{n.fx=n.x;n.fy=n.y;}drag=null;if(e.pointerType!=="mouse")hover(null);return;}
+  if(drag){const n=drag.n;if(!moved){select(n.id);}drag=null;if(e.pointerType!=="mouse")hover(null);return;}
   if(pan){if(!moved)select(null);pan=null;}}
 svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up);
 svg.addEventListener("pointerleave",()=>{if(!drag)hover(null);});
 svg.addEventListener("wheel",e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top);},{passive:false});
 gN.addEventListener("keydown",e=>{const n=nodeFrom(e.target);if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();select(n.id);}});
-let raf=null,alpha=0;
-function reheat(a){alpha=Math.max(alpha,a);if(!raf)raf=requestAnimationFrame(loop);}
-function loop(){tick(alpha);draw();alpha*=.94;if(alpha>.005||drag)raf=requestAnimationFrame(loop);else{raf=null;alpha=0;}}
-
 /* ---------- highlight: hover previews, click keeps ---------- */
 let selected=null,hovered=null;
 function highlight(){const id=hovered||selected;svg.classList.toggle("focus",!!id);
@@ -593,7 +594,7 @@ function prop(key,icon,content){const r=el("div","prop");const k=el("div","k");k
 function pill(txt,color,st){const p=el("span","pill"+(st?" stp":""));if(color){const i=el("i");i.style.background=color;p.append(i);}p.append(txt);return p;}
 function ilink(n){const b=el("button","ilink",n.label);b.addEventListener("click",()=>{select(n.id);centre(n);});return b;}
 function select(id){
-  selected=id;highlight();document.querySelectorAll(".file").forEach(f=>f.classList.toggle("active",f.dataset.id===id));
+  selected=id;highlight();categoryMap.querySelectorAll("[data-partner]").forEach(b=>b.classList.toggle("active",b.dataset.partner===id));document.querySelectorAll(".file").forEach(f=>f.classList.toggle("active",f.dataset.id===id));
   if(!id){note.hidden=true;return;}
   const n=byId[id];$("#nTab").textContent=n.label;nBody.innerHTML="";nBody.scrollTop=0;
   nBody.append(el("h1",null,n.label));
@@ -640,7 +641,7 @@ function renderTree(){const s=q.value.trim();tree.innerHTML="";let count=0;
 function file(n){const b=el("button","file"+(n.id===selected?" active":""));b.dataset.id=n.id;b.append(el("span",null,n.label));if(n.status)b.append(el("span","s",n.status));
   b.addEventListener("click",()=>{select(n.id);centre(n);});return b;}
 function search(v,src){if(src!==q)q.value=v;if(src!==q2)q2.value=v;const s=v.trim();
-  NODES.forEach(n=>n.el.classList.toggle("hit",!!s&&n.role!=="sfn"&&vis(n)&&matches(n,s)));renderTree();}
+  NODES.forEach(n=>n.el.classList.toggle("hit",!!s&&n.role!=="sfn"&&vis(n)&&matches(n,s)));renderTree();renderCategories();}
 q.addEventListener("input",()=>search(q.value,q));q2.addEventListener("input",()=>search(q2.value,q2));
 [q,q2].forEach(inp=>inp.addEventListener("keydown",e=>{if(e.key==="Enter"){const n=NODES.find(n=>n.role!=="sfn"&&vis(n)&&matches(n,inp.value.trim()));if(n){select(n.id);centre(n);}}}));
 $("#expandAll").addEventListener("click",()=>{if(closedFolders.size)closedFolders.clear();else roleKeys.forEach(k=>closedFolders.add(k));renderTree();});
@@ -651,7 +652,7 @@ function setTog(t,on){t.setAttribute("aria-checked",String(on));}
 function applyVisibility(){
   NODES.forEach(n=>{const hide=n.role!=="sfn"&&(hiddenRoles.has(n.role)||(!S.nodes.dead&&n.status==="dead end")||(!S.nodes.ghost&&ghost(n)));n.el.style.display=hide?"none":"";});
   links.forEach(l=>{l.el.style.display=(S.edges[l.type]&&vis(l.s)&&vis(l.t))?"":"none";});
-  svg.classList.toggle("noarrows",!S.arrows);search(q.value);}
+  arrangeCategories();draw();svg.classList.toggle("noarrows",!S.arrows);search(q.value);}
 document.querySelectorAll(".tog[data-edge]").forEach(t=>t.addEventListener("click",()=>{const k=t.dataset.edge;S.edges[k]=!S.edges[k];setTog(t,S.edges[k]);applyVisibility();}));
 document.querySelectorAll(".tog[data-node]").forEach(t=>t.addEventListener("click",()=>{const k=t.dataset.node;S.nodes[k]=!S.nodes[k];setTog(t,S.nodes[k]);applyVisibility();}));
 $("#tArrows").addEventListener("click",e=>{S.arrows=!S.arrows;setTog(e.currentTarget,S.arrows);applyVisibility();});
@@ -662,14 +663,14 @@ roleKeys.forEach(k=>{const b=el("button","grp");b.setAttribute("aria-pressed","t
   groups.append(b);});
 const sl=(id,key,fn)=>$(id).addEventListener("input",e=>{S[key]=+e.target.value;fn();});
 sl("#sFade","fade",apply);
-sl("#sNode","node",()=>{sizes();styleNodes();reheat(.3);});
+sl("#sNode","node",()=>{sizes();styleNodes();draw();});
 sl("#sLink","link",styleNodes);
-sl("#fCenter","center",()=>reheat(.6));sl("#fRepel","repel",()=>reheat(.6));sl("#fLink","dist",()=>reheat(.6));
+
 function restoreSettings(){Object.assign(S,JSON.parse(JSON.stringify(DEFAULTS)));
-  $("#sFade").value=S.fade;$("#sNode").value=S.node;$("#sLink").value=S.link;$("#fCenter").value=S.center;$("#fRepel").value=S.repel;$("#fLink").value=S.dist;
+  $("#sFade").value=S.fade;$("#sNode").value=S.node;$("#sLink").value=S.link;
   document.querySelectorAll(".tog[data-edge],.tog[data-node]").forEach(t=>setTog(t,true));setTog($("#tArrows"),S.arrows);hiddenRoles.clear();groups.querySelectorAll(".grp").forEach(g=>{g.classList.remove("off");g.setAttribute("aria-pressed","true");});
   sizes();styleNodes();applyVisibility();}
-$("#gcReset").addEventListener("click",()=>{restoreSettings();initPos();settle();draw();fit();});
+$("#gcReset").addEventListener("click",()=>{restoreSettings();arrangeCategories();draw();fit();});
 $("#gcClose").addEventListener("click",()=>{gc.hidden=true;$("#gcOpen").hidden=false;});
 $("#gcOpen").addEventListener("click",()=>{gc.hidden=false;$("#gcOpen").hidden=true;});
 
@@ -680,7 +681,7 @@ function closeSide(){if(mobile()){side.hidden=true;scrim.hidden=true;}}
 $("#listBtn").addEventListener("click",openSide);$("#sideClose").addEventListener("click",closeSide);scrim.addEventListener("click",closeSide);
 $("#rFiles").addEventListener("click",()=>{side.hidden=!side.hidden;$("#rFiles").setAttribute("aria-pressed",String(!side.hidden));requestAnimationFrame(()=>fit());});
 $("#rSearch").addEventListener("click",()=>{openSide();q.focus();});
-function resetAll(){search("",null);restoreSettings();select(null);hover(null);initPos();settle();draw();requestAnimationFrame(()=>fit());}
+function resetAll(){search("",null);restoreSettings();select(null);hover(null);arrangeCategories();draw();requestAnimationFrame(()=>fit());}
 $("#rReset").addEventListener("click",resetAll);$("#vReset").addEventListener("click",resetAll);
 $("#zin").addEventListener("click",()=>zoomAt(1.25,svg.clientWidth/2,svg.clientHeight/2));
 $("#zout").addEventListener("click",()=>zoomAt(.8,svg.clientWidth/2,svg.clientHeight/2));
@@ -690,13 +691,61 @@ $("#fs").addEventListener("click",()=>{const on=!document.body.classList.contain
   requestAnimationFrame(()=>fit());});
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("full")){document.body.classList.remove("full");$("#fs").setAttribute("aria-pressed","false");requestAnimationFrame(()=>fit());}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!note.hidden)select(null);else if(!side.hidden&&mobile())closeSide();}});
-let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>fit(),80);});
+let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{arrangeCategories();draw();fit();},80);});
 
-if(mobile()){side.hidden=true;gc.hidden=true;$("#gcOpen").hidden=false;}
+if(mobile())side.hidden=true;gc.hidden=true;$("#gcOpen").hidden=false;
 renderTree();
-function animateIn(){initPos();draw();let a=1,i=0;(function intro(){for(let s=0;s<5&&i<500;s++,i++){tick(a);a*=.992;}draw();if(i<500)requestAnimationFrame(intro);else fit();})();}
-$("#animate").addEventListener("click",animateIn);
-requestAnimationFrame(()=>{fit();animateIn();});
+const categoryMap=$("#categoryMap"), layoutChoice=$("#layoutChoice");
+const openCategories=new Set(mobile()?[]:roleKeys);
+function categoryButton(n,root=false){
+  const b=el("button",root?"category-root":"category-member");
+  b.dataset.partner=n.id;
+  b.style.setProperty("--group-color",ROLES[n.role].color);
+  b.append(el("i"),document.createTextNode(n.label));
+  b.classList.toggle("active",selected===n.id);
+  b.addEventListener("click",()=>select(n.id));
+  return b;
+}
+function renderCategories(){
+  const term=q.value.trim();
+  const grid=el("div","category-grid");
+  for(const role of roleKeys){
+    const members=NODES.filter(n=>n.role===role&&vis(n)&&matches(n,term))
+      .sort((a,b)=>a.label.localeCompare(b.label));
+    if(!members.length)continue;
+    const group=el("details","category-group");
+    group.dataset.role=role;
+    group.style.setProperty("--group-color",ROLES[role].color);
+    group.open=Boolean(term)||openCategories.has(role);
+    const title=el("summary",null,ROLES[role].label);
+    title.append(el("small",null,String(members.length)));
+    const list=el("div","category-members");
+    for(const member of members)list.append(categoryButton(member));
+    group.append(title,list);
+    group.addEventListener("toggle",()=>{
+      if(term||!group.isConnected)return;
+      if(group.open)openCategories.add(role);else openCategories.delete(role);
+    });
+    grid.append(group);
+  }
+  categoryMap.replaceChildren(categoryButton(byId.sfn,true),grid);
+  if(!grid.children.length)grid.append(el("p","empty","No matching partners."));
+}
+function revealCategory(n){
+  const group=categoryMap.querySelector('[data-role="'+n.role+'"]');
+  if(group)group.open=true;
+  const target=categoryMap.querySelector('[data-partner="'+n.id+'"]');
+  if(target)target.scrollIntoView({block:"nearest"});
+}
+layoutChoice.addEventListener("change",()=>{
+  const grouped=layoutChoice.value==="groups";
+  $("#canvas").classList.toggle("grouped",grouped);
+  if(grouped){renderCategories();if(selected)revealCategory(byId[selected]);}
+  else requestAnimationFrame(()=>{styleNodes();fit();if(selected)centre(byId[selected]);});
+});
+renderCategories();
+if(!mobile()){layoutChoice.value="graph";$("#canvas").classList.remove("grouped");}
+requestAnimationFrame(()=>{styleNodes();fit();});
 </script>
 </body>
 </html>
