@@ -155,7 +155,6 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .listBtn{width:auto;padding:0 8px;gap:6px;font-size:13px}
 }
 @media (min-width:761px){.scrim{display:none}.listBtn span{display:none}}
-.cluster-title{font-weight:650;fill:#484450;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -542,29 +541,6 @@ settle();
 const FINAL=NODES.map(n=>({x:n.x,y:n.y}));
 
 /* ---------- draw ---------- */
-const categoryTitles=document.createElementNS(NS,"g");
-categoryTitles.setAttribute("pointer-events","none");
-vp.insertBefore(categoryTitles,gN);
-for(const c of clusters){
-  const title=document.createElementNS(NS,"text");
-  title.textContent=ROLES[c.role].label;
-  title.setAttribute("text-anchor","middle");
-  title.setAttribute("class","cluster-title");
-  title.setAttribute("font-size",13*LS);
-  categoryTitles.append(title);
-  c.title=title;
-}
-function positionTitles(){
-  for(const c of clusters){
-    const members=c.members.filter(vis);
-    c.title.style.display=members.length?"":"none";
-    if(!members.length)continue;
-    c.titleX=(Math.min(...members.map(n=>n.x-n.lw/2))+Math.max(...members.map(n=>n.x+n.lw/2)))/2;
-    c.titleY=Math.min(...members.map(n=>n.y-n.r))-13*LS;
-    c.title.setAttribute("x",c.titleX);
-    c.title.setAttribute("y",c.titleY);
-  }
-}
 links.forEach(l=>{const p=document.createElementNS(NS,"path");p.setAttribute("class","edge "+l.type+(l.t.status==="dead end"?" dead":""));if(l.type==="intro")p.setAttribute("marker-end","url(#arrow)");gE.appendChild(p);l.el=p;});
 NODES.forEach(n=>{
   const g=document.createElementNS(NS,"g");g.setAttribute("class","node"+(n.minor?" minor":""));g.setAttribute("tabindex","0");g.setAttribute("role","button");
@@ -586,7 +562,6 @@ function styleNodes(){NODES.forEach(n=>{n.c.setAttribute("r",n.r);n.ring.setAttr
   links.forEach(l=>l.el.setAttribute("stroke-width",.8*S.link));}
 styleNodes();
 function draw(){
-  positionTitles();
   NODES.forEach(n=>n.el.setAttribute("transform",`translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`));
   links.forEach(l=>{const a=l.s,b=l.t;let dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)||1;const pad=l.type==="intro"?3:0;
     const x1=a.x+dx/d*a.r,y1=a.y+dy/d*a.r,x2=b.x-dx/d*(b.r+pad),y2=b.y-dy/d*(b.r+pad);
@@ -600,10 +575,6 @@ function apply(){vp.setAttribute("transform",`translate(${view.x},${view.y}) sca
 function vis(n){return n.el.style.display!=="none";}
 function fit(pad=36){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;NODES.forEach(n=>{if(!vis(n))return;const B=box(n);x0=Math.min(x0,B.x);y0=Math.min(y0,B.y);x1=Math.max(x1,B.x+B.w);y1=Math.max(y1,B.y+B.h);});
-  for(const c of clusters){if(c.title.style.display==="none")continue;
-    const half=c.title.getComputedTextLength()/2;
-    x0=Math.min(x0,c.titleX-half);x1=Math.max(x1,c.titleX+half);y0=Math.min(y0,c.titleY-15*LS);
-  }
   const gcW=!gc.hidden&&W>900?272:0; pad=Math.max(pad,W<=760?24:60);
   const k=Math.min((W-gcW-pad*2)/(x1-x0),(H-pad*2)/(y1-y0),1.05);
   view.k=k;view.x=(W-gcW)/2-(x0+x1)/2*k;view.y=H/2-(y0+y1)/2*k;apply();}
@@ -709,7 +680,7 @@ function setTog(t,on){t.setAttribute("aria-checked",String(on));}
 function applyVisibility(){
   NODES.forEach(n=>{const hide=n.role!=="sfn"&&(hiddenRoles.has(n.role)||(!S.nodes.dead&&n.status==="dead end")||(!S.nodes.ghost&&ghost(n)));n.el.style.display=hide?"none":"";});
   links.forEach(l=>{l.el.style.display=(S.edges[l.type]&&vis(l.s)&&vis(l.t))?"":"none";});
-  positionTitles();svg.classList.toggle("noarrows",!S.arrows);search(q.value);}
+  svg.classList.toggle("noarrows",!S.arrows);search(q.value);}
 document.querySelectorAll(".tog[data-edge]").forEach(t=>t.addEventListener("click",()=>{const k=t.dataset.edge;S.edges[k]=!S.edges[k];setTog(t,S.edges[k]);applyVisibility();}));
 document.querySelectorAll(".tog[data-node]").forEach(t=>t.addEventListener("click",()=>{const k=t.dataset.node;S.nodes[k]=!S.nodes[k];setTog(t,S.nodes[k]);applyVisibility();}));
 $("#tArrows").addEventListener("click",e=>{S.arrows=!S.arrows;setTog(e.currentTarget,S.arrows);applyVisibility();});
