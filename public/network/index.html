@@ -367,8 +367,9 @@ const NODES = [
    notes:"Input credit, field support and farmer and youth training. Madeleen Husselman (AgriCorps) introduced Jide and Zipporah in October; call on 21 October. On 30 October Tupande declined the original collaboration because its plans and budgets for the coming year are set. Separately, Maria Torrent at Rockefeller introduced John Mundy; Claire, covering for him, pointed back to the Kenya team. On 15 November SFN sent a revised proposal for parents and young people to use Tupande’s inputs directly; awaiting a reply."},
   {id:"hgt", label:"Holland Greentech", role:"inputs", status:"discussed", importance:3, contacts:["Jan"],
    notes:"Supplies seed, nursery inputs, crop protection and greenhouses, with field agronomists who visit customers. Would fund inputs and know-how at one Kajiado site from its own budget; does not sell on credit. Suggested cabbage and tomato for schools."},
-  {id:"spowdi", label:"Spowdi", role:"inputs", status:"introduced", importance:1.5, contacts:["Kingsley"],
-   notes:"Swedish solar irrigation that farmers rent and pay for as they use it. Margaret Komen introduced Kingsley by email on 26 November; SFN has asked for a call. No discussion held yet. No financing agreed."},
+  {id:"spowdi", label:"Spowdi", role:"inputs", status:"call planned", importance:3.5, contacts:["Kingsley Owino"],
+   notes:"Spowdi brings smallholder financing through partner banks and savings and credit cooperatives (SACCOs). Its NOVA programme offers solar irrigation for a fixed monthly subscription. Farmers can apply to finance additional drip kits through a bank or SACCO. Each lender approves credit on its own terms. Spowdi names Equity Bank and Co-operative Bank as credit partners.",
+   decisions:[["SFN pilot · to explore","Which lenders could serve SFN parent growers, who qualifies and what repayment terms would apply?"],["Call · time to confirm","On 27 November Kingsley invited SFN to suggest times for the following week. He shared Spowdi’s work with Mace Foods and its Amagoro Primary School materials."]]},
   {id:"kickstart", label:"KickStart International", short:"KickStart", role:"inputs", status:"call booked", importance:2, contacts:["Pascal Maitha","Bethwel Amuhonda"],
    notes:"Irrigation for smallholder farmers. Budgets a year at a time. Margaret Komen introduced Pascal by email on 26 November. Call booked for Tuesday 1 December, 11:00–11:30 Kenya time, with Pascal and Bethwel. No financing agreed."},
 
@@ -432,10 +433,10 @@ const LINKS = [
   // Direct relationships with SFN
   ...["muranga","kajiado","kuria","munyutha","ndutumi","olepolos","highschool","olooseos","rockefeller","agakhan","agra","idp","aecf","scope","villageimpact","f4e","margaret","agricorps","ciat",
       "herrmann","vanvugt","aromatic","eag","freshhandling","ekfc","elite","suma","zucchini","kenyafresh","milly","zawiri",
-      "dns","worldserve","wellaware","givepower","nia","oaf","hgt","kickstart","farmbetter","kuza","geminia","simba","bamm"]
+      "dns","worldserve","wellaware","givepower","nia","oaf","hgt","spowdi","kickstart","farmbetter","kuza","geminia","simba","bamm"]
     .map(id=>({source:"sfn", target:id, type:"direct"})),
   // Introductions: source introduced target
-  {source:"margaret", target:"spowdi", type:"intro", note:"Margaret introduced Spowdi"},
+  {source:"margaret", target:"spowdi", type:"intro", note:"Mace Foods works with Spowdi. Margaret introduced SFN to Kingsley Owino."},
   {source:"margaret", target:"kickstart", type:"intro", note:"Margaret recommended and connected KickStart"},
   {source:"hgt", target:"farmbetter", type:"intro", note:"Jan at Holland Greentech introduced Alexander at Farmbetter"},
   {source:"agricorps", target:"oaf", type:"intro", note:"Madeleen Husselman introduced Jide and Zipporah"},
