@@ -213,7 +213,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
               <div class="body" id="groups"></div></div>
             <div class="sec"><button><svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Display</button>
               <div class="body">
-                <div class="note-s">Updated 27 November 2026. Node size shows importance to the pilot, not funding or a signed agreement. Faded dots are dead ends or contacts not yet spoken to.</div>
+                <div class="note-s">Updated 28 November 2026. Node size shows importance to the pilot, not funding or a signed agreement. Faded dots are dead ends or contacts not yet spoken to.</div>
                 <div class="row"><span>Arrows</span><button class="tog" role="switch" aria-checked="false" id="tArrows" aria-label="Show arrows"></button></div>
                 <label class="sl">Text fade threshold<input type="range" id="sFade" min="0.1" max="1.6" step="0.05" value="0.2"></label>
                 <label class="sl">Node size<input type="range" id="sNode" min="0.6" max="1.6" step="0.05" value="1"></label>
@@ -245,13 +245,14 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
           contacts, notes, optional also: [{role, status, note}] for a second role on the same node.
    LINKS: "direct" = direct relationship with SFN; "intro" = introduction (source introduced target);
           "assoc" = geographic or organisational association (not an introduction).
-   Status words: met, agreed, co-designing, engaged, selected, verbal commitment, discussed, proposed,
+   Status words: visited, first farm, met, agreed, co-designing, engaged, selected, verbal commitment, discussed, proposed,
           quote received, call booked, call planned, upcoming, introduced, contacted, on hold, planned, to be confirmed.
 =========================================================== */
 const ROLES = {
   sfn:       {label:"School Farm Network", tag:"sfn", color:"#B9A3FF"},
   gov:       {label:"Counties and government", tag:"government", color:"#E3B95C"},
   school:    {label:"Pilot schools", tag:"schools", color:"#B8946A"},
+  visited:   {label:"Schools visited", tag:"schools-visited", color:"#D9C3A0"},
   community: {label:"Community and school partners", tag:"community", color:"#C7A2A0"},
   funder:    {label:"Funders", tag:"funders", color:"#73B97A"},
   meals:     {label:"School meals", tag:"school-meals", color:"#E57F94"},
@@ -278,19 +279,19 @@ const NODES = [
    contacts:["Peter Kuria, Chair of the Murang’a multi-stakeholder platform (ACT Africa)"],
    notes:"Heads Murang’a County’s multi-stakeholder platform, which has invited SFN to join. Emails since 9 November to arrange a call about community outreach for the pilot; a call was set for 23 November. He says the platform’s members mainly do capacity building and advocacy, not infrastructure."},
 
-  {id:"munyutha", label:"Munyutha", role:"school", status:"selected", importance:3, contacts:["Manyeki, head teacher"],
+  {id:"munyutha", label:"Munyutha Primary School", role:"school", status:"selected", importance:3, contacts:["Manyeki, head teacher"],
    decisions:[["Existing","About 70 parent plot tenants. Confirm a grower representative and board lead with head teacher Manyeki."],["Proposed","Parents grow crops with training and inputs. SFN buys graded produce and sells to buyers."],["Open","Choose the first crop and buyer. Agree input credit, deductions and farmer payment date."],["Meals proposed","SFN proposes covering KES 15 per meal for 343 pupils through Food4Education. Confirm settlement and reporting."]],
    notes:"Parents’ farm school in Murang’a, on piped water, 343 pupils. About 70 parents already rent 1/8-acre plots from the school for KES 500 a season and grow maize and beans."},
-  {id:"ndutumi", label:"Ndutumi", role:"school", status:"selected", importance:2.5, contacts:[],
+  {id:"ndutumi", label:"Ndutumi Primary School", role:"school", status:"selected", importance:2.5, contacts:[],
    decisions:[["Existing","Two parent tenants and 350 pupils. Confirm the board contact and parent representative."],["Open","Repair the pipe, recruit interested growers and agree the first crop, buyer and payment terms."],["Meals proposed","Agree settlement with Food4Education for the KES 15 share per pupil."]],
    notes:"Parents’ farm school in Murang’a, 350 pupils, on piped water. Two parents rent plots today. Needs a pipe repair."},
-  {id:"olepolos", label:"Olepolos Primary", role:"school", status:"selected", importance:3, contacts:[],
+  {id:"olepolos", label:"Olepolos Primary School", role:"school", status:"selected", importance:3, contacts:[],
    decisions:[["Proposed","SFN operates the hub and trains parents and young people. Holland Greentech is considering support."],["Open","Confirm the school lead, water capacity, crop allocation, buyer terms and how sales will fund lunches."]],
    notes:"Kajiado West, 400 pupils. Over 4 ha of flat, fenced land inside the school gate, on a tarmac road, with piped water from a community borehole. Planned as the herb farm and training hub."},
   {id:"highschool", label:"Kajiado high school", role:"school", status:"to be confirmed", importance:2, contacts:[],
    decisions:[["Open","Confirm the school, board lead, student placements and responsibilities with Kajiado education officials."]],
    notes:"A high school in Kajiado West, on its own borehole, where students on the agriculture pathway will train. School still being confirmed."},
-  {id:"olooseos", label:"Olooseos", role:"school", status:"planned", importance:2, contacts:[],
+  {id:"olooseos", label:"Olooseos Comprehensive School", role:"school", status:"planned", importance:2, contacts:[],
    decisions:[["Planned for 2028","Confirm trained growers, local school lead, irrigation, buyer and lunch-payment arrangement."]],
    notes:"Kajiado, 300 pupils and 1.6 ha. From 2028, young people trained on SFN’s farms in 2027 will run capsicum greenhouses and passion fruit here."},
 
@@ -404,6 +405,54 @@ const NODES = [
   {"id":"quickmart","label":"Quickmart","role":"buyer","status":"introduction requested","importance":2,"notes":"Margaret asked Tedyline to arrange a retail introduction. Awaiting the connection."},
   {"id":"carrefour","label":"Carrefour","role":"buyer","status":"introduction requested","importance":2,"notes":"Margaret asked Tedyline to arrange a retail introduction. Awaiting the connection."},
   {"id":"naivas","label":"Naivas","role":"buyer","status":"introduction requested","importance":2,"notes":"Margaret asked Tedyline to arrange a retail introduction. Awaiting the connection."},
+
+  // Schools visited and not (yet) chosen for the pilot
+  {id:"gitiri", label:"Gitiri Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Visited with the county on 22 October 2026. About 0.8 ha (2 acres) of free land and plenty of water. Under the 2 ha needed for a hub farm."},
+  {id:"sttheresa", label:"St. Theresa Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Visited with the county on 22 October 2026. About 0.8 ha (2 acres) of free land, next to a tarmac road. Under the 2 ha needed for a hub farm."},
+  {id:"githagara", label:"Githagara Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Visited with the county on 22 October 2026. About 0.8 ha (2 acres) of free land. Under the 2 ha needed for a hub farm."},
+  {id:"kiumu", label:"Kiumu Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Visited with the county on 22 October 2026. About 0.4 ha (1 acre) of free land, fenced with chain-link, on a tarmac road. Under the 2 ha needed for a hub farm."},
+  {id:"gatheru", label:"Gatheru Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Visited with the county on 22 October 2026. Land not suitable for a farm. A stream was reported but not checked. Good tarmac road to the highway."},
+  {id:"gakeu", label:"Gakeu Primary School", role:"visited", status:"visited", importance:2, contacts:[],
+   notes:"Kigumo sub-county, visited with the county on 10 November 2026. 2 ha of free land, leased to 33 parents until about April 2027 (to confirm). The water pipe was vandalised and needs re-piping and a tank. The land is outside the school gate and unfenced. Big enough for a chive farm only; scored 18/30."},
+  {id:"mbogoini", label:"Mbogoini Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Kigumo sub-county, visited with the county on 10 November 2026. About 1.4 to 1.8 ha of free land, farmed by parents and teachers. Under the 2 ha needed for a hub farm; scored 17/30."},
+  {id:"gakuyu", label:"Gakuyu Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Kigumo sub-county, visited with the county on 10 November 2026. About 1.4 to 1.8 ha of free land, farmed by parents and teachers. Under the 2 ha needed for a hub farm; scored 15/30."},
+  {id:"kandani", label:"Kandani Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Kigumo sub-county, visited with the county on 10 November 2026. Free land still to be measured."},
+  {id:"kigumo", label:"Kigumo Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Kigumo sub-county, visited with the county on 10 November 2026. Under 2 ha of free land, so not big enough for a hub farm."},
+  {id:"kamukabi", label:"Kamukabi Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Kigumo sub-county, visited with the county on 10 November 2026. Under 2 ha of free land, so not big enough for a hub farm."},
+  {id:"kamunganga", label:"Kamung’ang’a Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Kigumo sub-county, visited with the county on 10 November 2026. Under 2 ha of free land, so not big enough for a hub farm."},
+  {id:"ndungamano", label:"Ndungamano Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Kigumo sub-county, visited with the county on 10 November 2026. Under 2 ha of free land, so not big enough for a hub farm."},
+  {id:"thamara", label:"Thamara Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Kigumo sub-county, visited with the county on 10 November 2026. Under 2 ha of free land, so not big enough for a hub farm."},
+  {id:"muthithi", label:"Muthithi Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Kigumo sub-county, visited with the county on 10 November 2026. Under 2 ha of free land, so not big enough for a hub farm."},
+  {id:"ndonga", label:"Ndonga Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Kigumo sub-county, visited with the county on 10 November 2026. Under 2 ha of free land, so not big enough for a hub farm."},
+  {id:"loodariak", label:"Ilodariak Comprehensive School", role:"visited", status:"visited", importance:2, contacts:[],
+   notes:"Visited in October 2026. Over 8 ha of free land, enough for any farm, but 20 km off the tarmac on a road that floods in heavy rain. Scored 19/30."},
+  {id:"olekasasi", label:"Olekasasi Comprehensive School", role:"visited", status:"visited", importance:2, contacts:[],
+   notes:"Visited in October 2026. About 2.4 ha (6 acres) of free land on a slope that would need terracing, with a poor fence. Big enough for a chive farm only; scored 18/30."},
+  {id:"olonguruman", label:"Olonguruman Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Visited in October 2026. About 1.2 ha (3 acres) of free land with too little water. Does not qualify; scored 12/30."},
+  {id:"olmaroroi", label:"Olmaroroi Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Kajiado West, visited on 9 November 2026 from the sub-county office’s shortlist. About 20 acres reported, with water. Not yet scored."},
+  {id:"iyarat", label:"Iyarat Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Kajiado West, visited on 9 November 2026 from the sub-county office’s shortlist. About 15 acres reported, with water. Not yet scored."},
+  {id:"oleteyani", label:"Oleteyani Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
+   notes:"Visited on 11 November 2026. The free land is in three separate blocks of 1, 2 and 1.5 acres, so it does not qualify."},
+  {id:"oloosirkon", label:"Oloosirkon Primary School", role:"visited", status:"first farm", importance:2.5, contacts:[],
+   notes:"Kajiado. The first school farm, run by Matthew Benjamin before SFN: about 0.5 ha of unused school land, 4 tonnes of onions and 23 local women employed. The school has farmed the land for its own feeding programme since."},
 ];
 
 const LINKS = [
@@ -451,13 +500,37 @@ const LINKS = [
   {source:"highschool", target:"kajiado", type:"assoc", note:"School in Kajiado West"},
   {source:"olooseos", target:"kajiado", type:"assoc", note:"School in Kajiado"},
   {source:"worldserve", target:"kajiado", type:"assoc", note:"Based and working in Kajiado"},
-  {source:"nia", target:"kajiado", type:"assoc", note:"Works in Kajiado Central and East"}
+  {source:"nia", target:"kajiado", type:"assoc", note:"Works in Kajiado Central and East"},
+  {source:"gitiri", target:"muranga", type:"assoc", note:"School visited in Murang’a"},
+  {source:"sttheresa", target:"muranga", type:"assoc", note:"School visited in Murang’a"},
+  {source:"githagara", target:"muranga", type:"assoc", note:"School visited in Murang’a"},
+  {source:"kiumu", target:"muranga", type:"assoc", note:"School visited in Murang’a"},
+  {source:"gatheru", target:"muranga", type:"assoc", note:"School visited in Murang’a"},
+  {source:"gakeu", target:"muranga", type:"assoc", note:"School visited in Murang’a"},
+  {source:"mbogoini", target:"muranga", type:"assoc", note:"School visited in Murang’a"},
+  {source:"gakuyu", target:"muranga", type:"assoc", note:"School visited in Murang’a"},
+  {source:"kandani", target:"muranga", type:"assoc", note:"School visited in Murang’a"},
+  {source:"kigumo", target:"muranga", type:"assoc", note:"School visited in Murang’a"},
+  {source:"kamukabi", target:"muranga", type:"assoc", note:"School visited in Murang’a"},
+  {source:"kamunganga", target:"muranga", type:"assoc", note:"School visited in Murang’a"},
+  {source:"ndungamano", target:"muranga", type:"assoc", note:"School visited in Murang’a"},
+  {source:"thamara", target:"muranga", type:"assoc", note:"School visited in Murang’a"},
+  {source:"muthithi", target:"muranga", type:"assoc", note:"School visited in Murang’a"},
+  {source:"ndonga", target:"muranga", type:"assoc", note:"School visited in Murang’a"},
+  {source:"loodariak", target:"kajiado", type:"assoc", note:"School visited in Kajiado"},
+  {source:"olekasasi", target:"kajiado", type:"assoc", note:"School visited in Kajiado"},
+  {source:"olonguruman", target:"kajiado", type:"assoc", note:"School visited in Kajiado"},
+  {source:"olmaroroi", target:"kajiado", type:"assoc", note:"School visited in Kajiado"},
+  {source:"iyarat", target:"kajiado", type:"assoc", note:"School visited in Kajiado"},
+  {source:"oleteyani", target:"kajiado", type:"assoc", note:"School visited in Kajiado"},
+  {source:"oloosirkon", target:"kajiado", type:"assoc", note:"First school farm, in Kajiado"},
+  {source:"sfn", target:"oloosirkon", type:"direct", note:""}
 ];
 /* =================== END EDITABLE DATA =================== */
 
 const STATUS_COLOR = {"agreed":"#7BD88F","co-designing":"#7BD88F","engaged":"#7BD88F","selected":"#7BD88F","verbal commitment":"#B6E07A",
   "discussed":"#7FB8F0","proposed":"#C4A3FF","quote received":"#F0C36B","call booked":"#6FD6E0","call planned":"#6FD6E0","upcoming":"#6FD6E0",
-  "introduced":"#9AA3AA","met":"#9AA3AA","dead end":"#7a7a7a","contacted":"#9AA3AA","on hold":"#F59A6B","planned":"#9AA3AA","to be confirmed":"#9AA3AA"};
+  "introduced":"#9AA3AA","met":"#9AA3AA","dead end":"#7a7a7a","contacted":"#9AA3AA","on hold":"#F59A6B","planned":"#9AA3AA","to be confirmed":"#9AA3AA","visited":"#C9B48F","first farm":"#7BD88F"};
 const DEFAULTS={fade:.2,node:1,link:1,center:.03,repel:5200,dist:1,arrows:false,edges:{direct:true,intro:true,assoc:true},nodes:{dead:true,ghost:true}};
 const S=JSON.parse(JSON.stringify(DEFAULTS));
 
@@ -472,7 +545,7 @@ const ghost=n=>n.status==="introduced"||n.status==="upcoming";
 /* ---------- layout ---------- */
 const PORTRAIT=(window.innerWidth||1200)<(window.innerHeight||800)*0.9;
 const RX=PORTRAIT?230:420, RY=PORTRAIT?470:290; const LS=PORTRAIT?1.45:1;
-const ROLE_ORDER=["gov","school","community","meals","funder","advice","inputs","training","insurance","logistics","buyer","water"];
+const ROLE_ORDER=["gov","school","visited","community","meals","funder","advice","inputs","training","insurance","logistics","buyer","water"];
 const roleCount={}; NODES.forEach(n=>roleCount[n.role]=(roleCount[n.role]||0)+1);
 const roleKeys=ROLE_ORDER.filter(k=>ROLES[k]).concat(Object.keys(ROLES).filter(k=>k!=="sfn"&&!ROLE_ORDER.includes(k)));
 const totW=roleKeys.reduce((a,k)=>a+Math.sqrt(roleCount[k]||1),0);
