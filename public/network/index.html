@@ -374,6 +374,10 @@ const NODES = [
   {id:"spowdi", label:"Spowdi", role:"inputs", status:"call planned", importance:3.5, contacts:["Kingsley Owino"],
    notes:"Spowdi brings smallholder financing through partner banks and savings and credit cooperatives (SACCOs). Its NOVA programme offers solar irrigation for a fixed monthly subscription. Farmers can apply to finance additional drip kits through a bank or SACCO. Each lender approves credit on its own terms. Spowdi names Equity Bank and Co-operative Bank as credit partners.",
    decisions:[["SFN pilot · to explore","Which lenders could serve SFN parent growers, who qualifies and what repayment terms would apply?"],["Call · time to confirm","On 27 November Kingsley invited SFN to suggest times for the following week. He shared Spowdi’s work with Mace Foods and its Amagoro Primary School materials."]]},
+  {id:"equitybank", label:"Equity Bank", role:"inputs", status:"introduced", importance:2, contacts:[],
+   notes:"Named by Spowdi as a credit partner for its NOVA farmers: loans for extra drip kits and inputs, approved on the bank’s own terms. SFN has not spoken to Equity Bank yet. Ask Spowdi for a contact and whether it would lend to SFN parent growers."},
+  {id:"coopbank", label:"Co-operative Bank", role:"inputs", status:"introduced", importance:2, contacts:[],
+   notes:"Named by Spowdi as a credit partner for its NOVA farmers: loans for extra drip kits and inputs, approved on the bank’s own terms. SFN has not spoken to Co-operative Bank yet. Ask Spowdi for a contact and whether it would lend to SFN parent growers."},
   {id:"kickstart", label:"KickStart International", short:"KickStart", role:"inputs", status:"call booked", importance:2, contacts:["Pascal Maitha","Bethwel Amuhonda"],
    notes:"Irrigation for smallholder farmers. Budgets a year at a time. Margaret Komen introduced Pascal by email on 26 November. Call booked for Tuesday 1 December, 11:00–11:30 Kenya time, with Pascal and Bethwel. No financing agreed."},
 
@@ -489,6 +493,8 @@ const LINKS = [
     .map(id=>({source:"sfn", target:id, type:"direct"})),
   // Introductions: source introduced target
   {source:"margaret", target:"spowdi", type:"intro", note:"Mace Foods works with Spowdi. Margaret introduced SFN to Kingsley Owino."},
+  {source:"spowdi", target:"equitybank", type:"intro", note:"Spowdi’s credit partner for NOVA farmers"},
+  {source:"spowdi", target:"coopbank", type:"intro", note:"Spowdi’s credit partner for NOVA farmers"},
   {source:"margaret", target:"kickstart", type:"intro", note:"Margaret recommended and connected KickStart"},
   {source:"hgt", target:"farmbetter", type:"intro", note:"Jan at Holland Greentech introduced Alexander at Farmbetter"},
   {source:"agricorps", target:"oaf", type:"intro", note:"Madeleen Husselman introduced Jide and Zipporah"},
