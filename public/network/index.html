@@ -245,7 +245,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
           contacts, notes, optional also: [{role, status, note}] for a second role on the same node.
    LINKS: "direct" = direct relationship with SFN; "intro" = introduction (source introduced target);
           "assoc" = geographic or organisational association (not an introduction).
-   Status words: visited, first farm, met, agreed, co-designing, engaged, selected, verbal commitment, discussed, proposed,
+   Status words: not yet introduced, visited, first farm, met, agreed, co-designing, engaged, selected, verbal commitment, discussed, proposed,
           quote received, call booked, call planned, upcoming, introduced, contacted, on hold, planned, to be confirmed.
 =========================================================== */
 const ROLES = {
@@ -374,10 +374,10 @@ const NODES = [
   {id:"spowdi", label:"Spowdi", role:"inputs", status:"call planned", importance:3.5, contacts:["Kingsley Owino"],
    notes:"Spowdi brings smallholder financing through partner banks and savings and credit cooperatives (SACCOs). Its NOVA programme offers solar irrigation for a fixed monthly subscription. Farmers can apply to finance additional drip kits through a bank or SACCO. Each lender approves credit on its own terms. Spowdi names Equity Bank and Co-operative Bank as credit partners.",
    decisions:[["SFN pilot · to explore","Which lenders could serve SFN parent growers, who qualifies and what repayment terms would apply?"],["Call · time to confirm","On 27 November Kingsley invited SFN to suggest times for the following week. He shared Spowdi’s work with Mace Foods and its Amagoro Primary School materials."]]},
-  {id:"equitybank", label:"Equity Bank", role:"inputs", status:"introduced", importance:2, contacts:[],
-   notes:"Named by Spowdi as a credit partner for its NOVA farmers: loans for extra drip kits and inputs, approved on the bank’s own terms. SFN has not spoken to Equity Bank yet. Ask Spowdi for a contact and whether it would lend to SFN parent growers."},
-  {id:"coopbank", label:"Co-operative Bank", role:"inputs", status:"introduced", importance:2, contacts:[],
-   notes:"Named by Spowdi as a credit partner for its NOVA farmers: loans for extra drip kits and inputs, approved on the bank’s own terms. SFN has not spoken to Co-operative Bank yet. Ask Spowdi for a contact and whether it would lend to SFN parent growers."},
+  {id:"equitybank", label:"Equity Bank", role:"inputs", status:"not yet introduced", importance:2, contacts:[],
+   notes:"Named by Spowdi as a credit partner for its NOVA farmers: loans for extra drip kits and inputs, approved on the bank’s own terms. Connected to Spowdi; not yet introduced to SFN. Ask Spowdi for an introduction and whether the bank would lend to SFN parent growers."},
+  {id:"coopbank", label:"Co-operative Bank", role:"inputs", status:"not yet introduced", importance:2, contacts:[],
+   notes:"Named by Spowdi as a credit partner for its NOVA farmers: loans for extra drip kits and inputs, approved on the bank’s own terms. Connected to Spowdi; not yet introduced to SFN. Ask Spowdi for an introduction and whether the bank would lend to SFN parent growers."},
   {id:"kickstart", label:"KickStart International", short:"KickStart", role:"inputs", status:"call booked", importance:2, contacts:["Pascal Maitha","Bethwel Amuhonda"],
    notes:"Irrigation for smallholder farmers. Budgets a year at a time. Margaret Komen introduced Pascal by email on 26 November. Call booked for Tuesday 1 December, 11:00–11:30 Kenya time, with Pascal and Bethwel. No financing agreed."},
 
@@ -493,8 +493,8 @@ const LINKS = [
     .map(id=>({source:"sfn", target:id, type:"direct"})),
   // Introductions: source introduced target
   {source:"margaret", target:"spowdi", type:"intro", note:"Mace Foods works with Spowdi. Margaret introduced SFN to Kingsley Owino."},
-  {source:"spowdi", target:"equitybank", type:"intro", note:"Spowdi’s credit partner for NOVA farmers"},
-  {source:"spowdi", target:"coopbank", type:"intro", note:"Spowdi’s credit partner for NOVA farmers"},
+  {source:"spowdi", target:"equitybank", type:"assoc", note:"Spowdi’s credit partner for NOVA farmers"},
+  {source:"spowdi", target:"coopbank", type:"assoc", note:"Spowdi’s credit partner for NOVA farmers"},
   {source:"margaret", target:"kickstart", type:"intro", note:"Margaret recommended and connected KickStart"},
   {source:"hgt", target:"farmbetter", type:"intro", note:"Jan at Holland Greentech introduced Alexander at Farmbetter"},
   {source:"agricorps", target:"oaf", type:"intro", note:"Madeleen Husselman introduced Jide and Zipporah"},
@@ -547,7 +547,7 @@ const LINKS = [
 
 const STATUS_COLOR = {"agreed":"#7BD88F","co-designing":"#7BD88F","engaged":"#7BD88F","selected":"#7BD88F","verbal commitment":"#B6E07A",
   "discussed":"#7FB8F0","proposed":"#C4A3FF","quote received":"#F0C36B","call booked":"#6FD6E0","call planned":"#6FD6E0","upcoming":"#6FD6E0",
-  "introduced":"#9AA3AA","met":"#9AA3AA","dead end":"#7a7a7a","contacted":"#9AA3AA","on hold":"#F59A6B","planned":"#9AA3AA","to be confirmed":"#9AA3AA","visited":"#C9B48F","first farm":"#7BD88F"};
+  "introduced":"#9AA3AA","met":"#9AA3AA","dead end":"#7a7a7a","contacted":"#9AA3AA","on hold":"#F59A6B","planned":"#9AA3AA","to be confirmed":"#9AA3AA","not yet introduced":"#9AA3AA","visited":"#C9B48F","first farm":"#7BD88F"};
 const DEFAULTS={fade:.2,node:1,link:1,center:.03,repel:5200,dist:1,arrows:false,edges:{direct:true,intro:true,assoc:true},nodes:{dead:true,ghost:true}};
 const S=JSON.parse(JSON.stringify(DEFAULTS));
 
@@ -557,7 +557,7 @@ const byId={}; NODES.forEach(n=>byId[n.id]=n);
 const links=LINKS.filter(l=>byId[l.source]&&byId[l.target]).map(l=>({...l,s:byId[l.source],t:byId[l.target]}));
 const nbr={}; NODES.forEach(n=>nbr[n.id]=new Set([n.id]));
 links.forEach(l=>{nbr[l.s.id].add(l.t.id);nbr[l.t.id].add(l.s.id);});
-const ghost=n=>n.status==="introduced"||n.status==="upcoming";
+const ghost=n=>n.status==="introduced"||n.status==="upcoming"||n.status==="not yet introduced";
 
 /* ---------- layout ---------- */
 const PORTRAIT=(window.innerWidth||1200)<(window.innerHeight||800)*0.9;
