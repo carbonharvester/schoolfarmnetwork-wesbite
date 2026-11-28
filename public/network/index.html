@@ -213,7 +213,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
               <div class="body" id="groups"></div></div>
             <div class="sec"><button><svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Display</button>
               <div class="body">
-                <div class="note-s">Updated 28 November 2026. Node size shows importance to the pilot, not funding or a signed agreement. Faded dots are dead ends or contacts not yet spoken to.</div>
+                <div class="note-s">Updated 28 November 2026. Node size shows importance to the pilot, not funding or a signed agreement. Faded dots are dead ends or contacts not yet spoken to. Schools in bold scored highest on the school score sheet (18 or more out of 30).</div>
                 <div class="row"><span>Arrows</span><button class="tog" role="switch" aria-checked="false" id="tArrows" aria-label="Show arrows"></button></div>
                 <label class="sl">Text fade threshold<input type="range" id="sFade" min="0.1" max="1.6" step="0.05" value="0.2"></label>
                 <label class="sl">Node size<input type="range" id="sNode" min="0.6" max="1.6" step="0.05" value="1"></label>
@@ -275,25 +275,28 @@ const NODES = [
   {id:"kajiado", label:"Kajiado County", role:"gov", status:"engaged", importance:5,
    contacts:["Geoffrey, Sub-County Director of Education, Kajiado West","Dr Martin Cheruiyot, County Director of Education"],
    notes:"No county-wide school meals programme. The County Director of Education and the Kajiado West sub-county office are helping shortlist schools. SFN’s first school farm, at Oloosirkon, was in Kajiado."},
+  {id:"nakuru", label:"Nakuru County", role:"gov", status:"dead end", importance:2.5,
+   contacts:["Sammy Karuita, Village Impact Kenya Team Manager (arranged the visit)"],
+   notes:"Visited on 3 November 2026 with Ongaki (Rockefeller): meetings with the county government and visits to three Village Impact schools: Baraka Shalom (25/30), Shalom (24/30) and Amani (21/30). The County Director of Education was the least enthusiastic of the counties, and transport to Nairobi costs more. Dropped as a pilot county on 7 November."},
   {id:"kuria", label:"Peter Kuria", role:"gov", status:"contacted", importance:2.5,
    contacts:["Peter Kuria, Chair of the Murang’a multi-stakeholder platform (ACT Africa)"],
    notes:"Heads Murang’a County’s multi-stakeholder platform, which has invited SFN to join. Emails since 9 November to arrange a call about community outreach for the pilot; a call was set for 23 November. He says the platform’s members mainly do capacity building and advocacy, not infrastructure."},
 
-  {id:"munyutha", label:"Munyutha Primary School", role:"school", status:"selected", importance:3, contacts:["Manyeki, head teacher"],
+  {id:"munyutha", label:"Munyutha Primary School", top:true, role:"school", status:"selected", importance:3, contacts:["Manyeki, head teacher"],
    decisions:[["Existing","About 70 parent plot tenants. Confirm a grower representative and board lead with head teacher Manyeki."],["Proposed","Parents grow crops with training and inputs. SFN buys graded produce and sells to buyers."],["Open","Choose the first crop and buyer. Agree input credit, deductions and farmer payment date."],["Meals proposed","SFN proposes covering KES 15 per meal for 343 pupils through Food4Education. Confirm settlement and reporting."]],
-   notes:"Parents’ farm school in Murang’a, on piped water, 343 pupils. About 70 parents already rent 1/8-acre plots from the school for KES 500 a season and grow maize and beans."},
-  {id:"ndutumi", label:"Ndutumi Primary School", role:"school", status:"selected", importance:2.5, contacts:[],
+   notes:"Scored 22/30. Parents’ farm school in Murang’a, on piped water, 343 pupils. About 70 parents already rent 1/8-acre plots from the school for KES 500 a season and grow maize and beans."},
+  {id:"ndutumi", label:"Ndutumi Primary School", top:true, role:"school", status:"selected", importance:2.5, contacts:[],
    decisions:[["Existing","Two parent tenants and 350 pupils. Confirm the board contact and parent representative."],["Open","Repair the pipe, recruit interested growers and agree the first crop, buyer and payment terms."],["Meals proposed","Agree settlement with Food4Education for the KES 15 share per pupil."]],
-   notes:"Parents’ farm school in Murang’a, 350 pupils, on piped water. Two parents rent plots today. Needs a pipe repair."},
-  {id:"olepolos", label:"Olepolos Primary School", role:"school", status:"selected", importance:3, contacts:[],
+   notes:"Scored 22/30. Parents’ farm school in Murang’a, 350 pupils, on piped water. Two parents rent plots today. Needs a pipe repair."},
+  {id:"olepolos", label:"Olepolos Primary School", top:true, role:"school", status:"selected", importance:3, contacts:[],
    decisions:[["Proposed","SFN operates the hub and trains parents and young people. Holland Greentech is considering support."],["Open","Confirm the school lead, water capacity, crop allocation, buyer terms and how sales will fund lunches."]],
-   notes:"Kajiado West, 400 pupils. Over 4 ha of flat, fenced land inside the school gate, on a tarmac road, with piped water from a community borehole. Planned as the herb farm and training hub."},
+   notes:"Scored 27/30, the highest of any school visited. Kajiado West, 400 pupils. Over 4 ha of flat, fenced land inside the school gate, on a tarmac road, with piped water from a community borehole. Planned as the herb farm and training hub."},
   {id:"highschool", label:"Kajiado high school", role:"school", status:"to be confirmed", importance:2, contacts:[],
    decisions:[["Open","Confirm the school, board lead, student placements and responsibilities with Kajiado education officials."]],
    notes:"A high school in Kajiado West, on its own borehole, where students on the agriculture pathway will train. School still being confirmed."},
-  {id:"olooseos", label:"Olooseos Comprehensive School", role:"school", status:"planned", importance:2, contacts:[],
+  {id:"olooseos", label:"Olooseos Comprehensive School", top:true, role:"school", status:"planned", importance:2, contacts:[],
    decisions:[["Planned for 2028","Confirm trained growers, local school lead, irrigation, buyer and lunch-payment arrangement."]],
-   notes:"Kajiado, 300 pupils and 1.6 ha. From 2028, young people trained on SFN’s farms in 2027 will run capsicum greenhouses and passion fruit here."},
+   notes:"Scored 20/30. Kajiado, 300 pupils and 1.6 ha. From 2028, young people trained on SFN’s farms in 2027 will run capsicum greenhouses and passion fruit here."},
 
   {id:"rockefeller", label:"Rockefeller Foundation", short:"Rockefeller", role:"funder", status:"co-designing", importance:5,
    contacts:["Peiman Milani","Maria Torrent","Ongaki","Mehrdad Ehsani (holds the Africa budget)"],
@@ -311,8 +314,8 @@ const NODES = [
 
   {id:"scope", label:"SCOPE Kenya", role:"community", status:"dead end", importance:2, contacts:[],
    notes:"Worked with SFN on community sensitisation and was planned to run outreach at the pilot schools. Removed as an SFN partner for now."},
-  {id:"villageimpact", label:"Village Impact", role:"community", status:"dead end", importance:1.5, contacts:[],
-   notes:"Canadian charity working with schools in Nakuru. Approached SFN to put farms at its schools but would not co-fund. Nakuru is no longer a pilot county option."},
+  {id:"villageimpact", label:"Village Impact", role:"community", status:"dead end", importance:1.5, contacts:["Carey Leader","Sammy Karuita, Kenya Team Manager"],
+   notes:"Canadian charity running 15 schools in Nakuru County. Approached SFN to put farms at its schools but would not co-fund. Introduced SFN to Nakuru County and arranged the school visits on 3 November 2026. Nakuru is no longer a pilot county option."},
 
   {id:"f4e", label:"Food4Education", role:"meals", status:"proposed", importance:4.5,
    contacts:["Rita Ruigi, Corporate & Individual Giving Manager","Brenda Kiptoo","Nixon"],
@@ -392,9 +395,7 @@ const NODES = [
    notes:"Solar cold rooms. Introduced on 14 November by Shubham Soni at Ecozen. SFN wrote to Evans and followed up on 25 November; no discussion held yet."},
   {"id":"parentsm","label":"Munyutha parent growers","role":"community","status":"engaged","importance":2,"notes":"About 70 parents rent plots. Confirm participating growers, crops and terms with their representatives."},
   {"id":"parentsn","label":"Ndutumi parent growers","role":"community","status":"engaged","importance":2,"notes":"Two parents currently rent plots. Confirm demand for additional plots and participation terms."},
-  {"id":"boards","label":"School boards of management","role":"community","status":"to be confirmed","importance":2,"notes":"Confirm a board contact, land arrangements and school-level approval at each site."},
   {"id":"youth","label":"Murang’a Youth Services","role":"training","status":"met","importance":2,"notes":"SFN met the county programme. Explore recruiting graduates as apprentices and agree selection with the county."},
-  {"id":"apprentices","label":"Young growers and apprentices","role":"community","status":"planned","importance":2,"notes":"Proposed pathway from practical training at the Kajiado hub to running a plot. Selection, stipends, land and buyer terms remain open."},
   {"id":"ecobank","label":"Ecobank Ellevate","role":"funder","status":"contacted","importance":2,"notes":"Bertha Mkandawire at AGRA shared Vera-Marie Ayitey-Smith’s details. SFN asked about finance for young women growers. Awaiting terms."},
   {"id":"sunculture","label":"SunCulture","role":"water","status":"discussed","importance":2,"notes":"Joseph Muttundu requested the drip irrigation scope and borehole pump-test report before estimating project value. Confirm which sites the reports cover."},
   {"id":"sakata","label":"Sakata","role":"inputs","status":"discussed","importance":2,"notes":"Angus Douglas-Hamilton agreed to a Tuesday call about onion seed and starter packs. SFN proposed 2 pm Kenya time on 1 December. Time awaiting confirmation."},
@@ -417,7 +418,7 @@ const NODES = [
    notes:"Visited with the county on 22 October 2026. About 0.4 ha (1 acre) of free land, fenced with chain-link, on a tarmac road. Under the 2 ha needed for a hub farm."},
   {id:"gatheru", label:"Gatheru Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
    notes:"Visited with the county on 22 October 2026. Land not suitable for a farm. A stream was reported but not checked. Good tarmac road to the highway."},
-  {id:"gakeu", label:"Gakeu Primary School", role:"visited", status:"visited", importance:2, contacts:[],
+  {id:"gakeu", label:"Gakeu Primary School", top:true, role:"visited", status:"visited", importance:2, contacts:[],
    notes:"Kigumo sub-county, visited with the county on 10 November 2026. 2 ha of free land, leased to 33 parents until about April 2027 (to confirm). The water pipe was vandalised and needs re-piping and a tank. The land is outside the school gate and unfenced. Big enough for a chive farm only; scored 18/30."},
   {id:"mbogoini", label:"Mbogoini Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
    notes:"Kigumo sub-county, visited with the county on 10 November 2026. About 1.4 to 1.8 ha of free land, farmed by parents and teachers. Under the 2 ha needed for a hub farm; scored 17/30."},
@@ -439,9 +440,9 @@ const NODES = [
    notes:"Kigumo sub-county, visited with the county on 10 November 2026. Under 2 ha of free land, so not big enough for a hub farm."},
   {id:"ndonga", label:"Ndonga Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
    notes:"Kigumo sub-county, visited with the county on 10 November 2026. Under 2 ha of free land, so not big enough for a hub farm."},
-  {id:"loodariak", label:"Ilodariak Comprehensive School", role:"visited", status:"visited", importance:2, contacts:[],
+  {id:"loodariak", label:"Ilodariak Comprehensive School", top:true, role:"visited", status:"visited", importance:2, contacts:[],
    notes:"Visited in October 2026. Over 8 ha of free land, enough for any farm, but 20 km off the tarmac on a road that floods in heavy rain. Scored 19/30."},
-  {id:"olekasasi", label:"Olekasasi Comprehensive School", role:"visited", status:"visited", importance:2, contacts:[],
+  {id:"olekasasi", label:"Olekasasi Comprehensive School", top:true, role:"visited", status:"visited", importance:2, contacts:[],
    notes:"Visited in October 2026. About 2.4 ha (6 acres) of free land on a slope that would need terracing, with a poor fence. Big enough for a chive farm only; scored 18/30."},
   {id:"olonguruman", label:"Olonguruman Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
    notes:"Visited in October 2026. About 1.2 ha (3 acres) of free land with too little water. Does not qualify; scored 12/30."},
@@ -451,6 +452,12 @@ const NODES = [
    notes:"Kajiado West, visited on 9 November 2026 from the sub-county office’s shortlist. About 15 acres reported, with water. Not yet scored."},
   {id:"oleteyani", label:"Oleteyani Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
    notes:"Visited on 11 November 2026. The free land is in three separate blocks of 1, 2 and 1.5 acres, so it does not qualify."},
+  {id:"baraka", label:"Baraka Shalom Comprehensive School", top:true, role:"visited", status:"visited", importance:2, contacts:[],
+   notes:"Village Impact school in Kuresoi North, visited on 3 November 2026. Scored 25/30, first in Nakuru. About 2 ha (5 acres) of sloping land, water for irrigation, and a good fence with the farm well separated from the school. The furthest site, about 50 km from the others; cold winds up the slope may raise fungal risk."},
+  {id:"shalom", label:"Shalom Comprehensive School", top:true, role:"visited", status:"visited", importance:2, contacts:[],
+   notes:"Village Impact school in Rongai, visited on 3 November 2026. Scored 24/30, second in Nakuru. About 1.6 ha (4 acres) of fairly flat land with water for irrigation, about 1 km of rough road. No clear fence around the farm; sandy loam soils may need more water."},
+  {id:"amani", label:"Amani Comprehensive School", top:true, role:"visited", status:"visited", importance:2, contacts:[],
+   notes:"Village Impact school, visited on 3 November 2026. Scored 21/30, third in Nakuru. About 2 ha (5 acres) of gently sloping land; water available but the borehole pump needs replacing. The farm is not fenced from the school and the road-side fence is weak, so theft risk is higher. About 15 km of rough road from the tarmac."},
   {id:"oloosirkon", label:"Oloosirkon Primary School", role:"visited", status:"first farm", importance:2.5, contacts:[],
    notes:"Kajiado. The first school farm, run by Matthew Benjamin before SFN: about 0.5 ha of unused school land, 4 tonnes of onions and 23 local women employed. The school has farmed the land for its own feeding programme since."},
 ];
@@ -459,15 +466,11 @@ const LINKS = [
   {"source":"parentsm","target":"munyutha","type":"assoc","note":"Existing plot tenants"},
   {"source":"parentsn","target":"ndutumi","type":"assoc","note":"Existing plot tenants"},
   {"source":"youth","target":"muranga","type":"assoc","note":"County youth programme"},
-  {"source":"apprentices","target":"olepolos","type":"assoc","note":"Proposed training hub"},
-  {"source":"apprentices","target":"olooseos","type":"assoc","note":"Planned graduate plots"},
   {"source":"margaret","target":"zucchini","type":"assoc","note":"SFN introduced Margaret and Rajiv"},
   {"source":"agra","target":"ecobank","type":"assoc","note":"Bertha shared the Ellevate contact"},
   {"source":"hgt","target":"olepolos","type":"assoc","note":"Site proposed to Holland Greentech"},
   {"source":"f4e","target":"munyutha","type":"assoc","note":"Lunch payment proposed"},
-  {"source":"boards","target":"munyutha","type":"assoc","note":"School governance and local contact to confirm"},
   {"source":"f4e","target":"ndutumi","type":"assoc","note":"Lunch payment proposed"},
-  {"source":"boards","target":"ndutumi","type":"assoc","note":"School governance and local contact to confirm"},
   {"source":"margaret","target":"quickmart","type":"assoc","note":"Introduction requested via Tedyline"},
   {"source":"margaret","target":"naivas","type":"assoc","note":"Introduction requested via Tedyline"},
   {"source":"margaret","target":"carrefour","type":"assoc","note":"Introduction requested via Tedyline"},
@@ -492,6 +495,14 @@ const LINKS = [
   {source:"rockefeller", target:"oaf", type:"intro", note:"Maria Torrent introduced John Mundy at One Acre Fund"},
   {source:"rockefeller", target:"etg", type:"intro", note:"Peiman introduced Mahesh Patel at ETG"},
   // Geographic or organisational associations (not introductions)
+  {source:"villageimpact", target:"nakuru", type:"intro", note:"Arranged the county meeting and school visits on 3 November 2026"},
+  {source:"sfn", target:"nakuru", type:"direct", note:""},
+  {source:"baraka", target:"nakuru", type:"assoc", note:"School visited in Nakuru"},
+  {source:"villageimpact", target:"baraka", type:"assoc", note:"Village Impact school"},
+  {source:"shalom", target:"nakuru", type:"assoc", note:"School visited in Nakuru"},
+  {source:"villageimpact", target:"shalom", type:"assoc", note:"Village Impact school"},
+  {source:"amani", target:"nakuru", type:"assoc", note:"School visited in Nakuru"},
+  {source:"villageimpact", target:"amani", type:"assoc", note:"Village Impact school"},
   {source:"kuria", target:"muranga", type:"assoc", note:"Heads the county’s multi-stakeholder platform"},
   {source:"f4e", target:"muranga", type:"assoc", note:"Runs the county school meals programme"},
   {source:"munyutha", target:"muranga", type:"assoc", note:"School in Murang’a"},
@@ -553,7 +564,7 @@ const roleAngle={}; let acc=-Math.PI/2; roleKeys.forEach(k=>{const w=Math.sqrt(r
 function sizes(){NODES.forEach(n=>{
   n.r=(n.role==="sfn"?11:2.5+n.importance*1.35)*S.node;
   n.fs=(n.role==="sfn"?12.5:(n.importance>=4?11.5:n.importance>=3?10.5:10))*LS;
-  n.fw=n.role==="sfn"?600:n.importance>=4?600:400;
+  n.fw=n.role==="sfn"||n.top?700:n.importance>=4?600:400;
   n.minor=n.importance<3; n.gl=n.short||n.label; n.lw=n.gl.length*n.fs*0.55;});}
 sizes();
 // Give each role its own patch of canvas. Spiral offsets keep the members
@@ -623,7 +634,7 @@ NODES.forEach(n=>{
   const c=document.createElementNS(NS,"circle");c.setAttribute("class","c");c.setAttribute("fill",ROLES[n.role].color);if(ghost(n))c.setAttribute("fill-opacity",".45");
   if(n.status==="dead end"){c.setAttribute("fill-opacity",".45");g.classList.add("dead");}
   const t=document.createElementNS(NS,"text");t.setAttribute("text-anchor","middle");t.setAttribute("font-size",n.fs);t.setAttribute("font-weight",n.fw);t.textContent=n.short||n.label;
-  t.setAttribute("fill",n.status==="dead end"?"#a3a3a3":n.importance>=4||n.role==="sfn"?"#222":"#5c5c5c");
+  t.setAttribute("fill",n.status==="dead end"?"#a3a3a3":n.importance>=4||n.role==="sfn"||n.top?"#222":"#5c5c5c");
   g.append(ring,c,t);gN.appendChild(g);n.el=g;n.c=c;n.ring=ring;n.t=t;});
 /* pick the node under the pointer: on the dot, on its label, or the nearest dot within a finger's reach */
 function pick(cx,cy,touch){const w=toWorld(cx,cy),k=view.k,reach=(touch?26:16)/k;let best=null,bd=1e9;
@@ -740,7 +751,7 @@ function renderTree(){const s=q.value.trim();tree.innerHTML="";let count=0;
     b.addEventListener("click",()=>{if(f.classList.toggle("closed"))closedFolders.add(k);else closedFolders.delete(k);b.setAttribute("aria-expanded",String(!f.classList.contains("closed")));});
     const fs=el("div","files");items.forEach(n=>{fs.append(file(n));count++;});f.append(b,fs);tree.append(f);});
   if(!count)tree.append(el("div","empty","No matches."));}
-function file(n){const b=el("button","file"+(n.id===selected?" active":""));b.dataset.id=n.id;b.append(el("span",null,n.label));if(n.status)b.append(el("span","s",n.status));
+function file(n){const b=el("button","file"+(n.id===selected?" active":""));b.dataset.id=n.id;const lb=el("span",null,n.label);if(n.top){lb.style.fontWeight="700";lb.style.color="var(--text)";}b.append(lb);if(n.status)b.append(el("span","s",n.status));
   b.addEventListener("click",()=>{select(n.id);centre(n);});return b;}
 function search(v,src){if(src!==q)q.value=v;if(src!==q2)q2.value=v;const s=v.trim();
   NODES.forEach(n=>n.el.classList.toggle("hit",!!s&&n.role!=="sfn"&&vis(n)&&matches(n,s)));renderTree();}
