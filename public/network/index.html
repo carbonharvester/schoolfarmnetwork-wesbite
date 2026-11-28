@@ -213,7 +213,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
               <div class="body" id="groups"></div></div>
             <div class="sec"><button><svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Display</button>
               <div class="body">
-                <div class="note-s">Updated 28 November 2026. Node size shows importance to the pilot, not funding or a signed agreement. Faded dots are dead ends or contacts not yet spoken to. Schools in bold scored highest on the school score sheet (18 or more out of 30).</div>
+                <div class="note-s">Updated 28 November 2026. Node size shows importance to the pilot, not funding or a signed agreement. Faded dots are dead ends or contacts not yet spoken to. Bold marks the two pilot counties, Murang’a and Kajiado, and their schools that scored highest on the school score sheet (18 or more out of 30). SFN is not proceeding in Nakuru.</div>
                 <div class="row"><span>Arrows</span><button class="tog" role="switch" aria-checked="false" id="tArrows" aria-label="Show arrows"></button></div>
                 <label class="sl">Text fade threshold<input type="range" id="sFade" min="0.1" max="1.6" step="0.05" value="0.2"></label>
                 <label class="sl">Node size<input type="range" id="sNode" min="0.6" max="1.6" step="0.05" value="1"></label>
@@ -269,10 +269,10 @@ const NODES = [
   {id:"sfn", label:"School Farm Network", role:"sfn", status:"", importance:6, contacts:["Matthew Benjamin, Founder and Managing Director"],
    notes:"Farms on school land: hub farms, parents’ farms and young people’s plots, in Murang’a and Kajiado. The pilot is planned to start in early 2027, subject to funding."},
 
-  {id:"muranga", label:"Murang’a County", role:"gov", status:"engaged", importance:5,
+  {id:"muranga", label:"Murang’a County", top:true, role:"gov", status:"engaged", importance:5,
    contacts:["Prof Kiringai Kamau, County Executive Committee Member","Paul Nyamwamu","Paul Atenga, school visits","Catherine Wambui, County Director of Education"],
    notes:"The most engaged county. SFN visited schools with the county in October, and the county is finding more schools with enough land. It runs a county school meals programme from January 2027 (KES 200 million a year), with parents paying KES 15 a meal."},
-  {id:"kajiado", label:"Kajiado County", role:"gov", status:"engaged", importance:5,
+  {id:"kajiado", label:"Kajiado County", top:true, role:"gov", status:"engaged", importance:5,
    contacts:["Geoffrey, Sub-County Director of Education, Kajiado West","Dr Martin Cheruiyot, County Director of Education"],
    notes:"No county-wide school meals programme. The County Director of Education and the Kajiado West sub-county office are helping shortlist schools. SFN’s first school farm, at Oloosirkon, was in Kajiado."},
   {id:"nakuru", label:"Nakuru County", role:"gov", status:"dead end", importance:2.5,
@@ -452,11 +452,11 @@ const NODES = [
    notes:"Kajiado West, visited on 9 November 2026 from the sub-county office’s shortlist. About 15 acres reported, with water. Not yet scored."},
   {id:"oleteyani", label:"Oleteyani Primary School", role:"visited", status:"visited", importance:1.5, contacts:[],
    notes:"Visited on 11 November 2026. The free land is in three separate blocks of 1, 2 and 1.5 acres, so it does not qualify."},
-  {id:"baraka", label:"Baraka Shalom Comprehensive School", top:true, role:"visited", status:"visited", importance:2, contacts:[],
+  {id:"baraka", label:"Baraka Shalom Comprehensive School", role:"visited", status:"visited", importance:2, contacts:[],
    notes:"Village Impact school in Kuresoi North, visited on 3 November 2026. Scored 25/30, first in Nakuru. About 2 ha (5 acres) of sloping land, water for irrigation, and a good fence with the farm well separated from the school. The furthest site, about 50 km from the others; cold winds up the slope may raise fungal risk."},
-  {id:"shalom", label:"Shalom Comprehensive School", top:true, role:"visited", status:"visited", importance:2, contacts:[],
+  {id:"shalom", label:"Shalom Comprehensive School", role:"visited", status:"visited", importance:2, contacts:[],
    notes:"Village Impact school in Rongai, visited on 3 November 2026. Scored 24/30, second in Nakuru. About 1.6 ha (4 acres) of fairly flat land with water for irrigation, about 1 km of rough road. No clear fence around the farm; sandy loam soils may need more water."},
-  {id:"amani", label:"Amani Comprehensive School", top:true, role:"visited", status:"visited", importance:2, contacts:[],
+  {id:"amani", label:"Amani Comprehensive School", role:"visited", status:"visited", importance:2, contacts:[],
    notes:"Village Impact school, visited on 3 November 2026. Scored 21/30, third in Nakuru. About 2 ha (5 acres) of gently sloping land; water available but the borehole pump needs replacing. The farm is not fenced from the school and the road-side fence is weak, so theft risk is higher. About 15 km of rough road from the tarmac."},
   {id:"oloosirkon", label:"Oloosirkon Primary School", role:"visited", status:"first farm", importance:2.5, contacts:[],
    notes:"Kajiado. The first school farm, run by Matthew Benjamin before SFN: about 0.5 ha of unused school land, 4 tonnes of onions and 23 local women employed. The school has farmed the land for its own feeding programme since."},
