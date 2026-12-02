@@ -6,10 +6,10 @@ import './root-network.css';
 import './africa-network.css';
 
 const stories=[
- ['One school. More possibility.','We put unused school land to work, bringing the people and infrastructure to grow and sell produce.'],
- ['Connected, we grow stronger.','Our planned network shares resources and income across school farms. Each school becomes part of something bigger.'],
- ['A shared harvest of opportunity.','Farm income contributes towards nutritious school meals across the network.'],
- ['Rooted in the local community.','School kitchens or meal providers use the contribution to buy food from local smallholder farmers. More of the benefit stays close to home.']
+ ['Hub farms that train.','We run a small number of horticulture farms on school land, growing herbs for export and crops for Kenyan buyers. They are where parents and young people learn to farm to export standard.'],
+ ['Parents switch to cash crops.','Where parents already farm school land, we train them to grow herbs and other high-value crops, supply inputs on credit and buy everything they grow. Their earnings rise several times over.'],
+ ['Young people get a way in.','Young people train as apprentices on our farms, then lease a plot of school land with the same training, inputs and buyer.'],
+ ['Sales pay for school lunch.','We sell to buyers in Europe, the Middle East and Kenya. Each grower\'s child\'s lunch is paid from their sales, and the farms complement each other, so schools with less land are covered too.']
 ];
 const kenya=[36.82,-1.29];
 const inside=(p:number[])=>africaOutline.some(ring=>{let yes=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])yes=!yes;}return yes;});
@@ -40,5 +40,5 @@ export default function AfricaNetwork(){
   const ro=new ResizeObserver(resize);ro.observe(c);const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;playback()});observer.observe(c);document.addEventListener('visibilitychange',playback);resize();
   return()=>{ctx.revert();ro.disconnect();observer.disconnect();cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',playback)};
  },[]);
- return <section className="roots-network africa-network" id="purpose" ref={root} aria-labelledby="africa-title"><div className="roots-stage"><h2 id="africa-title">How it <em>works.</em></h2><div className="roots-copy">{stories.map(([title,copy],i)=><div key={title} aria-hidden={active!==i}><h3>{title}</h3><p>{copy}</p></div>)}</div><div className="africa-visual"><canvas ref={canvas} role="img" aria-label="An illustrative Africa-shaped network growing out from Kenya. Connections represent shared resources and income; pale nodes represent local smallholder food suppliers. These are not existing farm locations."/></div><div className="africa-progress" role="progressbar" aria-label="Network story progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}><div className="africa-progress-track" aria-hidden="true">{[0,1,2,3].map(i=><span key={i}><i className="africa-progress-fill"/></span>)}</div><span className="africa-scroll-cue" aria-hidden="true">Scroll to explore ↓</span></div></div></section>;
+ return <section className="roots-network africa-network" id="purpose" ref={root} aria-labelledby="africa-title"><div className="roots-stage"><h2 id="africa-title">How it <em>works.</em></h2><div className="roots-copy">{stories.map(([title,copy],i)=><div key={title} aria-hidden={active!==i}><h3>{title}</h3><p>{copy}</p></div>)}</div><div className="africa-visual"><canvas ref={canvas} role="img" aria-label="An illustrative Africa-shaped network growing out from Kenya. Connections represent the training, buyers and income shared across school farms. These are not existing farm locations."/></div><div className="africa-progress" role="progressbar" aria-label="Network story progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}><div className="africa-progress-track" aria-hidden="true">{[0,1,2,3].map(i=><span key={i}><i className="africa-progress-fill"/></span>)}</div><span className="africa-scroll-cue" aria-hidden="true">Scroll to explore ↓</span></div></div></section>;
 }
