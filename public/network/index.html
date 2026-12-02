@@ -213,7 +213,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
               <div class="body" id="groups"></div></div>
             <div class="sec"><button><svg class="i chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Display</button>
               <div class="body">
-                <div class="note-s">Updated 28 November 2026. Node size shows importance to the pilot, not funding or a signed agreement. Faded dots are dead ends or contacts not yet spoken to. Bold marks the two pilot counties, Murang’a and Kajiado, and their schools that scored highest on the school score sheet (18 or more out of 30). SFN is not proceeding in Nakuru.</div>
+                <div class="note-s">Updated 2 December 2026. Node size shows importance to the pilot, not funding or a signed agreement. Faded dots are dead ends or contacts not yet spoken to. Bold marks the two pilot counties, Murang’a and Kajiado, and their schools that scored highest on the school score sheet (18 or more out of 30). SFN is not proceeding in Nakuru.</div>
                 <div class="row"><span>Arrows</span><button class="tog" role="switch" aria-checked="false" id="tArrows" aria-label="Show arrows"></button></div>
                 <label class="sl">Text fade threshold<input type="range" id="sFade" min="0.1" max="1.6" step="0.05" value="0.2"></label>
                 <label class="sl">Node size<input type="range" id="sNode" min="0.6" max="1.6" step="0.05" value="1"></label>
@@ -245,7 +245,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
           contacts, notes, optional also: [{role, status, note}] for a second role on the same node.
    LINKS: "direct" = direct relationship with SFN; "intro" = introduction (source introduced target);
           "assoc" = geographic or organisational association (not an introduction).
-   Status words: not yet introduced, visited, first farm, met, agreed, co-designing, engaged, selected, verbal commitment, discussed, proposed,
+   Status words: letter of intent signed, not yet introduced, visited, first farm, met, agreed, co-designing, engaged, selected, verbal commitment, discussed, proposed,
           quote received, call booked, call planned, upcoming, introduced, contacted, on hold, planned, to be confirmed.
 =========================================================== */
 const ROLES = {
@@ -330,16 +330,17 @@ const NODES = [
   {id:"ciat", label:"Alliance of Bioversity International and CIAT", short:"Bioversity & CIAT", role:"advice", status:"proposal under review", importance:2, contacts:["Lisa Fuchs"],
    notes:"Intended research partner: an independent check of the pilot’s results, and lunches designed to the lowest-cost nutritious menu from its Kenyan school meals study. Lisa expects to respond to the revised proposal by Tuesday 1 December."},
 
-  {id:"herrmann", label:"Herrmann Kräuter", role:"buyer", status:"discussed", importance:4.5, contacts:["Philipp Siepe","Ina Jansen","Thomas Herrmann"],
-   notes:"German herb importer (Neuss) bringing in 300 to 400 tonnes of herbs a week. Has priced basil and chives delivered to Amsterdam. SFN has asked it to take about 29 t of basil and 20 t of chives a year; letter of intent pending."},
+  {id:"herrmann", label:"Herrmann Kräuter", role:"buyer", status:"letter of intent signed", importance:5, contacts:["Philipp Siepe, sales and raw material handling","Ina Jansen","Thomas Herrmann"],
+   notes:"German herb importer (Neuss) bringing in 300 to 400 tonnes of herbs a week. Has priced basil and chives delivered to Amsterdam. SFN asked it to take about 29 t of basil and 20 t of chives a year, and asked about a higher starting volume of basil. After SFN followed up on 20 and 25 November and 1 December, Philipp replied on 1 December that Herrmann is still able to proceed and sent the signed letter of intent."},
   {id:"vanvugt", label:"Van Vugt Kruiden", role:"buyer", status:"discussed", importance:3.5, contacts:["Arjan, purchasing"],
    notes:"Dutch herb importer. Met in October. Wants SFN’s farms set up export-ready to its standards, with a letter of intent subject to its audit. Asked for SFN’s product list."},
   {id:"aromatic", label:"Aromatic Fresh", role:"buyer", status:"verbal commitment", importance:4.5, contacts:["Brian Selelo","Cherotich Nzau"],
    notes:"Kenyan herb exporter. Has agreed verbally to take all of SFN’s herbs, and to partner with SFN on outdoor herbs grown by parents. Has provided its procedure manuals (production, irrigation and fertigation, processing, chemical handling), which are the basis for SFN’s training modules. Nothing signed yet; the letter of intent is pending. Written indicative terms from Brian: basil KES 370/kg, mint KES 350/kg, initially 100–150 kg of mint weekly. Deliver to Kitengela, usually paid in 30 days. Review 2028 chive volumes nearer production. Final volumes and terms remain open."},
   {id:"eag", label:"East African Growers", short:"E. African Growers", role:"buyer", status:"verbal commitment", importance:3, contacts:["Barbara Muthuki, Marketing"],
    notes:"Kenyan exporter supplying Dubai. Has committed verbally to buy herbs from SFN from 2027; nothing signed yet, and the letter of intent is pending."},
-  {id:"freshhandling", label:"Fresh Handling · Greenfresh", short:"Fresh Handling", role:"buyer", status:"call booked", importance:2.5, contacts:["Twan Noteboom, purchasing and logistics","Roy Vijverberg","Willem Kea, Greenfresh"],
-   notes:"Dutch herb importer in Aalsmeer. Interested. GLOBALG.A.P. certification is required before any shipment. Twan confirmed the call with Roy for 1 December at noon Kenya time."},
+  {id:"freshhandling", label:"Fresh Handling · Greenfresh", short:"Fresh Handling", role:"buyer", status:"discussed", importance:3, contacts:["Twan Noteboom, purchasing and logistics","Roy Vijverberg","Willem Kea, Greenfresh"],
+   notes:"Dutch herb importer in Aalsmeer. Call with Twan and Roy on 1 December: buys FOB Nairobi and needs GLOBALG.A.P. certification, residue (MRL) tests and photos before any shipment. Recommended Prague Improved chives, Spanish mint and French tarragon, and warned that chives may burn in Kajiado’s heat. Air freight is about €4.50/kg. On 2 December SFN asked for winter and summer FOB Nairobi price lists for nine herbs, including tarragon and lovage, and typical starting weekly volumes for a new grower.",
+   decisions:[["Prices · requested","Winter and summer FOB Nairobi price lists and starting volumes."],["Certification · open","SFN to keep Fresh Handling updated on GLOBALG.A.P."]]},
   {id:"ekfc", label:"Emirates Flight Catering", short:"Emirates Catering", role:"buyer", status:"discussed", importance:4, contacts:["Mamta","Chandan Padmaraj, Sourcing Solutions"],
    notes:"Caters for about 109 airlines at Dubai airport. Call on 23 November: needs about 450 kg of parsley a day and about 150 kg each of mint and coriander, plus chives, spring onions and berries. Buys from the farm and arranges transport. Zero E. coli: its own lab tests, then an NSF audit. A meeting in Dubai is planned for January. Chandan is to share volumes. Mamta requested farm certificates, growing methods, product test results, seasonality and ex-works prices."},
   {id:"elite", label:"Elite Agro", role:"buyer", status:"discussed", importance:3, contacts:["Fatima","Marvan Massoud"],
@@ -371,17 +372,21 @@ const NODES = [
    notes:"Input credit, field support and farmer and youth training. Madeleen Husselman (AgriCorps) introduced Jide and Zipporah in October; call on 21 October. On 30 October Tupande declined the original collaboration because its plans and budgets for the coming year are set. Separately, Maria Torrent at Rockefeller introduced John Mundy; Claire, covering for him, pointed back to the Kenya team. On 15 November SFN sent a revised proposal for parents and young people to use Tupande’s inputs directly; awaiting a reply."},
   {id:"hgt", label:"Holland Greentech", role:"inputs", status:"discussed", importance:3, contacts:["Jan"],
    notes:"Supplies seed, nursery inputs, crop protection and greenhouses, with field agronomists who visit customers. Would fund inputs and know-how at one Kajiado site from its own budget; does not sell on credit. Suggested cabbage and tomato for schools."},
-  {id:"spowdi", label:"Spowdi", role:"inputs", status:"call planned", importance:3.5, contacts:["Kingsley Owino"],
-   notes:"Spowdi brings smallholder financing through partner banks and savings and credit cooperatives (SACCOs). Its NOVA programme offers solar irrigation for a fixed monthly subscription. Farmers can apply to finance additional drip kits through a bank or SACCO. Each lender approves credit on its own terms. Spowdi names Equity Bank and Co-operative Bank as credit partners.",
-   decisions:[["SFN pilot · to explore","Which lenders could serve SFN parent growers, who qualifies and what repayment terms would apply?"],["Call · time to confirm","On 27 November Kingsley invited SFN to suggest times for the following week. He shared Spowdi’s work with Mace Foods and its Amagoro Primary School materials."]]},
+  {id:"spowdi", label:"Spowdi", role:"inputs", status:"discussed", importance:3.5, contacts:["Kingsley Owino","Lavinia Mirigo, Strategy Associate"],
+   notes:"Solar irrigation on subscription, with smallholder finance through partner banks and SACCOs. Call on 1 December: KES 6,000 a month per pump unit, which can serve up to 1 acre; the starter kit irrigates 1/8 acre. Drip extension kits cost KES 24,000 each, financed by a SACCO, Equity Bank or Co-operative Bank. A cheaper group plan is not launched yet, and Spowdi recommends at least ½ acre per farmer. The pump lifts water 5 m at most. Payments can be made per harvest and deducted by the offtaker. About five loans completed so far.",
+   decisions:[["Pilot · asked","On 2 December SFN asked Spowdi to donate the irrigation for the pilot schools."],["After the pilot · to agree","Pumps shared by groups of about 8 parents, irrigation and equipment service only, payment per harvest deducted by SFN from the first sale, and drip kits financed against SFN’s purchase contract."],["Site visit · invited","Invited to join the Murang’a school visit on Tuesday 8 or Thursday 10 December."]]},
   {id:"equitybank", label:"Equity Bank", role:"inputs", status:"not yet introduced", importance:2, contacts:[],
-   notes:"Named by Spowdi as a credit partner for its NOVA farmers: loans for extra drip kits and inputs, approved on the bank’s own terms. Connected to Spowdi; not yet introduced to SFN. Ask Spowdi for an introduction and whether the bank would lend to SFN parent growers."},
+   notes:"Named by Spowdi as a credit partner for its NOVA farmers: loans for extra drip kits and inputs, approved on the bank’s own terms. Spowdi described an Equity pilot in Kitale that requires a Mace Foods purchase contract, a Spowdi contract and at least ½ acre per farmer. Not yet introduced to SFN. Ask Spowdi for an introduction and whether the bank would lend against SFN’s purchase contract."},
   {id:"coopbank", label:"Co-operative Bank", role:"inputs", status:"not yet introduced", importance:2, contacts:[],
    notes:"Named by Spowdi as a credit partner for its NOVA farmers: loans for extra drip kits and inputs, approved on the bank’s own terms. Connected to Spowdi; not yet introduced to SFN. Ask Spowdi for an introduction and whether the bank would lend to SFN parent growers."},
   {id:"yapu", label:"YAPU", role:"inputs", status:"not yet introduced", importance:2, contacts:[],
    notes:"Spowdi’s climate risk partner. It scores farm and sensor data into a climate risk index so banks and insurers can price lending and cover for each farmer. Connected to Spowdi; not yet introduced to SFN. Ask Spowdi for an introduction and whether SFN’s plot records could feed the same scoring for parent growers."},
-  {id:"kickstart", label:"KickStart International", short:"KickStart", role:"inputs", status:"call booked", importance:2, contacts:["Pascal Maitha","Bethwel Amuhonda"],
-   notes:"Irrigation for smallholder farmers. Budgets a year at a time. Margaret Komen introduced Pascal by email on 26 November. Call booked for Tuesday 1 December, 11:00–11:30 Kenya time, with Pascal and Bethwel. No financing agreed."},
+  {id:"kickstart", label:"KickStart International", short:"KickStart", role:"inputs", status:"discussed", importance:3.5, contacts:["Pascal Maitha","Bethwel Amuhonda"],
+   notes:"Irrigation pumps for smallholder farmers. Margaret Komen introduced Pascal on 26 November. Call on 1 December with Pascal and Bethwel; Ongaki joined. KickStart donates equipment to schools and fundraises jointly with partners. Its farmers buy pumps through group loans repaid via the offtaker, with Mace Foods, Nyabon and Faulu. In Zambia it works with Vision Fund, with a three-month repayment holiday and over 90% repayment. Its founder is in Kenya until 12 December.",
+   decisions:[["Pilot · asked","On 2 December SFN asked KickStart to donate irrigation equipment for the pilot schools, moving to inputs on credit once the model is proven."],["Site visit · proposed","Murang’a visit to Munyutha and Ndutumi on Tuesday 8 or Thursday 10 December."],["Founder · proposed","Lunch in Nairobi on Wednesday 9 or Friday 11 December. KickStart to send its profile."]]},
+
+  {id:"faulu", label:"Faulu Microfinance Bank", short:"Faulu", role:"inputs", status:"not yet introduced", importance:2, contacts:[],
+   notes:"Named by KickStart as a lender in its group model with offtakers Mace Foods and Nyabon: loans of about USD 200 per farmer, repaid through the offtaker. Not yet introduced to SFN. Ask KickStart for an introduction and whether Faulu would lend to parent growers against SFN’s purchase contract."},
 
   {id:"farmbetter", label:"Farmbetter", role:"training", status:"discussed", importance:2.5, contacts:["Alexander Valeton, partnerships lead"],
    notes:"A farmer chatbot on WhatsApp, an app for field officers and a dashboard for SFN. Can build herb modules. Jan at Holland Greentech introduced Alexander on 25 November; call on 26 November. A free three-month trial with 10 farmers was discussed, and Alexander suggested talking again in 2–3 weeks. Nothing agreed."},
@@ -397,14 +402,14 @@ const NODES = [
    notes:"Lease quote for a refrigerated truck on 23 November. SFN has asked for more term and mileage options and what the price includes."},
   {id:"bamm", label:"Bamm Tours", role:"logistics", status:"quote received", importance:1.5, contacts:["Charles"],
    notes:"No refrigerated van available. Offered a 5-tonne refrigerated truck at KES 12,000 a day or KES 240,000 a month, including the driver, excluding fuel."},
-  {id:"sokofresh", label:"SokoFresh", role:"logistics", status:"introduced", importance:1.5, contacts:["Evans Komen"],
-   notes:"Solar cold rooms. Introduced on 14 November by Shubham Soni at Ecozen. SFN wrote to Evans and followed up on 25 November; no discussion held yet."},
+  {id:"sokofresh", label:"SokoFresh", role:"logistics", status:"call planned", importance:2.5, contacts:["Denis Karema, CEO","Evans Komen","Evalyne Njeri"],
+   notes:"Solar cold rooms. Introduced on 14 November by Shubham Soni at Ecozen. After two emails to Evans, SFN wrote to Denis directly on 1 December about working together. Denis replied the same day: SokoFresh already works in Kajiado and Murang’a, and worked with the Rockefeller Foundation this year on cold storage awareness campaigns. He suggested meeting in Nairobi and visiting SokoFresh sites and SFN’s proposed schools. SFN offered Thursday morning or Friday this week; time to confirm."},
   {"id":"parentsm","label":"Munyutha parent growers","role":"community","status":"engaged","importance":2,"notes":"About 70 parents rent plots. Confirm participating growers, crops and terms with their representatives."},
   {"id":"parentsn","label":"Ndutumi parent growers","role":"community","status":"engaged","importance":2,"notes":"Two parents currently rent plots. Confirm demand for additional plots and participation terms."},
   {"id":"youth","label":"Murang’a Youth Services","role":"training","status":"met","importance":2,"notes":"SFN met the county programme. Explore recruiting graduates as apprentices and agree selection with the county."},
   {"id":"ecobank","label":"Ecobank Ellevate","role":"funder","status":"contacted","importance":2,"notes":"Bertha Mkandawire at AGRA shared Vera-Marie Ayitey-Smith’s details. SFN asked about finance for young women growers. Awaiting terms."},
   {"id":"sunculture","label":"SunCulture","role":"water","status":"discussed","importance":2,"notes":"Joseph Muttundu requested the drip irrigation scope and borehole pump-test report before estimating project value. Confirm which sites the reports cover."},
-  {"id":"sakata","label":"Sakata","role":"inputs","status":"discussed","importance":2,"notes":"Angus Douglas-Hamilton agreed to a Tuesday call about onion seed and starter packs. SFN proposed 2 pm Kenya time on 1 December. Time awaiting confirmation."},
+  {"id":"sakata","label":"Sakata","role":"inputs","status":"discussed","importance":2,"notes":"Seed company. Angus Douglas-Hamilton agreed a call on onion seed and parent-farmer starter packs, set for 2 pm Kenya time on 1 December by Google Meet. He also invited SFN to Sakata’s office at Langata Link; SFN suggested next week."},
   {"id":"kalro","label":"KALRO Horticulture Research Institute","role":"inputs","status":"contacted","importance":2,"notes":"SFN wrote to Dr Joseph Njuguna about grafted passion fruit seedlings, grower training, seed, site tests and field trials. Awaiting reply."},
   {"id":"keitt","label":"Keitt","role":"buyer","status":"discussed","importance":2,"notes":"Dipesh Devraj welcomed a visit once SFN has samples. Reconnect at first sample harvest."},
   {"id":"xfresh","label":"Xfresh","role":"buyer","status":"discussed","importance":2,"notes":"Anne-Laure Gond and Dana discussed potential supply. Reconnect with certification and product analyses. Ginger and dried herb volumes remain open."},
@@ -499,6 +504,11 @@ const LINKS = [
   {source:"spowdi", target:"coopbank", type:"assoc", note:"Spowdi’s credit partner for NOVA farmers"},
   {source:"spowdi", target:"yapu", type:"assoc", note:"Spowdi’s climate risk partner, scoring farmers for banks and insurers"},
   {source:"margaret", target:"kickstart", type:"intro", note:"Margaret recommended and connected KickStart"},
+  {source:"kickstart", target:"faulu", type:"assoc", note:"Lender in KickStart’s group loan model"},
+  {source:"margaret", target:"faulu", type:"assoc", note:"Mace Foods is an offtaker in KickStart’s loan model with Faulu"},
+  {source:"rockefeller", target:"kickstart", type:"assoc", note:"Ongaki joined the KickStart call on 1 December"},
+  {source:"sfn", target:"sokofresh", type:"direct", note:""},
+  {source:"rockefeller", target:"sokofresh", type:"assoc", note:"Worked together in 2026 on cold storage awareness campaigns"},
   {source:"hgt", target:"farmbetter", type:"intro", note:"Jan at Holland Greentech introduced Alexander at Farmbetter"},
   {source:"agricorps", target:"oaf", type:"intro", note:"Madeleen Husselman introduced Jide and Zipporah"},
   {source:"rockefeller", target:"oaf", type:"intro", note:"Maria Torrent introduced John Mundy at One Acre Fund"},
@@ -548,7 +558,7 @@ const LINKS = [
 ];
 /* =================== END EDITABLE DATA =================== */
 
-const STATUS_COLOR = {"agreed":"#7BD88F","co-designing":"#7BD88F","engaged":"#7BD88F","selected":"#7BD88F","verbal commitment":"#B6E07A",
+const STATUS_COLOR = {"letter of intent signed":"#7BD88F","agreed":"#7BD88F","co-designing":"#7BD88F","engaged":"#7BD88F","selected":"#7BD88F","verbal commitment":"#B6E07A",
   "discussed":"#7FB8F0","proposed":"#C4A3FF","quote received":"#F0C36B","call booked":"#6FD6E0","call planned":"#6FD6E0","upcoming":"#6FD6E0",
   "introduced":"#9AA3AA","met":"#9AA3AA","dead end":"#7a7a7a","contacted":"#9AA3AA","on hold":"#F59A6B","planned":"#9AA3AA","to be confirmed":"#9AA3AA","not yet introduced":"#9AA3AA","visited":"#C9B48F","first farm":"#7BD88F"};
 const DEFAULTS={fade:.2,node:1,link:1,center:.03,repel:5200,dist:1,arrows:false,edges:{direct:true,intro:true,assoc:true},nodes:{dead:true,ghost:true}};
