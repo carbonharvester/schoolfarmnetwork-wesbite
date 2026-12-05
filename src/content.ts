@@ -11,5 +11,12 @@ export const content = {
     {title:'More income for families',text:'Parents switch from maize and beans to cash crops and earn several times more. Young people train on our farms, then lease a plot of their own.'},
     {title:'A farm to learn from',text:'Pupils grow up beside a working farm and learn to grow food on their school\'s 4-K plot.'}
   ],
+  team: [
+    {key:'matthew',name:'Matthew Benjamin',role:'Founder & CEO',bio:"Matthew has spent six years on school projects in Kenya and Togo, providing more than 4,000 school uniforms along with water and farm projects. SFN's first school farm, at Oloosirkon in Kajiado, sold its crop and put the money into the school's feeding fund."},
+  ],
+  advisors: [
+    {key:'margaret',name:'Margaret Komen',role:'Founder & CEO, Mace Foods',bio:"Margaret built Mace Foods into one of Kenya's leading chilli processors. It buys from more than 2,500 smallholder farmers and exports to Europe."},
+    {key:'denis',name:'Denis Karema',role:'Founder & CEO, SokoFresh',bio:"Denis founded SokoFresh, which gives smallholder farmers solar-powered cold rooms they pay for by the kilo, so less of their harvest is lost. SokoFresh won the 2022 Ashden Award for Energising Agriculture."},
+  ],
   contact: "If you run a public school with land, we'd like to see it. If you fund school meals or agriculture, we'd like to show you how the pilot works. If you buy herbs or fresh produce, or supply irrigation, finance or farm inputs, we'd like to work with you.",
 } as const;
