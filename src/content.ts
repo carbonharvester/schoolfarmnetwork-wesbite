@@ -13,6 +13,7 @@ export const content = {
   ],
   team: [
     {key:'matthew',name:'Matthew Benjamin',role:'Founder & CEO',bio:"Matthew has spent six years on school projects in Kenya and Togo, providing more than 4,000 school uniforms along with water and farm projects. SFN's first school farm, at Oloosirkon in Kajiado, sold its crop and put the money into the school's feeding fund."},
+    {key:'vonnies',name:'Vonnies Onkoba',role:'Head of Agronomy',bio:"Vonnies is an agronomist with eight years' experience and a degree in crop protection from the University of Nairobi. Through Maishamba Agricultural Solutions, Vonnies plans, sets up and runs farms across Kenya, Uganda and Rwanda, and in 2023 spoke to members of the European Parliament in Brussels."},
   ],
   advisors: [
     {key:'margaret',name:'Margaret Komen',role:'Founder & CEO, Mace Foods',bio:"Margaret built Mace Foods into one of Kenya's leading chilli processors. It buys from more than 2,500 smallholder farmers and exports to Europe."},
