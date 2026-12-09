@@ -6,10 +6,10 @@ import './root-network.css';
 import './africa-network.css';
 
 const stories=[
- ['Hub farms that train.','We run a small number of horticulture farms on school land, growing herbs for export and crops for Kenyan buyers. They are where parents and young people learn to farm to export standard.'],
- ['Parents switch to cash crops.','Where parents already farm school land, we train them to grow herbs and other high-value crops, supply inputs on credit and buy everything they grow. Their earnings rise several times over.'],
- ['Young people get a way in.','Young people train as apprentices on our farms, then lease a plot of school land with the same training, inputs and buyer.'],
- ['Sales pay for school lunch.','We sell to buyers in Europe, the Middle East and Kenya. Each grower\'s child\'s lunch is paid from their sales, and the farms complement each other, so schools with less land are covered too.']
+ ['A hub farm that sets the standard.','Our hub farm in Kajiado grows basil and chives in tunnels. Every crop in the network is cooled, graded and packed there, an hour from the airport, and it is where parents learn to farm to export standard.'],
+ ['Parents switch to cash crops.','Each parent takes a plot of school land. We train them to grow herbs for export, lend them drip irrigation, seedlings, compost and fertiliser, and do every spray ourselves. Their earnings rise many times over.'],
+ ['A buyer before every planting.','We agree a buyer before any parent plants, then collect, pack and sell the crop to buyers in Europe, the Middle East and Kenya. Each parent is paid by M-Pesa for what their own plot sold.'],
+ ['Sales pay for school lunch.',"Each parent's lunch fee for their children is paid from their sales, every school day. Lunch stops depending on donations."]
 ];
 const kenya=[36.82,-1.29];
 const inside=(p:number[])=>africaOutline.some(ring=>{let yes=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])yes=!yes;}return yes;});

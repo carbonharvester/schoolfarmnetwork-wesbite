@@ -11,7 +11,8 @@ import learningSmall from './media/new-learning-800.webp';
 import teamMatthew from './media/team-matthew.webp';
 import teamMargaret from './media/team-margaret.webp';
 import teamDenis from './media/team-denis.webp';
-import teamVonnies from './media/team-vonnies.webp';
+import field from './media/field-1600.webp';
+import fieldSmall from './media/field-640.webp';
 const asset=(src:string,small:string,alt:string,width=1168,height=880)=>({src,srcSet:`${small} 800w, ${src} ${width}w`,alt,width,height});
 export const media={
  hero:asset(hero,heroSmall,'AI-generated illustrative scene of two Kenyan public-school friends chatting during a break, wearing burgundy uniforms.',1344,752),
@@ -21,5 +22,6 @@ export const media={
  asset(opportunity,opportunitySmall,'AI-generated illustrative scene of young Kenyan adult women working together in an outdoor vegetable nursery.'),
  asset(learning,learningSmall,'AI-generated illustrative scene of pupils in tan uniforms learning with their teacher in a Kenyan public-school classroom.')
  ],
- team:{matthew:teamMatthew,margaret:teamMargaret,denis:teamDenis,vonnies:teamVonnies}
+ field:asset(field,fieldSmall,'Rows of onions on drip irrigation at our first school farm, Oloosirkon Primary in Kajiado.',1600,1067),
+ team:{matthew:teamMatthew,margaret:teamMargaret,denis:teamDenis} as Record<string,string>
 };

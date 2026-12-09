@@ -1,4 +1,5 @@
-import { hydrateRoot,createRoot } from 'react-dom/client';
-import App from './App';
-const root=document.getElementById('root')!;
-if(root.querySelector('main')) hydrateRoot(root,<App/>); else createRoot(root).render(<App/>);
+import { hydrateRoot, createRoot } from 'react-dom/client';
+import Root from './Root';
+const root = document.getElementById('root')!;
+const app = <Root path={location.pathname} />;
+if (root.querySelector('main')) hydrateRoot(root, app); else createRoot(root).render(app);
