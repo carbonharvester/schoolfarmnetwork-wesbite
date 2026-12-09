@@ -25,6 +25,16 @@ import founder from './media/real-founder-pupils.webp';
 import founderSmall from './media/real-founder-pupils-800.webp';
 import schoolLand from './media/real-school-land.webp';
 import schoolLandSmall from './media/real-school-land-800.webp';
+import harvestSchool from './media/real-harvest-school.webp';
+import harvestSchoolSmall from './media/real-harvest-school-800.webp';
+import harvestBend from './media/real-harvest-bend.webp';
+import harvestBendSmall from './media/real-harvest-bend-800.webp';
+import harvestClassroom from './media/real-harvest-classroom.webp';
+import harvestClassroomSmall from './media/real-harvest-classroom-800.webp';
+import pupils from './media/real-pupils-aerial.webp';
+import pupilsSmall from './media/real-pupils-aerial-800.webp';
+import togoUniforms from './media/real-togo-uniforms.webp';
+import togoUniformsSmall from './media/real-togo-uniforms-800.webp';
 const asset=(src:string,small:string,alt:string,width=1168,height=880)=>({src,srcSet:`${small} 800w, ${src} ${width}w`,alt,width,height});
 export const media={
  hero:asset(hero,heroSmall,'AI-generated illustrative scene of two Kenyan public-school friends chatting during a break, wearing burgundy uniforms.',1344,752),
@@ -41,5 +51,10 @@ export const media={
  onions:asset(onions,onionsSmall,'A pile of freshly harvested red onions from our first school farm.',1600,1067),
  founder:asset(founder,founderSmall,'Matthew Benjamin with pupils in maroon uniforms at a primary school in Kenya.',1182,665),
  schoolLand:asset(schoolLand,schoolLandSmall,'Pupils in blue uniforms play on a wide, open field of unused land at a Kenyan primary school.',1080,720),
+ harvestSchool:asset(harvestSchool,harvestSchoolSmall,'A woman holds a bundle of red onions at our first school farm, with the classrooms of Oloosirkon Primary behind her.',1600,1067),
+ harvestBend:asset(harvestBend,harvestBendSmall,'A young woman pulls red onions from drip-irrigated rows at our first school farm in Kajiado.',1600,1067),
+ harvestClassroom:asset(harvestClassroom,harvestClassroomSmall,'A woman harvests onions a short walk from the classrooms at Oloosirkon Primary in Kajiado.',1600,1067),
+ pupils:asset(pupils,pupilsSmall,'Pupils in maroon uniforms wave up at the camera on their school field in Kenya, with Matthew Benjamin among them.',1600,1066),
+ togoUniforms:asset(togoUniforms,togoUniformsSmall,'Young children in Togo wearing new pink gingham school uniforms.',768,512),
  team:{matthew:teamMatthew,margaret:teamMargaret,denis:teamDenis} as Record<string,string>
 };

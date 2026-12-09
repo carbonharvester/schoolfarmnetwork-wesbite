@@ -93,7 +93,7 @@ export default function App(){
   <main id="main" tabIndex={-1}>
    <div className="growth-story"><div className="growth-stage">
     <section className="hero" aria-labelledby="hero-heading"><h1 className="hero-title" id="hero-heading"><span>School land</span><span>that pays for</span><span>school lunch</span></h1>
-     <div className="growth-object"><div className="object-tilt"><picture><source srcSet={media.hero.srcSet} sizes="100vw"/><img src={media.hero.src} width="1344" height="752" fetchPriority="high" alt={media.hero.alt}/></picture><div className="hero-shade"/></div></div>
+     <div className="growth-object"><div className="object-tilt"><picture><source srcSet={media.harvestSchool.srcSet} sizes="100vw"/><img src={media.harvestSchool.src} width="1600" height="1067" fetchPriority="high" alt={media.harvestSchool.alt}/></picture><div className="hero-shade"/></div></div>
      <div className="hero-meta"><div className="hero-footnote"><a href="#purpose" className="explore">See how it works <Arrow direction="down"/></a></div><div className="hero-intro"><p>{content.intro}</p><a className="text-link" href="#contact">Start a conversation <Arrow/></a></div></div>
     </section>
     <div className="growth-reveal"><h2>School is a<br/>place to <em>grow.</em></h2><div className="growth-reveal-rule"/><p>{content.reveal}</p><a href="#purpose" className="text-link">See how it works <Arrow direction="down"/></a></div>
