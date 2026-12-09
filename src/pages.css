@@ -148,4 +148,25 @@
 
 /* Page links under the header on phones, where the header has no room for them */
 .mobile-nav{display:none}
-@media(max-width:767px){.mobile-nav{display:flex;justify-content:space-between;gap:6px;padding:0 16px;background:var(--paper);border-bottom:1px solid #123c2d22;font-size:14px;font-weight:550}.mobile-nav a{display:flex;align-items:center;min-height:46px}.mobile-nav a[aria-current=page]{text-decoration:underline;text-underline-offset:7px}}
+@media(max-width:767px){.mobile-nav{display:flex;justify-content:space-between;gap:4px;padding:0 16px;background:var(--paper);border-bottom:1px solid #123c2d22;font-size:13px;font-weight:550}.mobile-nav a{display:flex;align-items:center;min-height:46px}.mobile-nav a[aria-current=page]{text-decoration:underline;text-underline-offset:7px}}
+
+/* Story chapters on the Our story page */
+.pg-story{display:grid;gap:0;padding-bottom:70px}
+.pg-chapter{display:grid;grid-template-columns:minmax(160px,.55fr) 2fr;gap:6%;padding:56px 0;border-top:1px solid #123c2d2e;scroll-margin-top:100px}
+.pg-chapter-when{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,2.6vw,40px);letter-spacing:-.04em;color:#3e6b57;line-height:1}
+.pg-chapter-body{max-width:760px}
+.pg-chapter-body h2{font-size:clamp(40px,4.4vw,68px);margin-bottom:28px}
+.pg-chapter-body p{font-size:19px;line-height:1.65}
+.pg-chapter-body p+p{margin-top:18px}
+.pg-chapter-body figure{margin-top:36px}
+.pg-chapter-body figure img{border-radius:20px;aspect-ratio:3/2;object-fit:cover;background:#123c2d14}
+.pg-chapter-body figure+figure{margin-top:22px}
+.pg-chapter-body figcaption{font-size:14px;margin-top:12px;color:#3e6b57}
+.pg-story-sign{border-top:1px solid #123c2d2e;padding-top:30px;font-size:17px;font-weight:550}
+@media(max-width:767px){.pg-chapter{grid-template-columns:1fr;gap:12px;padding:40px 0}.pg-chapter-body h2{font-size:clamp(36px,9.5vw,48px);margin-bottom:20px}.pg-chapter-body p{font-size:17px}.pg-story{padding-bottom:50px}}
+
+/* Real harvest photos have their subjects in the upper half */
+.field .field-image img{object-position:50% 22%}
+
+.pg-chapter-body figure.pg-tall{max-width:420px}
+.pg-chapter-body figure.pg-tall img{aspect-ratio:4/5}
