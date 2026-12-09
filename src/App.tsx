@@ -102,7 +102,7 @@ export default function App(){
    <Stats items={content.proof}/>
    <section className="audience" aria-labelledby="audience-heading"><h2 id="audience-heading">What brings<br/>you <em>here?</em></h2><div className="audience-list" data-stagger>{content.audiences.map((a,i)=><a className="audience-row" href={a.href} key={a.href}><span className="audience-index">0{i+1}</span><span className="audience-label">{a.label}</span><span className="audience-text">{a.text}</span><Arrow/></a>)}</div></section>
 
-   <section className="field" id="field" aria-labelledby="field-heading"><div className="field-stage"><h2 className="field-title" id="field-heading">School days.<br/><em>Full of possibility.</em></h2><figure className="field-image"><picture><source type="image/webp" srcSet={media.school.srcSet} sizes="100vw"/><img src={media.school.src} alt={media.school.alt} width="1344" height="752" loading="lazy"/></picture></figure></div></section>
+   <section className="field" id="field" aria-labelledby="field-heading"><div className="field-stage"><h2 className="field-title" id="field-heading">School land.<br/><em>Put to work.</em></h2><figure className="field-image"><picture><source type="image/webp" srcSet={media.harvestWoman.srcSet} sizes="100vw"/><img src={media.harvestWoman.src} alt={media.harvestWoman.alt} width="1600" height="1067" loading="lazy"/></picture></figure></div></section>
   </main>
   <Footer heading={<>Let's grow<br/>something<br/><em>that lasts.</em></>}>{content.contact}</Footer>
  </div>
