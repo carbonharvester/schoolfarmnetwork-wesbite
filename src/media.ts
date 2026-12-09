@@ -47,6 +47,14 @@ import kidsWaving from './media/real-kids-waving.webp';
 import kidsWavingSmall from './media/real-kids-waving-800.webp';
 import uniformSewing from './media/real-uniform-sewing.webp';
 import uniformSewingSmall from './media/real-uniform-sewing-800.webp';
+import landPlough from './media/real-land-plough.webp';
+import landPloughSmall from './media/real-land-plough-800.webp';
+import landClassroom from './media/real-land-classroom.webp';
+import landClassroomSmall from './media/real-land-classroom-800.webp';
+import groundGroup from './media/real-ground-group.webp';
+import groundGroupSmall from './media/real-ground-group-800.webp';
+import communityGroup from './media/real-community-group.webp';
+import communityGroupSmall from './media/real-community-group-800.webp';
 const asset=(src:string,small:string,alt:string,width=1168,height=880)=>({src,srcSet:`${small} 800w, ${src} ${width}w`,alt,width,height});
 export const media={
  hero:asset(hero,heroSmall,'AI-generated illustrative scene of two Kenyan public-school friends chatting during a break, wearing burgundy uniforms.',1344,752),
@@ -74,5 +82,9 @@ export const media={
  kidsClass:asset(kidsClass,kidsClassSmall,'Pupils in maroon jumpers look up at the board during a lesson in Kenya.',1600,897),
  kidsWaving:asset(kidsWaving,kidsWavingSmall,'A class of pupils in maroon jumpers wave at the camera in front of a chalkboard.',1600,897),
  uniformSewing:asset(uniformSewing,uniformSewingSmall,'A tailor sews school uniforms in a garment workshop in Kenya.',1600,1067),
+ landPlough:asset(landPlough,landPloughSmall,'A tractor ploughs open land beside a primary school in Kajiado.',1600,1067),
+ landClassroom:asset(landClassroom,landClassroomSmall,'Freshly turned school land beside the classrooms and water tank, ready to farm.',1600,1067),
+ groundGroup:asset(groundGroup,groundGroupSmall,'Pupils, visiting students and our team with spades and watering cans on the school farm.',1600,1067),
+ communityGroup:asset(communityGroup,communityGroupSmall,'Pupils, families, teachers and visiting students together at the school.',1600,1067),
  team:{matthew:teamMatthew,margaret:teamMargaret,denis:teamDenis} as Record<string,string>
 };
