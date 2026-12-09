@@ -8,7 +8,7 @@ export const routes: Record<Route, { title: string; description: string }> = {
   '/funders/': { title: 'For funders and partners | School Farm Network', description: "A network of school farms where parents' herb sales pay for their children's lunches. See the model, what parents earn and where partners fit." },
   '/schools/': { title: 'For schools | School Farm Network', description: "If your school has land, parents can grow crops on it that pay for their children's lunches. See what a school needs and what it keeps." },
   '/impact/': { title: 'Impact | School Farm Network', description: "What a school farm changes for pupils, for the parents who farm it and for their families, and how we will measure it." },
-  '/about/': { title: 'About | School Farm Network', description: 'What a school farm changes, what our first farm at Oloosirkon taught us, and the team and advisors behind School Farm Network.' },
+  '/about/': { title: 'Our story | School Farm Network', description: 'How a free school uniform led to a farm at Oloosirkon Primary School, what that farm taught us, and the team behind School Farm Network.' },
 };
 export const normalise = (path: string): Route => {
   const p = (path.replace(/index\.html$/, '').replace(/\/+$/, '') || '') + '/';
@@ -19,7 +19,7 @@ export function Mark() { return <img className="brand-symbol" src="/sfn-symbol.p
 export const Arrow = ({ direction = 'diagonal' }: { direction?: 'diagonal' | 'down' | 'up' }) => <span className={`action-icon arrow-${direction}`} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M6 18 18 6M6 6h12v12" /></svg></span>;
 export const mailto = (subject: string = content.enquirySubject) => `mailto:${content.email}?subject=${encodeURIComponent(subject)}`;
 
-const links: [Route, string][] = [['/buyers/', 'For buyers'], ['/funders/', 'For funders'], ['/schools/', 'For schools'], ['/impact/', 'Impact'], ['/about/', 'About']];
+const links: [Route, string][] = [['/buyers/', 'For buyers'], ['/funders/', 'For funders'], ['/schools/', 'For schools'], ['/impact/', 'Impact'], ['/about/', 'Our story']];
 export function Header({ current }: { current: Route }) {
   return <><header className="header"><a href={current === '/' ? '#top' : '/'} className="brand" aria-label="School Farm Network home"><Mark /><span>School Farm<br />Network</span></a><nav aria-label="Main navigation">{links.map(([href, label]) => <a key={href} className="nav-link" href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>)}<a className="pill" href="#contact">Let's talk <Arrow /></a></nav></header><nav className="mobile-nav" aria-label="Pages">{links.map(([href, label]) => <a key={href} href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>)}</nav></>;
 }

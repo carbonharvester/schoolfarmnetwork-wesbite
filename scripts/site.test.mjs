@@ -21,7 +21,7 @@ test('Only approved output files ship; no legacy documents or pages',async()=>{
 });
 
 test('Audience pages are prerendered with their own titles and working forms',async()=>{
- for(const [dir,title,text] of [['buyers','Fresh Kenyan herbs for buyers','Request samples'],['funders','For funders and partners','Where you'],['schools','For schools','What a school'],['about','About | School Farm Network','Oloosirkon'],['impact','Impact | School Farm Network','What we will']]){
+ for(const [dir,title,text] of [['buyers','Fresh Kenyan herbs for buyers','Request samples'],['funders','For funders and partners','Where you'],['schools','For schools','What a school'],['about','Our story | School Farm Network','Oloosirkon'],['impact','Impact | School Farm Network','What we will']]){
   const page=await readFile(new URL(`../dist/${dir}/index.html`,import.meta.url),'utf8');
   assert.equal((page.match(/<h1\b/g)||[]).length,1,dir);
   assert.ok(page.includes(title),title);assert.ok(page.includes(text),text);
