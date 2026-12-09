@@ -93,7 +93,7 @@ export default function App(){
   <main id="main" tabIndex={-1}>
    <div className="growth-story"><div className="growth-stage">
     <section className="hero" aria-labelledby="hero-heading"><h1 className="hero-title" id="hero-heading"><span>School land</span><span>that pays for</span><span>school lunch</span></h1>
-     <div className="growth-object"><div className="object-tilt"><picture><source srcSet={media.kidsCourtyard.srcSet} sizes="100vw"/><img src={media.kidsCourtyard.src} width="1600" height="899" fetchPriority="high" alt={media.kidsCourtyard.alt}/></picture><div className="hero-shade"/></div></div>
+     <div className="growth-object"><div className="object-tilt"><picture><source srcSet={media.harvestSchool.srcSet} sizes="100vw"/><img src={media.harvestSchool.src} width="1600" height="1067" fetchPriority="high" alt={media.harvestSchool.alt}/></picture><div className="hero-shade"/></div></div>
      <div className="hero-meta"><div className="hero-footnote"><a href="#purpose" className="explore">See how it works <Arrow direction="down"/></a></div><div className="hero-intro"><p>{content.intro}</p><a className="text-link" href="#contact">Start a conversation <Arrow/></a></div></div>
     </section>
     <div className="growth-reveal"><h2>School is a<br/>place to <em>grow.</em></h2><div className="growth-reveal-rule"/><p>{content.reveal}</p><a href="#purpose" className="text-link">See how it works <Arrow direction="down"/></a></div>
@@ -102,7 +102,7 @@ export default function App(){
    <Stats items={content.proof}/>
    <section className="audience" aria-labelledby="audience-heading"><h2 id="audience-heading">What brings<br/>you <em>here?</em></h2><div className="audience-list" data-stagger>{content.audiences.map((a,i)=><a className="audience-row" href={a.href} key={a.href}><span className="audience-index">0{i+1}</span><span className="audience-label">{a.label}</span><span className="audience-text">{a.text}</span><Arrow/></a>)}</div></section>
 
-   <section className="field" id="field" aria-labelledby="field-heading"><div className="field-stage"><h2 className="field-title" id="field-heading">School days.<br/><em>Full of possibility.</em></h2><figure className="field-image"><picture><source type="image/webp" srcSet={media.kidsWaving.srcSet} sizes="100vw"/><img src={media.kidsWaving.src} alt={media.kidsWaving.alt} width="1600" height="897" loading="lazy"/></picture></figure></div></section>
+   <section className="field" id="field" aria-labelledby="field-heading"><div className="field-stage"><h2 className="field-title" id="field-heading">School land.<br/><em>Put to work.</em></h2><figure className="field-image"><picture><source type="image/webp" srcSet={media.farmSchool.srcSet} sizes="100vw"/><img src={media.farmSchool.src} alt={media.farmSchool.alt} width="1600" height="1067" loading="lazy"/></picture></figure></div></section>
   </main>
   <Footer heading={<>Let's grow<br/>something<br/><em>that lasts.</em></>}>{content.contact}</Footer>
  </div>

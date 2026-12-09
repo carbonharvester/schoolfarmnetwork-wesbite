@@ -5,7 +5,7 @@ const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
 const visibleText=html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
 test('Prerendered content and metadata survive without JavaScript',()=>{
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
- for(const text of ['School Farm Network | School land that pays for school lunch','How it','School days. Full of possibility.','What brings','School%20Farm%20Network%20enquiry']) assert.ok(visibleText.includes(text)||html.includes(text),text);
+ for(const text of ['School Farm Network | School land that pays for school lunch','How it','School land. Put to work.','What brings','School%20Farm%20Network%20enquiry']) assert.ok(visibleText.includes(text)||html.includes(text),text);
  assert.ok(html.includes('rel="canonical" href="https://schoolfarmnetwork.com/"'));
  assert.ok(!html.includes("noindex"));
  assert.ok(html.includes("https://schoolfarmnetwork.com/sfn-symbol.png"));
