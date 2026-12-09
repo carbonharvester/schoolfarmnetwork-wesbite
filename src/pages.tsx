@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { media } from './media';
+import { content } from './content';
 import { Mark, Arrow, Header, Footer, type Route } from './shared';
 import './style.css';
 import './pages.css';
@@ -146,5 +147,14 @@ export function SchoolsPage() {
     <Stage id="stage-heading" title={<>School days.<br /><em>Full of possibility.</em></>} image={media.school} />
     <section className="pg-band" aria-labelledby="safe-heading"><h2 id="safe-heading" data-reveal>Pupils stay <em>safe.</em></h2><p data-reveal>The farm is fenced with its own gate, kept locked. Spraying happens only outside school hours, and never near classrooms or water points. Only our trained team sprays. Pupils never handle the export crop. They learn on the school's own 4-K plot.</p></section>
     <FormSection id="enquire" heading={<>Tell us<br />about your<br /><em>school.</em></>} form={<EnquiryForm name="school-enquiry" submit="Send" done="We'll be in touch to arrange a visit." fields={[{ name: 'school', label: 'School name', required: true }, { name: 'county', label: 'County and sub-county', required: true }, { name: 'name', label: 'Your name and role', autoComplete: 'name', required: true }, { name: 'contact', label: 'Phone or email', required: true }, { name: 'land', label: 'Free land, in acres or hectares' }, { name: 'water', label: 'Water source', options: ['Borehole', 'Piped supply', 'River', 'None yet'] }, { name: 'use', label: 'How is the land used today?', wide: true, rows: 3 }]} />}><p>We are working in Kajiado and Murang'a first. Send us a few details and we'll arrange to visit.</p></FormSection>
+  </Shell>;
+}
+
+export function AboutPage() {
+  return <Shell route="/about/" footer={<Footer heading={<>Let's grow<br />something<br /><em>that lasts.</em></>}>{content.contact}</Footer>}>
+    <Hero eyebrow="About" lines={['Lunch should', 'not depend', <em key="e">on donations.</em>]} intro="We started with one farm on unused land at a primary school in Kajiado. It worked, and it showed us what to change. School Farm Network is what we built from it." actions={<><a className="pill" href="#first-farm">Our first farm <Arrow direction="down" /></a><a className="text-link pg-link" href="#team">Who's behind it <Arrow direction="down" /></a></>} image={media.school} />
+    <Stack id="changes-heading" heading={<>What<br /><em>changes.</em></>} cards={content.priorities.map((item, i) => ({ title: <>{item.title}</>, text: item.text, image: media.priorities[i] }))} />
+    <section className="first-farm" id="first-farm" aria-labelledby="first-farm-heading"><div className="first-farm-visual"><h2 id="first-farm-heading">Our <em>first farm.</em></h2><img src={pilotPhoto} width="1600" height="900" loading="lazy" alt={pilotAlt} /></div><div className="first-farm-copy"><p>{content.firstFarm}</p><p>{content.lessons}</p></div></section>
+    <section className="team" id="team" aria-labelledby="team-heading"><h2 id="team-heading">Who's <em>behind it.</em></h2><div className="team-groups"><div className="team-group"><p className="team-label">Team</p><div className="people">{content.team.map(p => <article className="person" key={p.key}>{media.team[p.key] ? <img className="person-photo" src={media.team[p.key]} width="480" height="480" loading="lazy" alt={`Portrait of ${p.name}`} /> : <div className="person-photo person-initials" aria-hidden="true">{initials(p.name)}</div>}<h3>{p.name}</h3><p className="person-role">{p.role}</p><p>{p.bio}</p></article>)}</div></div><div className="team-group"><p className="team-label">Advisors</p><div className="people">{content.advisors.map(p => <article className="person" key={p.key}><img className="person-photo" src={media.team[p.key]} width="480" height="480" loading="lazy" alt={`Portrait of ${p.name}`} /><h3>{p.name}</h3><p className="person-role">{p.role}</p><p>{p.bio}</p></article>)}</div></div></div></section>
   </Shell>;
 }

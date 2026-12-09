@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { content } from './content';
 import { media } from './media';
-const pilotPhoto = 'https://res.cloudinary.com/dng12bd0a/image/upload/f_auto,q_auto,w_1600/v1790022131/DJI_20260915221906_0297_D_crzzjj.jpg';
 import './style.css';
 import IllustratedNetwork from './AfricaNetwork';
 import { Mark, Arrow, Header, Footer } from './shared';
-import { Stats, initials, commonMotion } from './pages';
+import { Stats, commonMotion } from './pages';
 import './pages.css';
 
 export default function App(){
@@ -103,10 +102,6 @@ export default function App(){
    <Stats items={content.proof}/>
    <section className="audience" aria-labelledby="audience-heading"><h2 id="audience-heading">What brings<br/>you <em>here?</em></h2><div className="audience-list" data-stagger>{content.audiences.map((a,i)=><a className="audience-row" href={a.href} key={a.href}><span className="audience-index">0{i+1}</span><span className="audience-label">{a.label}</span><span className="audience-text">{a.text}</span><Arrow/></a>)}</div></section>
 
-   <section className="priorities" aria-labelledby="priorities-heading"><div className="priorities-heading"><h2 id="priorities-heading">What<br/><em>changes.</em></h2></div><div className="priority-stack">{content.priorities.map((item,i)=><article className={`priority-card priority-${i}`} key={item.title}><div className="priority-copy"><h3>{i===0?<>Meals children<br/>can <span className="keep-together">rely on</span></>:item.title}</h3><p>{item.text}</p><Mark/></div><div className="priority-visual"><picture><source type="image/webp" srcSet={media.priorities[i].srcSet} sizes="(max-width:767px) 100vw, 45vw"/><img src={media.priorities[i].src} alt={media.priorities[i].alt} width={media.priorities[i].width} height={media.priorities[i].height} loading="lazy"/></picture></div></article>)}</div></section>
-
-   <section className="first-farm" id="first-farm" aria-labelledby="first-farm-heading"><div className="first-farm-visual"><h2 id="first-farm-heading">Our <em>first farm.</em></h2><img src={pilotPhoto} width="1600" height="900" loading="lazy" alt="Aerial view of the irrigated onion farm at Oloosirkon Primary School, beside the school grounds and surrounding community."/></div><div className="first-farm-copy"><p>{content.firstFarm}</p><p>{content.lessons}</p></div></section>
-   <section className="team" id="team" aria-labelledby="team-heading"><h2 id="team-heading">Who's <em>behind it.</em></h2><div className="team-groups"><div className="team-group"><p className="team-label">Team</p><div className="people">{content.team.map(p=><article className="person" key={p.key}>{media.team[p.key]?<img className="person-photo" src={media.team[p.key]} width="480" height="480" loading="lazy" alt={`Portrait of ${p.name}`}/>:<div className="person-photo person-initials" aria-hidden="true">{initials(p.name)}</div>}<h3>{p.name}</h3><p className="person-role">{p.role}</p><p>{p.bio}</p></article>)}</div></div><div className="team-group"><p className="team-label">Advisors</p><div className="people">{content.advisors.map(p=><article className="person" key={p.key}><img className="person-photo" src={media.team[p.key]} width="480" height="480" loading="lazy" alt={`Portrait of ${p.name}`}/><h3>{p.name}</h3><p className="person-role">{p.role}</p><p>{p.bio}</p></article>)}</div></div></div></section>
    <section className="field" id="field" aria-labelledby="field-heading"><div className="field-stage"><h2 className="field-title" id="field-heading">School days.<br/><em>Full of possibility.</em></h2><figure className="field-image"><picture><source type="image/webp" srcSet={media.school.srcSet} sizes="100vw"/><img src={media.school.src} alt={media.school.alt} width="1344" height="752" loading="lazy"/></picture></figure></div></section>
   </main>
   <Footer heading={<>Let's grow<br/>something<br/><em>that lasts.</em></>}>{content.contact}</Footer>
