@@ -167,3 +167,6 @@
 
 /* Real harvest photos have their subjects in the upper half */
 .field .field-image img{object-position:50% 22%}
+
+.pg-chapter-body figure.pg-tall{max-width:420px}
+.pg-chapter-body figure.pg-tall img{aspect-ratio:4/5}

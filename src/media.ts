@@ -35,6 +35,22 @@ import pupils from './media/real-pupils-aerial.webp';
 import pupilsSmall from './media/real-pupils-aerial-800.webp';
 import togoUniforms from './media/real-togo-uniforms.webp';
 import togoUniformsSmall from './media/real-togo-uniforms-800.webp';
+import kidsCourtyard from './media/real-kids-courtyard.webp';
+import kidsCourtyardSmall from './media/real-kids-courtyard-800.webp';
+import kidsDrone from './media/real-kids-drone.webp';
+import kidsDroneSmall from './media/real-kids-drone-800.webp';
+import kidsDesks from './media/real-kids-desks.webp';
+import kidsDesksSmall from './media/real-kids-desks-800.webp';
+import kidsClass from './media/real-kids-class.webp';
+import kidsClassSmall from './media/real-kids-class-800.webp';
+import kidsWaving from './media/real-kids-waving.webp';
+import kidsWavingSmall from './media/real-kids-waving-800.webp';
+import uniformBoy from './media/real-uniform-boy.webp';
+import uniformBoySmall from './media/real-uniform-boy-800.webp';
+import uniformSewing from './media/real-uniform-sewing.webp';
+import uniformSewingSmall from './media/real-uniform-sewing-800.webp';
+import uniformGirl from './media/real-uniform-girl.webp';
+import uniformGirlSmall from './media/real-uniform-girl-800.webp';
 const asset=(src:string,small:string,alt:string,width=1168,height=880)=>({src,srcSet:`${small} 800w, ${src} ${width}w`,alt,width,height});
 export const media={
  hero:asset(hero,heroSmall,'AI-generated illustrative scene of two Kenyan public-school friends chatting during a break, wearing burgundy uniforms.',1344,752),
@@ -56,5 +72,13 @@ export const media={
  harvestClassroom:asset(harvestClassroom,harvestClassroomSmall,'A woman harvests onions a short walk from the classrooms at Oloosirkon Primary in Kajiado.',1600,1067),
  pupils:asset(pupils,pupilsSmall,'Pupils in maroon uniforms wave up at the camera on their school field in Kenya, with Matthew Benjamin among them.',1600,1066),
  togoUniforms:asset(togoUniforms,togoUniformsSmall,'Young children in Togo wearing new pink gingham school uniforms.',768,512),
+ kidsCourtyard:asset(kidsCourtyard,kidsCourtyardSmall,'A pupil laughs as she runs across her school courtyard in Kenya, with classmates behind her.',1600,899),
+ kidsDrone:asset(kidsDrone,kidsDroneSmall,'From above, pupils play across a wide school field in Kenya, ringed by trees and classrooms.',1600,897),
+ kidsDesks:asset(kidsDesks,kidsDesksSmall,'Pupils smile from their desks in a classroom in Kenya.',1600,895),
+ kidsClass:asset(kidsClass,kidsClassSmall,'Pupils in maroon jumpers look up at the board during a lesson in Kenya.',1600,897),
+ kidsWaving:asset(kidsWaving,kidsWavingSmall,'A class of pupils in maroon jumpers wave at the camera in front of a chalkboard.',1600,897),
+ uniformBoy:asset(uniformBoy,uniformBoySmall,'A boy holds his new school uniform in the school courtyard.',1600,2400),
+ uniformSewing:asset(uniformSewing,uniformSewingSmall,'A tailor sews school uniforms in a garment workshop in Kenya.',1600,1067),
+ uniformGirl:asset(uniformGirl,uniformGirlSmall,'A girl stands in her new school uniform in the school courtyard.',1600,2400),
  team:{matthew:teamMatthew,margaret:teamMargaret,denis:teamDenis} as Record<string,string>
 };
