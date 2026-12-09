@@ -4,9 +4,10 @@ import { media } from './media';
 const pilotPhoto = 'https://res.cloudinary.com/dng12bd0a/image/upload/f_auto,q_auto,w_1600/v1790022131/DJI_20260915221906_0297_D_crzzjj.jpg';
 import './style.css';
 import IllustratedNetwork from './AfricaNetwork';
+import { Mark, Arrow, Header, Footer } from './shared';
+import { Stats, initials, commonMotion } from './pages';
+import './pages.css';
 
-function Mark(){return <img className="brand-symbol" src="/sfn-symbol.png" width="64" height="64" alt="" aria-hidden="true"/>}
-const Arrow=({direction='diagonal'}:{direction?:'diagonal'|'down'|'up'})=> <span className={`action-icon arrow-${direction}`} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span>;
 export default function App(){
  const scope=useRef<HTMLDivElement>(null);
  const [ready,setReady]=useState(false);
@@ -79,6 +80,7 @@ export default function App(){
     mm.add('(min-width: 768px)',()=>{
      gsap.utils.toArray<HTMLElement>('.priority-card').forEach((card,i,all)=>{if(i<all.length-1)gsap.to(card,{scale:.955,filter:'brightness(.82)',ease:'none',scrollTrigger:{trigger:all[i+1],start:'top 85%',end:'top 130px',scrub:true}})});
     });
+    commonMotion(gsap);
     gsap.from('.footer-wordmark span',{yPercent:105,stagger:.12,ease:'power3.out',duration:1.2,scrollTrigger:{trigger:'.footer-wordmark',start:'top 90%',once:true}});
    },scope);
    clean=()=>{mm.revert();ctx.revert();};
@@ -87,9 +89,8 @@ export default function App(){
   }).catch(()=>{/* Static content stays complete. */});
   return()=>{cancelled=true;clean()};
  },[motion,ready]);
- const mailto=`mailto:${content.email}?subject=${encodeURIComponent(content.enquirySubject)}`;
  return <div ref={scope} id="top" className="direction-photo"><a className="skip-link" href="#main">Skip to content</a>
-  <header className="header"><a href="#top" className="brand" aria-label="School Farm Network home"><Mark/><span>School Farm<br/>Network</span></a><nav aria-label="Main navigation"><a className="nav-link" href="#purpose">How it works</a><a className="nav-link" href="#first-farm">Our first farm</a><a className="nav-link" href="#team">Team</a><a className="pill" href="#contact">Let's talk <Arrow/></a></nav></header>
+  <Header current="/"/>
   <main id="main" tabIndex={-1}>
    <div className="growth-story"><div className="growth-stage">
     <section className="hero" aria-labelledby="hero-heading"><h1 className="hero-title" id="hero-heading"><span>School land</span><span>that pays for</span><span>school lunch</span></h1>
@@ -99,13 +100,15 @@ export default function App(){
     <div className="growth-reveal"><h2>School is a<br/>place to <em>grow.</em></h2><div className="growth-reveal-rule"/><p>{content.reveal}</p><a href="#purpose" className="text-link">See how it works <Arrow direction="down"/></a></div>
    </div></div>
     <IllustratedNetwork/>
+   <Stats items={content.proof}/>
+   <section className="audience" aria-labelledby="audience-heading"><h2 id="audience-heading">What brings<br/>you <em>here?</em></h2><div className="audience-list" data-stagger>{content.audiences.map((a,i)=><a className="audience-row" href={a.href} key={a.href}><span className="audience-index">0{i+1}</span><span className="audience-label">{a.label}</span><span className="audience-text">{a.text}</span><Arrow/></a>)}</div></section>
 
    <section className="priorities" aria-labelledby="priorities-heading"><div className="priorities-heading"><h2 id="priorities-heading">What<br/><em>changes.</em></h2></div><div className="priority-stack">{content.priorities.map((item,i)=><article className={`priority-card priority-${i}`} key={item.title}><div className="priority-copy"><h3>{i===0?<>Meals children<br/>can <span className="keep-together">rely on</span></>:item.title}</h3><p>{item.text}</p><Mark/></div><div className="priority-visual"><picture><source type="image/webp" srcSet={media.priorities[i].srcSet} sizes="(max-width:767px) 100vw, 45vw"/><img src={media.priorities[i].src} alt={media.priorities[i].alt} width={media.priorities[i].width} height={media.priorities[i].height} loading="lazy"/></picture></div></article>)}</div></section>
 
    <section className="first-farm" id="first-farm" aria-labelledby="first-farm-heading"><div className="first-farm-visual"><h2 id="first-farm-heading">Our <em>first farm.</em></h2><img src={pilotPhoto} width="1600" height="900" loading="lazy" alt="Aerial view of the irrigated onion farm at Oloosirkon Primary School, beside the school grounds and surrounding community."/></div><div className="first-farm-copy"><p>{content.firstFarm}</p><p>{content.lessons}</p></div></section>
-   <section className="team" id="team" aria-labelledby="team-heading"><h2 id="team-heading">Who's <em>behind it.</em></h2><div className="team-groups"><div className="team-group"><p className="team-label">Team</p><div className="people">{content.team.map((p:{key:'matthew'|'margaret'|'denis'|'vonnies';name:string;role:string;bio:string})=><article className="person" key={p.key}><img className="person-photo" src={media.team[p.key]} width="480" height="480" loading="lazy" alt={`Portrait of ${p.name}`}/><h3>{p.name}</h3><p className="person-role">{p.role}</p><p>{p.bio}</p></article>)}</div></div><div className="team-group"><p className="team-label">Advisors</p><div className="people">{content.advisors.map((p:{key:'matthew'|'margaret'|'denis'|'vonnies';name:string;role:string;bio:string})=><article className="person" key={p.key}><img className="person-photo" src={media.team[p.key]} width="480" height="480" loading="lazy" alt={`Portrait of ${p.name}`}/><h3>{p.name}</h3><p className="person-role">{p.role}</p><p>{p.bio}</p></article>)}</div></div></div></section>
+   <section className="team" id="team" aria-labelledby="team-heading"><h2 id="team-heading">Who's <em>behind it.</em></h2><div className="team-groups"><div className="team-group"><p className="team-label">Team</p><div className="people">{content.team.map(p=><article className="person" key={p.key}>{media.team[p.key]?<img className="person-photo" src={media.team[p.key]} width="480" height="480" loading="lazy" alt={`Portrait of ${p.name}`}/>:<div className="person-photo person-initials" aria-hidden="true">{initials(p.name)}</div>}<h3>{p.name}</h3><p className="person-role">{p.role}</p><p>{p.bio}</p></article>)}</div></div><div className="team-group"><p className="team-label">Advisors</p><div className="people">{content.advisors.map(p=><article className="person" key={p.key}><img className="person-photo" src={media.team[p.key]} width="480" height="480" loading="lazy" alt={`Portrait of ${p.name}`}/><h3>{p.name}</h3><p className="person-role">{p.role}</p><p>{p.bio}</p></article>)}</div></div></div></section>
    <section className="field" id="field" aria-labelledby="field-heading"><div className="field-stage"><h2 className="field-title" id="field-heading">School days.<br/><em>Full of possibility.</em></h2><figure className="field-image"><picture><source type="image/webp" srcSet={media.school.srcSet} sizes="100vw"/><img src={media.school.src} alt={media.school.alt} width="1344" height="752" loading="lazy"/></picture></figure></div></section>
   </main>
-  <footer className="contact" id="contact"><div className="contact-top"><h2>Let's grow<br/>something<br/><em>that lasts.</em></h2><div className="contact-copy"><p>{content.contact}</p><a className="pill pill-lime" href={mailto}>Start a conversation <Arrow/></a></div></div><div className="footer-wordmark" aria-hidden="true"><span>School Farm</span><span>Network<sup>●</sup></span></div><div className="footer-bottom"><p>School Farm Network · Nairobi, Kenya</p><p>© 2026</p></div></footer>
+  <Footer heading={<>Let's grow<br/>something<br/><em>that lasts.</em></>}>{content.contact}</Footer>
  </div>
 }

@@ -1,3 +1,4 @@
 import { renderToString } from 'react-dom/server';
-import App from './App';
-export function render(){return renderToString(<App/>);}
+import Root from './Root';
+export { routes } from './shared';
+export function render(path = '/') { return renderToString(<Root path={path} />); }
