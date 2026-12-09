@@ -14,6 +14,7 @@ export const content = {
     {href:'/buyers/',label:'I buy fresh herbs',text:'See what we grow, when samples are ready and how we pack.'},
     {href:'/funders/',label:'I fund or supply',text:'See the model, what parents earn and where partners fit.'},
     {href:'/schools/',label:'I represent a school',text:'See what a school needs to join and what it keeps.'},
+    {href:'/impact/',label:'I want to see the impact',text:'See what changes for pupils, parents and their families.'},
     {href:'/about/',label:'I want the full story',text:'See what changes for a school, our first farm and the team.'},
   ],
   firstFarm: 'At Oloosirkon Primary School near Nairobi we turned about half a hectare of unused school land into an irrigated farm, harvested four tonnes of onions and gave paid work to 23 women from the community. The crop was sold at the local market and the money went into the school\'s feeding fund. The school still farms the land.',
