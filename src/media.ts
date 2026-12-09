@@ -3,8 +3,6 @@ import teamMargaret from './media/team-margaret.webp';
 import teamDenis from './media/team-denis.webp';
 import field from './media/field-1600.webp';
 import fieldSmall from './media/field-640.webp';
-import nutrition from './media/new-nutrition.webp';
-import nutritionSmall from './media/new-nutrition-800.webp';
 import farmSchool from './media/real-farm-school.webp';
 import farmSchoolSmall from './media/real-farm-school-800.webp';
 import harvestPiles from './media/real-harvest-piles.webp';
@@ -19,8 +17,6 @@ import landPloughed from './media/real-land-ploughed.webp';
 import landPloughedSmall from './media/real-land-ploughed-800.webp';
 import kidsTree from './media/real-kids-tree.webp';
 import kidsTreeSmall from './media/real-kids-tree-800.webp';
-import landClassroom from './media/real-land-classroom.webp';
-import landClassroomSmall from './media/real-land-classroom-800.webp';
 import harvestSchoolLarge from './media/real-harvest-school-2400.webp';
 import harvestSchool from './media/real-harvest-school.webp';
 import harvestSchoolSmall from './media/real-harvest-school-800.webp';
@@ -40,9 +36,13 @@ import harvestClassroom from './media/real-harvest-classroom.webp';
 import harvestClassroomSmall from './media/real-harvest-classroom-800.webp';
 import harvestLook from './media/real-harvest-look.webp';
 import harvestLookSmall from './media/real-harvest-look-800.webp';
+import yellowKids from './media/real-yellow-kids.webp';
+import yellowKidsSmall from './media/real-yellow-kids-800.webp';
+import yellowKidsLarge from './media/real-yellow-kids-2400.webp';
+import kidsClass from './media/real-kids-class.webp';
+import kidsClassSmall from './media/real-kids-class-800.webp';
 const asset=(src:string,small:string,alt:string,width=1168,height=880,large?:string)=>({src,srcSet:`${small} 800w, ${src} ${width}w`+(large?`, ${large} 2400w`:''),alt,width,height});
 export const media={
- plate:asset(nutrition,nutritionSmall,'AI-generated illustrative scene of a Kenyan school lunch of cooked rice, kidney-bean stew and greens on a stainless plate.'),
  field:asset(field,fieldSmall,'Rows of onions on drip irrigation at our first school farm, Oloosirkon Primary in Kajiado.',1600,1067),
  farmSchool:asset(farmSchool,farmSchoolSmall,'Our first farm, planted on school land right beside the classrooms and water towers of Oloosirkon Primary in Kajiado.',1600,1067),
  harvestPiles:asset(harvestPiles,harvestPilesSmall,'Harvested red onions piled along the drip lines at our first school farm, with farm workers behind.',1600,1067),
@@ -51,7 +51,6 @@ export const media={
  onionsSchool:asset(onionsSchool,onionsSchoolSmall,'Freshly lifted onions on our first school farm, with the school buildings behind.',1600,1067),
  landPloughed:asset(landPloughed,landPloughedSmall,'Freshly ploughed school land in Kajiado, ready for a new farm.',1600,1067),
  kidsTree:asset(kidsTree,kidsTreeSmall,'Pupils play on a fallen tree at the edge of their school field in Kenya.',1600,1067),
- landClassroom:asset(landClassroom,landClassroomSmall,'Freshly turned school land beside the classrooms and water tank, ready to farm.',1600,1067),
  harvestSchool:asset(harvestSchool,harvestSchoolSmall,'A woman holds a bundle of red onions at our first school farm, with the classrooms of Oloosirkon Primary behind her.',1600,1067,harvestSchoolLarge),
  dripRows:asset(dripRows,dripRowsSmall,'Drip irrigation lines running through onion rows at our first school farm.',1600,1067),
  kidsDrone:asset(kidsDrone,kidsDroneSmall,'From above, pupils play across a wide school field in Kenya, ringed by trees and classrooms.',1600,897),
@@ -61,5 +60,7 @@ export const media={
  harvestPair:asset(harvestPair,harvestPairSmall,'Two women carry bundles of red onions at our first school farm, with the classrooms of Oloosirkon Primary behind them.',1600,1067),
  harvestClassroom:asset(harvestClassroom,harvestClassroomSmall,'A woman harvests onions a short walk from the classrooms at Oloosirkon Primary in Kajiado.',1600,1067),
  harvestLook:asset(harvestLook,harvestLookSmall,'A young woman lifts onions at our first school farm, with a classroom behind her.',1600,1067),
+ yellowKids:asset(yellowKids,yellowKidsSmall,'Pupils in yellow school shirts smile on their way to school in Kenya.',1600,1067,yellowKidsLarge),
+ kidsClass:asset(kidsClass,kidsClassSmall,'Pupils in maroon jumpers follow a lesson in their classroom in Kenya.',1600,897),
  team:{matthew:teamMatthew,margaret:teamMargaret,denis:teamDenis} as Record<string,string>
 };
