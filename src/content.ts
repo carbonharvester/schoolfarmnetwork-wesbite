@@ -1,5 +1,7 @@
 export const content = {
   email: 'matthew@schoolfarmnetwork.com',
+  whatsapp: '+254 180 702 198',
+  linkedin: '',   // company page URL, shown in the footer once added
   enquirySubject: 'School Farm Network enquiry',
   headline: 'School land that pays for school lunch',
   intro: "Many public schools in Kenya have land that is unused, or that parents farm for maize and beans to eat at home. Meanwhile many children miss school lunch because their parents can't afford it. We train parents to grow herbs for export on that land, supply their inputs on credit and buy everything they grow. Their sales pay for their children's lunches.",
