@@ -8,7 +8,7 @@ export const content = {
     {value:32,unit:' tonnes',text:'of basil and chives a year, under a signed letter of intent with a European herb buyer'},
     {value:500,unit:' m²',text:'of school land for each parent, farmed part-time, earning many times what maize and beans do'},
     {value:2,unit:' counties',text:"Kajiado and Murang'a county governments are on board, with schools chosen in both"},
-    {value:4,unit:' tonnes',text:"of onions from our first school farm, which paid 23 local women and put money into the school's feeding fund"},
+    {value:1093,unit:' pupils',text:'at our first three schools, with lunch paid from what their parents grow and sell'},
   ],
   audiences: [
     {href:'/buyers/',label:'I buy fresh herbs',text:'See what we grow, when samples are ready and how we pack.'},
